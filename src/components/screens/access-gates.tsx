@@ -1,13 +1,16 @@
 import { router } from "expo-router";
 import { Lock, LogIn } from "lucide-react-native";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import Screen from "@/components/layout/screen";
 import { Loading } from "@/components/query-state";
 import Button from "@/components/ui/button";
 import Text from "@/components/ui/text";
-import type { AccountMode } from "@/features/account-mode/account-mode.store";
+import {
+	type AccountMode,
+	useAccountModeStore,
+} from "@/features/account-mode/account-mode.store";
 import useAccountMode, {
 	availableModes,
 } from "@/features/account-mode/use-account-mode";
@@ -64,6 +67,15 @@ export function RequireMode({
 	const { colors } = useTheme();
 	const { user, isLoading } = useSession();
 	const { switchTo } = useAccountMode();
+	const allowed = !!user && availableModes(user).includes(mode);
+
+	// Opened by link or bookmark rather than the switch: this side is now the
+	// current one, so the sidebar and the account tab agree with the screen.
+	useEffect(() => {
+		if (allowed && useAccountModeStore.getState().mode !== mode) {
+			useAccountModeStore.getState().setMode(mode);
+		}
+	}, [allowed, mode]);
 
 	if (isLoading) return <Loading />;
 	if (!user) {

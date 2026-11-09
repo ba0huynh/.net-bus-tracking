@@ -14,7 +14,7 @@ import { Platform } from "react-native";
 if (Platform.OS === "web") {
 	if (typeof document !== "undefined") {
 		const style = document.createElement("style");
-		style.setAttribute("data-jobfling", "no-focus-ring");
+		style.setAttribute("data-bus-tracking", "no-focus-ring");
 		style.textContent = "input:focus, textarea:focus { outline: none; }";
 		document.head.appendChild(style);
 	}

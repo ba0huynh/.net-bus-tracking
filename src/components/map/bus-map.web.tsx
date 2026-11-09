@@ -265,9 +265,12 @@ export default function BusMap({
 	}, []);
 
 	// Light / dark: swap the base style; the overlay is added back on style.load.
+	// Not on mount: the map was just created with the right style.
+	const shownDark = useRef(isDark);
 	useEffect(() => {
 		const map = mapRef.current;
-		if (!map) return;
+		if (!map || shownDark.current === isDark) return;
+		shownDark.current = isDark;
 		map.setStyle(
 			(isDark ? mapDarkStyle : mapStyle) as maplibregl.StyleSpecification,
 		);

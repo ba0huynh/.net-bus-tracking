@@ -40,9 +40,6 @@ app-example
 /ios
 /android
 
-google-services.json
-jobfling-service-account.json
-src/tsconfig.json
 
 .env
 .env.prod

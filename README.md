@@ -1,50 +1,55 @@
-# Welcome to your Expo app 👋
+# Bus Tracking — mobile & web app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+One Expo app (iOS, Android, web) for the Bus Tracking .NET API described in
+[Bus_Tracking_API_Documentation.md](Bus_Tracking_API_Documentation.md).
+Passengers, drivers and admins use the same app and switch with the
+**account-type toggle** (Account tab, or the sidebar on desktop). The Driver
+and Admin sides only open for users whose `/api/v1/me` roles or permissions
+allow them.
 
-## Get started
+| Side | What it does | Main endpoints |
+|---|---|---|
+| Passenger (no sign-in needed) | Live map of routes, stops and buses; route detail with timetable; stop arrivals (ETA); trip view; alerts. Signed in: favourites and delay subscriptions | `/routes`, `/stops`, `/routes/{id}/vehicles`, `/stops/{id}/arrivals`, `/trips/{id}`, `/alerts`, `/me/favorites`, `/me/subscriptions` |
+| Driver | Current trip: start / pause / resume / finish, arrive / skip stops, GPS sharing while running, incident reports; assignments (accept), history | `/driver/*` |
+| Admin | Live operations dashboard; trips (generate, assign driver + vehicle, cancel); manage routes, stops, patterns, calendars, trip plans, vehicles, drivers, alerts, users, roles; reports + CSV; audit log | `/admin/*` |
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env      # mock API is on by default
+npm run web               # browser
+npx expo run:android      # or run:ios — a development build (MapLibre is native, Expo Go won't work)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+With `EXPO_PUBLIC_USE_MOCK_API=true` every request is answered by an in-app
+mock backend ([src/api/mock](src/api/mock)): three routes in Ho Chi Minh City,
+buses moving along them, and a sign-in that gives an account with all three
+roles. Set it to `false` and `EXPO_PUBLIC_API_URL` to your backend to use the
+real API. Restart `expo start` after changing `.env`.
 
-## Learn more
+```bash
+npm run typecheck   # tsc --noEmit
+npm run check       # biome lint + format
+npm run export:web  # static web build in dist/ (see Dockerfile + nginx.conf)
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Stack
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **Expo SDK 58 / React Native 0.88 / Expo Router** — file-based routes in `src/app`
+- **TanStack Query** — every API read/write ([src/api/queries](src/api/queries)); public network data is persisted to device storage so the map opens instantly
+- **Zustand** — client state: account mode, driver GPS sharing
+- **MapLibre** — `@maplibre/maplibre-react-native` on phones, `maplibre-gl` on web, both drawing [assets/maps/map.json](assets/maps/map.json) (and `map-dark.json`)
+- **SignalR** (`@microsoft/signalr`) — `/hubs/tracking` live updates written straight into the query cache
+- **i18next** — Vietnamese (default) and English; follows the user's `preferredLanguage`
 
-## Join the community
+## Things the API doc leaves open
 
-Join our community of developers creating universal apps.
+These are marked "cần chốt" / "API đề xuất" in the doc; the app has one place to change for each:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Sign-in on iOS/Android.** Google sign-in runs in the backend (`/auth/google/start`) and sets a cookie. On web that cookie is used directly. On a phone the sign-in browser's cookie is *not* shared with the app, so the backend needs a mobile hand-off (e.g. a one-time code on the `bustracking://auth/callback` redirect). See `signIn()` in [src/features/auth/session.ts](src/features/auth/session.ts).
+- **Web on another domain** needs CORS with credentials and a `SameSite=None; Secure` session cookie.
+- **CSRF header name** — `X-CSRF-TOKEN`, in [src/api/client.ts](src/api/client.ts).
+- **SignalR method arguments** — sent as objects (`{ routeId }`), in [src/features/realtime/tracking-hub.ts](src/features/realtime/tracking-hub.ts).
+- **Notification channel** — only `InApp` exists, so there is no push setup yet.
+- **Background GPS** — drivers share location while the app is open; background sharing needs `expo-task-manager`.

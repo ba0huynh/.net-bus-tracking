@@ -10,7 +10,7 @@ import { Platform } from "react-native";
  */
 if (Platform.OS === "web" && typeof document !== "undefined") {
 	const style = document.createElement("style");
-	style.setAttribute("data-jobfling", "hide-scrollbars");
+	style.setAttribute("data-bus-tracking", "hide-scrollbars");
 	style.textContent = [
 		"*:not(textarea) { scrollbar-width: none; -ms-overflow-style: none; }",
 		"*:not(textarea)::-webkit-scrollbar { display: none; width: 0; height: 0; }",

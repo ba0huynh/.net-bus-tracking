@@ -13,8 +13,6 @@ ios
 .env.*
 
 # Credentials that live in this folder for native builds.
-google-services.json
-jobfling-service-account.json
 *.jks
 *.p8
 *.p12
