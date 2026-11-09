@@ -2,8 +2,8 @@ import { api } from "../client";
 import type {
 	CreateFavoriteRequest,
 	Favorite,
-	PageParams,
 	Paged,
+	PageParams,
 	Subscription,
 	UpsertSubscriptionRequest,
 } from "../types";

@@ -10,8 +10,8 @@ import {
 } from "@maplibre/maplibre-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import mapStyle from "@/../assets/maps/map.json";
+import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import type { BusMapProps } from "./map.types";
 import {

@@ -2,8 +2,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import type { IsoDate } from "@/api/types";
-import Text from "@/components/ui/text";
 import { formatDate, shiftDate, todayIso } from "@/common/format/time";
+import Text from "@/components/ui/text";
 import { useTheme } from "@/hooks/contexts/theme.context";
 
 /** ◀ date ▶ for picking a service date one day at a time. */

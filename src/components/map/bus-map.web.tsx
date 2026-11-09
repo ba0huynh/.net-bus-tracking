@@ -2,8 +2,8 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef } from "react";
 import { StyleSheet, View } from "react-native";
-import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import mapStyle from "@/../assets/maps/map.json";
+import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import type { BusMapProps } from "./map.types";
 import {

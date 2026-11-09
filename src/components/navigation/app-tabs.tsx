@@ -1,15 +1,14 @@
+import * as Haptics from "expo-haptics";
 import { Tabs } from "expo-router";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Text from "@/components/ui/text";
 import type { AccountMode } from "@/features/account-mode/account-mode.store";
 import { NAVIGATION } from "@/features/account-mode/navigation";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import useResponsive from "@/hooks/responsive.hook";
-import * as Haptics from "expo-haptics";
-import { Platform } from "react-native";
 
 /**
  * The tab navigator of one side (passenger / driver), from

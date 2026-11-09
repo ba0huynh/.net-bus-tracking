@@ -1,10 +1,10 @@
+import type { ReactNode } from "react";
 import {
 	Text as RNText,
 	StyleSheet,
 	type TextProps,
 	type TextStyle,
 } from "react-native";
-import type { ReactNode } from "react";
 import { normalizeFancyText } from "@/common/functions/fancy-text";
 import { withFont } from "@/common/styles/font";
 import { useTheme } from "@/hooks/contexts/theme.context";

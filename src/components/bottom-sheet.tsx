@@ -1,4 +1,3 @@
-import { BREAKPOINTS } from "@/hooks/responsive.hook";
 import type { ReactNode } from "react";
 import {
 	Modal,
@@ -11,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shadow } from "@/common/styles/shadow";
 import { useKeyboard } from "@/hooks/contexts/keyboard.context";
 import { useTheme } from "@/hooks/contexts/theme.context";
+import { BREAKPOINTS } from "@/hooks/responsive.hook";
 import View from "./ui/view";
 
 /** From this width (desktop web, tablets) the sheet is a centred dialog. Same as ModalUI. */

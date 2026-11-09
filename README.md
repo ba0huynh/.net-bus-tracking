@@ -2,16 +2,15 @@
 
 One Expo app (iOS, Android, web) for the Bus Tracking .NET API described in
 [Bus_Tracking_API_Documentation.md](Bus_Tracking_API_Documentation.md).
-Passengers, drivers and admins use the same app and switch with the
+Passengers and drivers use the same app and switch with the
 **account-type toggle** (Account tab, or the sidebar on desktop). The Driver
-and Admin sides only open for users whose `/api/v1/me` roles or permissions
-allow them.
+side only opens for users whose `/api/v1/me` roles or permissions allow it.
+The admin side is built by a separate team and is not part of this app.
 
 | Side | What it does | Main endpoints |
 |---|---|---|
 | Passenger (no sign-in needed) | Live map of routes, stops and buses; route detail with timetable; stop arrivals (ETA); trip view; alerts. Signed in: favourites and delay subscriptions | `/routes`, `/stops`, `/routes/{id}/vehicles`, `/stops/{id}/arrivals`, `/trips/{id}`, `/alerts`, `/me/favorites`, `/me/subscriptions` |
 | Driver | Current trip: start / pause / resume / finish, arrive / skip stops, GPS sharing while running, incident reports; assignments (accept), history | `/driver/*` |
-| Admin | Live operations dashboard; trips (generate, assign driver + vehicle, cancel); manage routes, stops, patterns, calendars, trip plans, vehicles, drivers, alerts, users, roles; reports + CSV; audit log | `/admin/*` |
 
 ## Run it
 
@@ -24,8 +23,7 @@ npx expo run:android      # or run:ios — a development build (MapLibre is nati
 
 With `EXPO_PUBLIC_USE_MOCK_API=true` every request is answered by an in-app
 mock backend ([src/api/mock](src/api/mock)): three routes in Ho Chi Minh City,
-buses moving along them, and a sign-in that gives an account with all three
-roles. Set it to `false` and `EXPO_PUBLIC_API_URL` to your backend to use the
+buses moving along them, and a sign-in that gives an account with the Passenger and Driver roles. Set it to `false` and `EXPO_PUBLIC_API_URL` to your backend to use the
 real API. Restart `expo start` after changing `.env`.
 
 ```bash

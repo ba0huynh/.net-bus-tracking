@@ -66,18 +66,6 @@ export type UpdateMeRequest = Partial<
 	Pick<User, "displayName" | "preferredLanguage" | "notificationsEnabled">
 >;
 
-export type UpdateUserStatusRequest = { status: UserStatus; reason?: string };
-export type UpdateUserRolesRequest = { roleIds: string[] };
-
-export type Role = {
-	id: string;
-	name: string;
-	description: string | null;
-	permissions: string[];
-};
-
-export type UpdateRolePermissionsRequest = { permissionCodes: string[] };
-
 export type CsrfToken = { token: string };
 
 // ─── TransitNetwork ──────────────────────────────────────────────────────────
@@ -145,32 +133,6 @@ export type StopSearchParams = PageParams & {
 	radiusMeters?: number;
 };
 
-export type CreateRouteRequest = {
-	code: string;
-	name: string;
-	description?: string | null;
-	color: string;
-};
-export type UpdateRouteRequest = Partial<CreateRouteRequest>;
-
-export type CreateStopRequest = Omit<Stop, "id">;
-export type UpdateStopRequest = Partial<CreateStopRequest>;
-
-export type CreatePatternRequest = {
-	routeId: number;
-	patternCode: string;
-	name: string;
-	direction: Direction;
-	geometry: LineString;
-};
-export type UpdatePatternRequest = Partial<
-	Omit<CreatePatternRequest, "routeId">
->;
-
-export type ReplacePatternStopsRequest = {
-	stops: { stopId: number; sequence: number; distanceMeters: number }[];
-};
-
 // ─── Scheduling ──────────────────────────────────────────────────────────────
 
 export type TimetableDeparture = {
@@ -187,65 +149,12 @@ export type Timetable = {
 	departures: TimetableDeparture[];
 };
 
-export type CalendarException = {
-	serviceDate: IsoDate;
-	exceptionType: Open<"Added" | "Removed">;
-};
-
-export type ServiceCalendar = {
-	id: number;
-	name: string;
-	startDate: IsoDate;
-	endDate: IsoDate;
-	monday: boolean;
-	tuesday: boolean;
-	wednesday: boolean;
-	thursday: boolean;
-	friday: boolean;
-	saturday: boolean;
-	sunday: boolean;
-	exceptions: CalendarException[];
-	status: PublishStatus;
-};
-
-export type CreateCalendarRequest = Omit<ServiceCalendar, "id">;
-export type UpdateCalendarRequest = Partial<CreateCalendarRequest>;
-
 export type StopTime = {
 	stopId: number;
 	sequence: number;
 	arrivalSeconds: ServiceSeconds;
 	departureSeconds: ServiceSeconds;
 };
-
-export type TripPlan = {
-	id: number;
-	routePatternId: number;
-	serviceCalendarId: number;
-	publicHeadsign: string;
-	plannedStartSeconds: ServiceSeconds;
-	status: PublishStatus;
-	stopTimes: StopTime[];
-};
-
-export type CreateTripPlanRequest = {
-	routePatternId: number;
-	serviceCalendarId: number;
-	publicHeadsign: string;
-	plannedStartSeconds: ServiceSeconds;
-};
-export type UpdateTripPlanRequest = Partial<CreateTripPlanRequest>;
-
-export type ReplaceStopTimesRequest = { stopTimes: StopTime[] };
-
-export type GenerateTripsRequest = { serviceDate: IsoDate };
-export type GenerateTripsResult = {
-	serviceDate: IsoDate;
-	createdCount: number;
-	existingCount: number;
-};
-
-// ─── FleetWorkforce ──────────────────────────────────────────────────────────
 
 export type VehicleStatus = Open<
 	"Available" | "InService" | "Maintenance" | "Retired"
@@ -265,28 +174,6 @@ export type VehicleRef = Pick<
 	Vehicle,
 	"id" | "fleetNumber" | "publicLabel" | "status"
 >;
-
-export type CreateVehicleRequest = Omit<Vehicle, "id">;
-export type UpdateVehicleRequest = Partial<CreateVehicleRequest>;
-
-export type DriverEligibility = Open<"Pending" | "Active" | "Suspended">;
-
-export type Driver = {
-	userId: Uuid;
-	displayName: string;
-	employeeCode: string;
-	eligibilityStatus: DriverEligibility;
-	licenseReference: string | null;
-	approvedAtUtc: IsoDateTime | null;
-};
-
-export type CreateDriverRequest = {
-	userId: Uuid;
-	employeeCode: string;
-	eligibilityStatus: DriverEligibility;
-	licenseReference?: string | null;
-};
-export type UpdateDriverRequest = Partial<Omit<CreateDriverRequest, "userId">>;
 
 // ─── Operations ──────────────────────────────────────────────────────────────
 
@@ -345,7 +232,7 @@ export type TripDetail = TripSummary & {
 	assignment: Assignment | null;
 };
 
-/** Answer to start / pause / resume / complete and admin commands. */
+/** Answer to start / pause / resume / complete. */
 export type TripTransition = {
 	tripId: number;
 	oldStatus: TripStatus;
@@ -397,45 +284,6 @@ export type CreateIncidentRequest = {
 };
 
 export type DateRangeParams = { fromDate?: IsoDate; toDate?: IsoDate };
-
-export type AdminTripsParams = PageParams & {
-	serviceDate?: IsoDate;
-	routeId?: number;
-	status?: TripStatus;
-};
-
-export type CreateAssignmentRequest = VersionedRequest & {
-	driverUserId: Uuid;
-	vehicleId: number;
-	startsAtUtc: IsoDateTime;
-	endsAtUtc: IsoDateTime;
-};
-
-export type TripCommand = Open<"Cancel">;
-export type TripCommandRequest = VersionedRequest & {
-	command: TripCommand;
-	reason: string;
-	impact?: Impact;
-};
-
-export type SnapshotParams = {
-	routeId?: number;
-	driverUserId?: Uuid;
-	freshness?: Freshness;
-	status?: string;
-};
-
-export type OperationsSnapshot = {
-	generatedAtUtc: IsoDateTime;
-	counts: {
-		inProgress: number;
-		paused: number;
-		staleVehicles: number;
-		offlineVehicles: number;
-	};
-	vehicles: VehiclePosition[];
-	activeAlerts: ServiceAlert[];
-};
 
 // ─── TrackingETA ─────────────────────────────────────────────────────────────
 
@@ -559,56 +407,7 @@ export type ServiceAlert = {
 	publishedAtUtc?: IsoDateTime | null;
 };
 
-/** Exactly one of routeId / stopId / tripId; startsAtUtc before endsAtUtc. */
-export type CreateAlertRequest = {
-	title: string;
-	body: string;
-	severity: AlertSeverity;
-	startsAtUtc: IsoDateTime;
-	endsAtUtc?: IsoDateTime | null;
-	routeId?: number | null;
-	stopId?: number | null;
-	tripId?: number | null;
-};
-export type UpdateAlertRequest = Partial<CreateAlertRequest>;
-
 export type PublicAlertsParams = PageParams & { routeId?: number };
-
-export type ReportKind = "on-time" | "trips" | "gps-coverage";
-
-export type ReportParams = DateRangeParams & { routeId?: number };
-
-export type ReportMetric = { name: string; value: number; unit: string };
-
-export type Report = {
-	reportType: string;
-	fromDate: IsoDate;
-	toDate: IsoDate;
-	generatedAtUtc: IsoDateTime;
-	metrics: ReportMetric[];
-};
-
-export type ExportParams = ReportParams & { report: string };
-
-export type AuditLog = {
-	id: number;
-	actorUserId: Uuid | null;
-	action: string;
-	entityType: string;
-	entityId: string;
-	occurredAtUtc: IsoDateTime;
-	correlationId: string | null;
-	before: unknown;
-	after: unknown;
-};
-
-export type AuditLogParams = PageParams &
-	DateRangeParams & {
-		actorUserId?: Uuid;
-		action?: string;
-		entityType?: string;
-		correlationId?: string;
-	};
 
 // ─── SignalR (/hubs/tracking) ────────────────────────────────────────────────
 

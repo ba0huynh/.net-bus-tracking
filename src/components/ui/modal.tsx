@@ -1,4 +1,3 @@
-import { BREAKPOINTS } from "@/hooks/responsive.hook";
 import type { ReactNode } from "react";
 import {
 	Modal,
@@ -12,6 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { shadow } from "@/common/styles/shadow";
 import { useKeyboard } from "@/hooks/contexts/keyboard.context";
 import { useTheme } from "@/hooks/contexts/theme.context";
+import { BREAKPOINTS } from "@/hooks/responsive.hook";
 
 type ModalMode = "bottom-sheet" | "fullscreen" | "popup";
 

@@ -1,13 +1,8 @@
 import type {
-	AuditLog,
-	Driver,
-	Role,
 	RouteDetail,
 	RoutePattern,
 	ServiceAlert,
-	ServiceCalendar,
 	Stop,
-	TripPlan,
 	User,
 	Vehicle,
 } from "../types";
@@ -20,19 +15,12 @@ import type {
 
 export const MOCK_USER_ID = "96f2b5ab-58ef-473e-a86d-61ba24d9b811";
 
-const ALL_PERMISSIONS = [
+const MOCK_PERMISSIONS = [
 	"transit.read.public",
 	"favorites.manage.own",
 	"trip.read.assigned",
 	"trip.execute.assigned",
 	"location.publish.assigned",
-	"network.manage",
-	"schedule.manage",
-	"operations.read.all",
-	"assignments.manage",
-	"alerts.manage",
-	"users.roles.manage",
-	"audit.read",
 ];
 
 export const mockMe: User = {
@@ -42,8 +30,8 @@ export const mockMe: User = {
 	emailVerified: true,
 	avatarUrl: null,
 	status: "Active",
-	roles: ["Passenger", "Driver", "Admin"],
-	permissions: ALL_PERMISSIONS,
+	roles: ["Passenger", "Driver"],
+	permissions: MOCK_PERMISSIONS,
 	preferredLanguage: "vi",
 	notificationsEnabled: true,
 };
@@ -70,44 +58,6 @@ export const mockUsers: User[] = [
 		email: "passenger.c@example.test",
 		roles: ["Passenger"],
 		permissions: ["transit.read.public", "favorites.manage.own"],
-	},
-];
-
-export const mockRoles: Role[] = [
-	{
-		id: "role-passenger",
-		name: "Passenger",
-		description: "Public rider",
-		permissions: ["transit.read.public", "favorites.manage.own"],
-	},
-	{
-		id: "role-driver",
-		name: "Driver",
-		description: "Bus driver",
-		permissions: [
-			"transit.read.public",
-			"trip.read.assigned",
-			"trip.execute.assigned",
-			"location.publish.assigned",
-		],
-	},
-	{
-		id: "role-admin",
-		name: "Admin",
-		description: "Transit system administrator",
-		permissions: [
-			"network.manage",
-			"schedule.manage",
-			"operations.read.all",
-			"assignments.manage",
-			"alerts.manage",
-		],
-	},
-	{
-		id: "role-super-admin",
-		name: "SuperAdmin",
-		description: "Manages users and roles",
-		permissions: ALL_PERMISSIONS,
 	},
 ];
 
@@ -324,87 +274,6 @@ export const mockVehicles: Vehicle[] = [201, 202, 203, 204, 205, 206].map(
 	}),
 );
 
-export const mockDrivers: Driver[] = [
-	{
-		userId: MOCK_USER_ID,
-		displayName: "Nguyễn Văn A",
-		employeeCode: "DRV-001",
-		eligibilityStatus: "Active",
-		licenseReference: "B2-0001",
-		approvedAtUtc: "2026-01-05T02:00:00Z",
-	},
-	{
-		userId: "2b0c1f5e-9d3a-4e7b-8f21-5a6c7d8e9f01",
-		displayName: "Trần Văn B",
-		employeeCode: "DRV-020",
-		eligibilityStatus: "Active",
-		licenseReference: null,
-		approvedAtUtc: "2026-10-26T04:00:00Z",
-	},
-	{
-		userId: "9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d",
-		displayName: "Phạm Văn D",
-		employeeCode: "DRV-031",
-		eligibilityStatus: "Pending",
-		licenseReference: "B2-0031",
-		approvedAtUtc: null,
-	},
-];
-
-// ─── Scheduling ─────────────────────────────────────────────────────────────
-
-export const mockCalendars: ServiceCalendar[] = [
-	{
-		id: 21,
-		name: "Ngày thường",
-		startDate: "2026-01-01",
-		endDate: "2026-12-31",
-		monday: true,
-		tuesday: true,
-		wednesday: true,
-		thursday: true,
-		friday: true,
-		saturday: false,
-		sunday: false,
-		exceptions: [{ serviceDate: "2026-09-02", exceptionType: "Removed" }],
-		status: "Published",
-	},
-	{
-		id: 22,
-		name: "Cuối tuần",
-		startDate: "2026-01-01",
-		endDate: "2026-12-31",
-		monday: false,
-		tuesday: false,
-		wednesday: false,
-		thursday: false,
-		friday: false,
-		saturday: true,
-		sunday: true,
-		exceptions: [],
-		status: "Draft",
-	},
-];
-
-export const mockTripPlans: TripPlan[] = mockRoutes.flatMap((route, r) =>
-	route.patterns.slice(0, 1).flatMap((pattern) =>
-		[6, 7, 8].map((hour, h) => ({
-			id: 31 + r * 10 + h,
-			routePatternId: pattern.id,
-			serviceCalendarId: 21,
-			publicHeadsign: headsignFor(route.id, pattern.direction),
-			plannedStartSeconds: hour * 3600,
-			status: h === 2 ? "Draft" : "Published",
-			stopTimes: pattern.stops.map((s, i) => ({
-				stopId: s.stopId,
-				sequence: s.sequence,
-				arrivalSeconds: hour * 3600 + i * 300,
-				departureSeconds: hour * 3600 + i * 300 + 30,
-			})),
-		})),
-	),
-);
-
 // ─── Alerts & audit ─────────────────────────────────────────────────────────
 
 export const mockAlerts: ServiceAlert[] = [
@@ -446,41 +315,5 @@ export const mockAlerts: ServiceAlert[] = [
 		stopId: null,
 		tripId: null,
 		publishedAtUtc: null,
-	},
-];
-
-export const mockAuditLogs: AuditLog[] = [
-	{
-		id: 801,
-		actorUserId: MOCK_USER_ID,
-		action: "TripAssignment.Created",
-		entityType: "TripAssignment",
-		entityId: "301",
-		occurredAtUtc: "2026-11-08T04:00:00Z",
-		correlationId: "req-a172",
-		before: null,
-		after: { driverUserId: MOCK_USER_ID, vehicleId: 201 },
-	},
-	{
-		id: 802,
-		actorUserId: MOCK_USER_ID,
-		action: "ServiceAlert.Published",
-		entityType: "ServiceAlert",
-		entityId: "701",
-		occurredAtUtc: "2026-11-01T00:30:00Z",
-		correlationId: "req-b311",
-		before: { status: "Draft" },
-		after: { status: "Published" },
-	},
-	{
-		id: 803,
-		actorUserId: null,
-		action: "Trip.Generated",
-		entityType: "Trip",
-		entityId: "2026-11-09",
-		occurredAtUtc: "2026-11-09T00:00:00Z",
-		correlationId: "job-nightly",
-		before: null,
-		after: { createdCount: 24 },
 	},
 ];

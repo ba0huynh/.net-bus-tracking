@@ -1,21 +1,16 @@
 import { api } from "../client";
 import type {
-	AdminTripsParams,
 	ArriveStopRequest,
 	Assignment,
-	CreateAssignmentRequest,
 	CreateIncidentRequest,
 	DateRangeParams,
 	Incident,
-	OperationsSnapshot,
-	PageParams,
 	Paged,
+	PageParams,
 	PauseTripRequest,
 	PublicTrip,
 	SkipStopRequest,
-	SnapshotParams,
 	StopEvent,
-	TripCommandRequest,
 	TripDetail,
 	TripSummary,
 	TripTransition,
@@ -86,28 +81,4 @@ export const operationsApi = {
 		api.post<Incident>("/api/v1/driver/incidents", body),
 	tripHistory: (params: PageParams & DateRangeParams) =>
 		api.get<Paged<TripSummary>>("/api/v1/driver/trips/history", params),
-
-	// Admin
-	adminListTrips: (params: AdminTripsParams) =>
-		api.get<Paged<TripSummary>>("/api/v1/admin/trips", params),
-	adminGetTrip: (id: number) =>
-		api.get<TripDetail>(`/api/v1/admin/trips/${id}`),
-	/** Refused (409) when the driver or vehicle is busy in that window. */
-	assignTrip: (id: number, body: CreateAssignmentRequest, key?: string) =>
-		api.post<Assignment>(
-			`/api/v1/admin/trips/${id}/assignments`,
-			body,
-			idem(key),
-		),
-	unassignTrip: (id: number) =>
-		api.delete(`/api/v1/admin/trips/${id}/assignments`),
-	/** Override (e.g. Cancel): reason and expectedVersion required, audited. */
-	sendTripCommand: (id: number, body: TripCommandRequest, key?: string) =>
-		api.post<TripTransition>(
-			`/api/v1/admin/trips/${id}/commands`,
-			body,
-			idem(key),
-		),
-	getOperationsSnapshot: (params: SnapshotParams) =>
-		api.get<OperationsSnapshot>("/api/v1/admin/operations/snapshot", params),
 };

@@ -54,7 +54,6 @@ export const qk = {
 		history: (p: PageParams & DateRangeParams) =>
 			["driver", "history", p] as const,
 	},
-
 };
 
 /** Branches that hold the signed-in user's own data. */
