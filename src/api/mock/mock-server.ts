@@ -82,9 +82,15 @@ function parseUrl(raw: string): { path: string; query: Query } {
 	for (const part of qs.split("&")) {
 		if (!part) continue;
 		const [k, v = ""] = part.split("=");
-		values.set(decodeURIComponent(k), decodeURIComponent(v.replace(/\+/g, " ")));
+		values.set(
+			decodeURIComponent(k),
+			decodeURIComponent(v.replace(/\+/g, " ")),
+		);
 	}
-	return { path: path || "/", query: { get: (key) => values.get(key) ?? null } };
+	return {
+		path: path || "/",
+		query: { get: (key) => values.get(key) ?? null },
+	};
 }
 // biome-ignore lint/suspicious/noExplicitAny: request bodies are free-form here
 type Body = any;
@@ -130,7 +136,8 @@ let signedIn: boolean | null = null;
 
 async function isSignedIn() {
 	if (signedIn === null) {
-		signedIn = (await AsyncStorage.getItem(SESSION_KEY).catch(() => null)) === "1";
+		signedIn =
+			(await AsyncStorage.getItem(SESSION_KEY).catch(() => null)) === "1";
 	}
 	return signedIn;
 }
@@ -156,7 +163,13 @@ type SimTrip = {
 const SIM_TRIPS: SimTrip[] = [
 	{ tripId: 5001, vehicleId: 202, routeId: 1, offset: 0.15, freshness: "Live" },
 	{ tripId: 5002, vehicleId: 203, routeId: 2, offset: 0.05, freshness: "Live" },
-	{ tripId: 5003, vehicleId: 204, routeId: 2, offset: 0.55, freshness: "Stale" },
+	{
+		tripId: 5003,
+		vehicleId: 204,
+		routeId: 2,
+		offset: 0.55,
+		freshness: "Stale",
+	},
 	{ tripId: 5004, vehicleId: 205, routeId: 3, offset: 0.4, freshness: "Live" },
 ];
 
@@ -215,7 +228,10 @@ function stopFraction(pattern: RoutePattern, stopId: number) {
 	return s ? s.distanceMeters / lineLength(pattern.geometry.coordinates) : null;
 }
 
-function snapshotStopTimes(pattern: RoutePattern, startSeconds: number): StopTime[] {
+function snapshotStopTimes(
+	pattern: RoutePattern,
+	startSeconds: number,
+): StopTime[] {
 	const step = LAP_MS / 1000 / Math.max(1, pattern.stops.length - 1);
 	return pattern.stops.map((s, i) => ({
 		stopId: s.stopId,
@@ -231,7 +247,9 @@ const secondsOfDay = (d = dayjs()) =>
 function simPublicTrip(sim: SimTrip): PublicTrip {
 	const pattern = outbound(sim.routeId);
 	const fraction = fractionOf(sim);
-	const startedSeconds = Math.round(secondsOfDay() - fraction * (LAP_MS / 1000));
+	const startedSeconds = Math.round(
+		secondsOfDay() - fraction * (LAP_MS / 1000),
+	);
 	const next = pattern.stops.find(
 		(s) => (stopFraction(pattern, s.stopId) ?? 0) > fraction,
 	);
@@ -323,7 +341,11 @@ const driverTrip = {
 	startedAtUtc: null as string | null,
 	endedAtUtc: null as string | null,
 	nextStopIndex: 0,
-	lastSample: null as { latitude: number; longitude: number; heading: number | null } | null,
+	lastSample: null as {
+		latitude: number;
+		longitude: number;
+		heading: number | null;
+	} | null,
 	lastSequence: 0,
 };
 
@@ -376,21 +398,29 @@ function driverTripDetail(): TripDetail {
 }
 
 function driverVehiclePosition(): VehiclePosition | null {
-	if (driverTrip.status !== "InProgress" && driverTrip.status !== "Paused") return null;
+	if (driverTrip.status !== "InProgress" && driverTrip.status !== "Paused")
+		return null;
 	const pattern = outbound(1);
 	const stopsOnRoute = pattern.stops;
 	const target =
-		stopsOnRoute[Math.min(driverTrip.nextStopIndex, stopsOnRoute.length - 1)].stop;
+		stopsOnRoute[Math.min(driverTrip.nextStopIndex, stopsOnRoute.length - 1)]
+			.stop;
 	// Real GPS when it is near the route; otherwise sit at the next stop.
 	const sample = driverTrip.lastSample;
 	const useSample =
 		sample &&
 		target &&
-		haversine([sample.longitude, sample.latitude], [target.longitude, target.latitude]) <
-			20_000;
+		haversine(
+			[sample.longitude, sample.latitude],
+			[target.longitude, target.latitude],
+		) < 20_000;
 	const pos = useSample
 		? sample
-		: { latitude: target?.latitude ?? 0, longitude: target?.longitude ?? 0, heading: null };
+		: {
+				latitude: target?.latitude ?? 0,
+				longitude: target?.longitude ?? 0,
+				heading: null,
+			};
 	return {
 		vehicleId: 201,
 		tripId: DRIVER_TRIP_ID,
@@ -466,7 +496,9 @@ function adminTripDetail(id: number): TripDetail {
 		endedAtUtc: null,
 		nextStopId: pub?.nextStopId ?? null,
 		progressPercent: pub?.progressPercent ?? 0,
-		stopTimesSnapshot: pub?.stopTimesSnapshot ?? (pattern ? snapshotStopTimes(pattern, 6 * 3600) : []),
+		stopTimesSnapshot:
+			pub?.stopTimesSnapshot ??
+			(pattern ? snapshotStopTimes(pattern, 6 * 3600) : []),
 		assignment:
 			adminAssignments.get(id) ??
 			(sim
@@ -476,7 +508,9 @@ function adminTripDetail(id: number): TripDetail {
 						driverUserId: "2b0c1f5e-9d3a-4e7b-8f21-5a6c7d8e9f01",
 						vehicleId: sim.vehicleId,
 						startsAtUtc: summary.plannedStartAtUtc,
-						endsAtUtc: dayjs(summary.plannedStartAtUtc).add(2, "hour").toISOString(),
+						endsAtUtc: dayjs(summary.plannedStartAtUtc)
+							.add(2, "hour")
+							.toISOString(),
 						status: "Accepted",
 						assignedAtUtc: dayjs().subtract(1, "day").toISOString(),
 					}
@@ -537,12 +571,20 @@ const summaryOf = (r: RouteDetail) => ({
 	status: r.status,
 });
 
-function transition(next: TripStatus, allowed: TripStatus[], expected?: number) {
+function transition(
+	next: TripStatus,
+	allowed: TripStatus[],
+	expected?: number,
+) {
 	if (expected !== undefined && expected !== driverTrip.version) {
 		fail(409, "VERSION_CONFLICT", "Chuyến đã thay đổi, vui lòng tải lại");
 	}
 	if (!allowed.includes(driverTrip.status)) {
-		fail(422, "INVALID_TRIP_STATE", `Không thể chuyển từ ${driverTrip.status} sang ${next}`);
+		fail(
+			422,
+			"INVALID_TRIP_STATE",
+			`Không thể chuyển từ ${driverTrip.status} sang ${next}`,
+		);
 	}
 	const old = driverTrip.status;
 	driverTrip.status = next;
@@ -563,10 +605,14 @@ type Collection = { id: number }[];
 
 function crud(collection: Collection, base: string) {
 	return [
-		route("GET", `${base}`, (_, q) => json(200, paginate(search(collection, q), q))),
+		route("GET", `${base}`, (_, q) =>
+			json(200, paginate(search(collection, q), q)),
+		),
 		route("GET", `${base}/(\\d+)`, ([id]) => {
 			const item = collection.find((x) => x.id === Number(id));
-			return item ? json(200, item) : problem(404, "NOT_FOUND", "Không tìm thấy");
+			return item
+				? json(200, item)
+				: problem(404, "NOT_FOUND", "Không tìm thấy");
 		}),
 		route("POST", `${base}`, (_, __, body) => {
 			const item = { status: "Draft", ...body, id: nextId(collection) };
@@ -585,7 +631,8 @@ function crud(collection: Collection, base: string) {
 				| undefined;
 			if (!item) return problem(404, "NOT_FOUND", "Không tìm thấy");
 			item.status = "Published";
-			if ("publishedAtUtc" in item || base.includes("alerts")) item.publishedAtUtc = nowIso();
+			if ("publishedAtUtc" in item || base.includes("alerts"))
+				item.publishedAtUtc = nowIso();
 			return json(200, item);
 		}),
 	];
@@ -598,9 +645,19 @@ type Handler = (
 	query: Query,
 	body: Body,
 ) => Response | Promise<Response>;
-type MockRoute = { method: string; pattern: RegExp; handler: Handler; auth: boolean };
+type MockRoute = {
+	method: string;
+	pattern: RegExp;
+	handler: Handler;
+	auth: boolean;
+};
 
-function route(method: string, path: string, handler: Handler, auth?: boolean): MockRoute {
+function route(
+	method: string,
+	path: string,
+	handler: Handler,
+	auth?: boolean,
+): MockRoute {
 	return {
 		method,
 		pattern: new RegExp(`^${path}$`),
@@ -609,8 +666,7 @@ function route(method: string, path: string, handler: Handler, auth?: boolean): 
 		auth:
 			auth ??
 			!(
-				method === "GET" &&
-				/^\/api\/v1\/(routes|stops|trips|alerts)/.test(path)
+				method === "GET" && /^\/api\/v1\/(routes|stops|trips|alerts)/.test(path)
 			),
 	};
 }
@@ -624,10 +680,14 @@ const ROUTES: MockRoute[] = [
 		me = { ...me, ...body };
 		return json(200, me);
 	}),
-	route("GET", "/api/v1/admin/users", (_, q) => json(200, paginate(search(users, q), q))),
+	route("GET", "/api/v1/admin/users", (_, q) =>
+		json(200, paginate(search(users, q), q)),
+	),
 	route("GET", "/api/v1/admin/users/([\\w-]+)", ([id]) => {
 		const u = users.find((x) => x.id === id);
-		return u ? json(200, u) : problem(404, "USER_NOT_FOUND", "Không tìm thấy người dùng");
+		return u
+			? json(200, u)
+			: problem(404, "USER_NOT_FOUND", "Không tìm thấy người dùng");
 	}),
 	route("PATCH", "/api/v1/admin/users/([\\w-]+)/status", ([id], _, body) => {
 		const u = users.find((x) => x.id === id);
@@ -653,11 +713,24 @@ const ROUTES: MockRoute[] = [
 
 	// Network (public)
 	route("GET", "/api/v1/routes", (_, q) =>
-		json(200, paginate(search(routes.filter((r) => r.status === "Published"), q).map(summaryOf), q)),
+		json(
+			200,
+			paginate(
+				search(
+					routes.filter((r) => r.status === "Published"),
+					q,
+				).map(summaryOf),
+				q,
+			),
+		),
 	),
 	route("GET", "/api/v1/routes/(\\d+)", ([id]) => {
-		const r = routes.find((x) => x.id === Number(id) && x.status === "Published");
-		return r ? json(200, routeWithAlerts(r)) : problem(404, "ROUTE_NOT_FOUND", "Không tìm thấy tuyến");
+		const r = routes.find(
+			(x) => x.id === Number(id) && x.status === "Published",
+		);
+		return r
+			? json(200, routeWithAlerts(r))
+			: problem(404, "ROUTE_NOT_FOUND", "Không tìm thấy tuyến");
 	}),
 	route("GET", "/api/v1/stops", (_, q) => {
 		let list = search(stops, q);
@@ -666,7 +739,10 @@ const ROUTES: MockRoute[] = [
 		if (q.get("lat") && q.get("lon")) {
 			const radius = Number(q.get("radiusMeters") ?? 1500);
 			list = list
-				.map((s) => ({ s, d: haversine([lon, lat], [s.longitude, s.latitude]) }))
+				.map((s) => ({
+					s,
+					d: haversine([lon, lat], [s.longitude, s.latitude]),
+				}))
 				.filter((x) => x.d <= radius)
 				.sort((a, b) => a.d - b.d)
 				.map((x) => x.s);
@@ -675,7 +751,9 @@ const ROUTES: MockRoute[] = [
 	}),
 	route("GET", "/api/v1/stops/(\\d+)", ([id]) => {
 		const s = stops.find((x) => x.id === Number(id));
-		return s ? json(200, s) : problem(404, "STOP_NOT_FOUND", "Không tìm thấy trạm");
+		return s
+			? json(200, s)
+			: problem(404, "STOP_NOT_FOUND", "Không tìm thấy trạm");
 	}),
 	route("GET", "/api/v1/routes/(\\d+)/timetable", ([id], q) => {
 		const routeId = Number(id);
@@ -687,7 +765,8 @@ const ROUTES: MockRoute[] = [
 				tripPlanId: 1000 + p.id * 100 + i,
 				patternId: p.id,
 				headsign: headsignFor(routeId, p.direction),
-				departureSeconds: 5 * 3600 + i * 15 * 60 + (p.direction === "Inbound" ? 420 : 0),
+				departureSeconds:
+					5 * 3600 + i * 15 * 60 + (p.direction === "Inbound" ? 420 : 0),
 				serviceDate,
 			})),
 		);
@@ -703,12 +782,17 @@ const ROUTES: MockRoute[] = [
 			vehicles: allPositions().filter((v) =>
 				v.tripId === DRIVER_TRIP_ID
 					? Number(id) === 1
-					: SIM_TRIPS.find((s) => s.tripId === v.tripId)?.routeId === Number(id),
+					: SIM_TRIPS.find((s) => s.tripId === v.tripId)?.routeId ===
+						Number(id),
 			),
 		}),
 	),
 	route("GET", "/api/v1/stops/(\\d+)/arrivals", ([id]) =>
-		json(200, { stopId: Number(id), snapshotAtUtc: nowIso(), arrivals: arrivalsFor(Number(id)) }),
+		json(200, {
+			stopId: Number(id),
+			snapshotAtUtc: nowIso(),
+			arrivals: arrivalsFor(Number(id)),
+		}),
 	),
 	route("GET", "/api/v1/trips/(\\d+)", ([id]) => {
 		const tripId = Number(id);
@@ -717,23 +801,31 @@ const ROUTES: MockRoute[] = [
 			return json(200, rest);
 		}
 		const sim = SIM_TRIPS.find((s) => s.tripId === tripId);
-		return sim ? json(200, simPublicTrip(sim)) : problem(404, "TRIP_NOT_FOUND", "Không tìm thấy chuyến");
+		return sim
+			? json(200, simPublicTrip(sim))
+			: problem(404, "TRIP_NOT_FOUND", "Không tìm thấy chuyến");
 	}),
 	route("GET", "/api/v1/alerts", (_, q) => {
 		const routeId = q.get("routeId");
 		const list = alerts.filter(
-			(a) => a.status === "Published" && (!routeId || a.routeId === Number(routeId)),
+			(a) =>
+				a.status === "Published" && (!routeId || a.routeId === Number(routeId)),
 		);
 		return json(200, paginate(list, q));
 	}),
 
 	// Passenger
-	route("GET", "/api/v1/me/favorites", (_, q) => json(200, paginate(favorites, q))),
+	route("GET", "/api/v1/me/favorites", (_, q) =>
+		json(200, paginate(favorites, q)),
+	),
 	route("POST", "/api/v1/me/favorites", (_, __, body) => {
 		const dup = favorites.find(
-			(f) => (body.routeId && f.routeId === body.routeId) || (body.stopId && f.stopId === body.stopId),
+			(f) =>
+				(body.routeId && f.routeId === body.routeId) ||
+				(body.stopId && f.stopId === body.stopId),
 		);
-		if (dup) return problem(409, "FAVORITE_EXISTS", "Đã có trong danh sách yêu thích");
+		if (dup)
+			return problem(409, "FAVORITE_EXISTS", "Đã có trong danh sách yêu thích");
 		const fav: Favorite = {
 			id: nextId(favorites),
 			type: body.type,
@@ -749,7 +841,9 @@ const ROUTES: MockRoute[] = [
 		if (i >= 0) favorites.splice(i, 1);
 		return noContent();
 	}),
-	route("GET", "/api/v1/me/subscriptions", (_, q) => json(200, paginate(subscriptions, q))),
+	route("GET", "/api/v1/me/subscriptions", (_, q) =>
+		json(200, paginate(subscriptions, q)),
+	),
 	route("POST", "/api/v1/me/subscriptions", (_, __, body) => {
 		const sub: Subscription = {
 			id: nextId(subscriptions),
@@ -776,10 +870,13 @@ const ROUTES: MockRoute[] = [
 	}),
 
 	// Driver
-	route("GET", "/api/v1/driver/assignments", (_, q) => json(200, paginate(assignments, q))),
+	route("GET", "/api/v1/driver/assignments", (_, q) =>
+		json(200, paginate(assignments, q)),
+	),
 	route("POST", "/api/v1/driver/assignments/(\\d+)/accept", ([id]) => {
 		const a = assignments.find((x) => x.id === Number(id));
-		if (!a) return problem(404, "ASSIGNMENT_NOT_FOUND", "Không tìm thấy phân công");
+		if (!a)
+			return problem(404, "ASSIGNMENT_NOT_FOUND", "Không tìm thấy phân công");
 		a.status = "Accepted";
 		return json(200, a);
 	}),
@@ -795,13 +892,20 @@ const ROUTES: MockRoute[] = [
 	}),
 	route("POST", "/api/v1/driver/trips/(\\d+)/pause", (_, __, body) => {
 		if (!body?.reason) fail(400, "REASON_REQUIRED", "Cần nhập lý do tạm dừng");
-		return json(200, transition("Paused", ["InProgress"], body?.expectedVersion));
+		return json(
+			200,
+			transition("Paused", ["InProgress"], body?.expectedVersion),
+		);
 	}),
 	route("POST", "/api/v1/driver/trips/(\\d+)/resume", (_, __, body) =>
 		json(200, transition("InProgress", ["Paused"], body?.expectedVersion)),
 	),
 	route("POST", "/api/v1/driver/trips/(\\d+)/complete", (_, __, body) => {
-		const t = transition("Completed", ["InProgress", "Paused"], body?.expectedVersion);
+		const t = transition(
+			"Completed",
+			["InProgress", "Paused"],
+			body?.expectedVersion,
+		);
 		driverTrip.endedAtUtc = nowIso();
 		// The next shift: reset after a moment so the demo can run again.
 		setTimeout(() => {
@@ -815,32 +919,40 @@ const ROUTES: MockRoute[] = [
 		return json(200, t);
 	}),
 	...(["arrive", "skip"] as const).map((kind) =>
-		route("POST", `/api/v1/driver/trips/(\\d+)/stops/${kind}`, (_, __, body) => {
-			if (driverTrip.status !== "InProgress") {
-				fail(422, "TRIP_NOT_IN_PROGRESS", "Chuyến chưa bắt đầu hoặc đang tạm dừng");
-			}
-			if (body.expectedVersion !== driverTrip.version) {
-				fail(409, "VERSION_CONFLICT", "Chuyến đã thay đổi, vui lòng tải lại");
-			}
-			const expected = outbound(1).stops[driverTrip.nextStopIndex];
-			if (!expected || expected.stopId !== body.stopId) {
-				fail(422, "STOP_OUT_OF_ORDER", "Sai thứ tự trạm");
-			}
-			if (kind === "skip" && !body.reason) {
-				fail(400, "REASON_REQUIRED", "Bỏ trạm phải có lý do");
-			}
-			driverTrip.nextStopIndex += 1;
-			driverTrip.version += 1;
-			return json(200, {
-				tripId: DRIVER_TRIP_ID,
-				eventType: kind === "arrive" ? "StopArrive" : "StopSkip",
-				stopId: body.stopId,
-				stopSequence: body.stopSequence,
-				tripVersion: driverTrip.version,
-				eventSequence: driverTrip.version + 4,
-				occurredAtUtc: nowIso(),
-			});
-		}),
+		route(
+			"POST",
+			`/api/v1/driver/trips/(\\d+)/stops/${kind}`,
+			(_, __, body) => {
+				if (driverTrip.status !== "InProgress") {
+					fail(
+						422,
+						"TRIP_NOT_IN_PROGRESS",
+						"Chuyến chưa bắt đầu hoặc đang tạm dừng",
+					);
+				}
+				if (body.expectedVersion !== driverTrip.version) {
+					fail(409, "VERSION_CONFLICT", "Chuyến đã thay đổi, vui lòng tải lại");
+				}
+				const expected = outbound(1).stops[driverTrip.nextStopIndex];
+				if (!expected || expected.stopId !== body.stopId) {
+					fail(422, "STOP_OUT_OF_ORDER", "Sai thứ tự trạm");
+				}
+				if (kind === "skip" && !body.reason) {
+					fail(400, "REASON_REQUIRED", "Bỏ trạm phải có lý do");
+				}
+				driverTrip.nextStopIndex += 1;
+				driverTrip.version += 1;
+				return json(200, {
+					tripId: DRIVER_TRIP_ID,
+					eventType: kind === "arrive" ? "StopArrive" : "StopSkip",
+					stopId: body.stopId,
+					stopSequence: body.stopSequence,
+					tripVersion: driverTrip.version,
+					eventSequence: driverTrip.version + 4,
+					occurredAtUtc: nowIso(),
+				});
+			},
+		),
 	),
 	route("POST", "/api/v1/driver/trips/(\\d+)/locations", ([id], _, body) => {
 		if (body.sequence <= driverTrip.lastSequence) {
@@ -899,10 +1011,14 @@ const ROUTES: MockRoute[] = [
 	}),
 
 	// Admin: network
-	route("GET", "/api/v1/admin/routes", (_, q) => json(200, paginate(search(routes, q).map(summaryOf), q))),
+	route("GET", "/api/v1/admin/routes", (_, q) =>
+		json(200, paginate(search(routes, q).map(summaryOf), q)),
+	),
 	route("GET", "/api/v1/admin/routes/(\\d+)", ([id]) => {
 		const r = routes.find((x) => x.id === Number(id));
-		return r ? json(200, routeWithAlerts(r)) : problem(404, "ROUTE_NOT_FOUND", "Không tìm thấy tuyến");
+		return r
+			? json(200, routeWithAlerts(r))
+			: problem(404, "ROUTE_NOT_FOUND", "Không tìm thấy tuyến");
 	}),
 	route("POST", "/api/v1/admin/routes", (_, __, body) => {
 		if (routes.some((r) => r.code === body.code)) {
@@ -930,15 +1046,20 @@ const ROUTES: MockRoute[] = [
 	route("POST", "/api/v1/admin/routes/(\\d+)/publish", ([id]) => {
 		const r = routes.find((x) => x.id === Number(id));
 		if (!r) return problem(404, "ROUTE_NOT_FOUND", "Không tìm thấy tuyến");
-		if (!r.patterns.length) return problem(422, "ROUTE_HAS_NO_PATTERN", "Tuyến chưa có lộ trình");
+		if (!r.patterns.length)
+			return problem(422, "ROUTE_HAS_NO_PATTERN", "Tuyến chưa có lộ trình");
 		r.status = "Published";
 		return json(200, r);
 	}),
 	...crud(stops, "/api/v1/admin/stops"),
-	route("GET", "/api/v1/admin/patterns", (_, q) => json(200, paginate(search(allPatterns(), q), q))),
+	route("GET", "/api/v1/admin/patterns", (_, q) =>
+		json(200, paginate(search(allPatterns(), q), q)),
+	),
 	route("GET", "/api/v1/admin/patterns/(\\d+)", ([id]) => {
 		const p = allPatterns().find((x) => x.id === Number(id));
-		return p ? json(200, p) : problem(404, "PATTERN_NOT_FOUND", "Không tìm thấy lộ trình");
+		return p
+			? json(200, p)
+			: problem(404, "PATTERN_NOT_FOUND", "Không tìm thấy lộ trình");
 	}),
 	route("POST", "/api/v1/admin/patterns", (_, __, body) => {
 		const r = routes.find((x) => x.id === Number(body.routeId));
@@ -982,23 +1103,35 @@ const ROUTES: MockRoute[] = [
 	// Admin: scheduling
 	...crud(calendars, "/api/v1/admin/calendars"),
 	...crud(tripPlans, "/api/v1/admin/trip-plans"),
-	route("PUT", "/api/v1/admin/trip-plans/(\\d+)/stop-times", ([id], _, body) => {
-		const p = tripPlans.find((x) => x.id === Number(id));
-		if (!p) return problem(404, "NOT_FOUND", "Không tìm thấy");
-		p.stopTimes = body.stopTimes;
-		return json(200, p);
-	}),
+	route(
+		"PUT",
+		"/api/v1/admin/trip-plans/(\\d+)/stop-times",
+		([id], _, body) => {
+			const p = tripPlans.find((x) => x.id === Number(id));
+			if (!p) return problem(404, "NOT_FOUND", "Không tìm thấy");
+			p.stopTimes = body.stopTimes;
+			return json(200, p);
+		},
+	),
 	route("POST", "/api/v1/admin/trips/generate", (_, __, body) => {
 		const created = tripPlans.filter((p) => p.status === "Published").length;
-		return json(200, { serviceDate: body.serviceDate, createdCount: created, existingCount: SIM_TRIPS.length + 1 });
+		return json(200, {
+			serviceDate: body.serviceDate,
+			createdCount: created,
+			existingCount: SIM_TRIPS.length + 1,
+		});
 	}),
 
 	// Admin: fleet
 	...crud(vehicles, "/api/v1/admin/vehicles"),
-	route("GET", "/api/v1/admin/drivers", (_, q) => json(200, paginate(search(drivers, q), q))),
+	route("GET", "/api/v1/admin/drivers", (_, q) =>
+		json(200, paginate(search(drivers, q), q)),
+	),
 	route("GET", "/api/v1/admin/drivers/([\\w-]+)", ([id]) => {
 		const d = drivers.find((x) => x.userId === id);
-		return d ? json(200, d) : problem(404, "DRIVER_NOT_FOUND", "Không tìm thấy tài xế");
+		return d
+			? json(200, d)
+			: problem(404, "DRIVER_NOT_FOUND", "Không tìm thấy tài xế");
 	}),
 	route("POST", "/api/v1/admin/drivers", (_, __, body) => {
 		if (drivers.some((d) => d.userId === body.userId)) {
@@ -1018,7 +1151,8 @@ const ROUTES: MockRoute[] = [
 		const d = drivers.find((x) => x.userId === id);
 		if (!d) return problem(404, "DRIVER_NOT_FOUND", "Không tìm thấy tài xế");
 		Object.assign(d, body);
-		if (body.eligibilityStatus === "Active" && !d.approvedAtUtc) d.approvedAtUtc = nowIso();
+		if (body.eligibilityStatus === "Active" && !d.approvedAtUtc)
+			d.approvedAtUtc = nowIso();
 		return json(200, d);
 	}),
 
@@ -1031,12 +1165,23 @@ const ROUTES: MockRoute[] = [
 		if (status) list = list.filter((t) => t.status === status);
 		return json(200, paginate(list, q));
 	}),
-	route("GET", "/api/v1/admin/trips/(\\d+)", ([id]) => json(200, adminTripDetail(Number(id)))),
+	route("GET", "/api/v1/admin/trips/(\\d+)", ([id]) =>
+		json(200, adminTripDetail(Number(id))),
+	),
 	route("POST", "/api/v1/admin/trips/(\\d+)/assignments", ([id], _, body) => {
 		const busy = [...adminAssignments.values()].some(
-			(a) => a && a.tripId !== Number(id) && (a.driverUserId === body.driverUserId || a.vehicleId === body.vehicleId),
+			(a) =>
+				a &&
+				a.tripId !== Number(id) &&
+				(a.driverUserId === body.driverUserId ||
+					a.vehicleId === body.vehicleId),
 		);
-		if (busy) return problem(409, "ASSIGNMENT_CONFLICT", "Tài xế hoặc xe đã được phân công");
+		if (busy)
+			return problem(
+				409,
+				"ASSIGNMENT_CONFLICT",
+				"Tài xế hoặc xe đã được phân công",
+			);
 		const a: Assignment = {
 			id: 500 + Number(id),
 			tripId: Number(id),
@@ -1057,7 +1202,14 @@ const ROUTES: MockRoute[] = [
 	route("POST", "/api/v1/admin/trips/(\\d+)/commands", ([id], _, body) => {
 		if (!body.reason) return problem(400, "REASON_REQUIRED", "Cần nhập lý do");
 		if (Number(id) === DRIVER_TRIP_ID) {
-			return json(200, transition("Cancelled", ["Ready", "InProgress", "Paused"], body.expectedVersion));
+			return json(
+				200,
+				transition(
+					"Cancelled",
+					["Ready", "InProgress", "Paused"],
+					body.expectedVersion,
+				),
+			);
 		}
 		return json(200, {
 			tripId: Number(id),
@@ -1073,18 +1225,23 @@ const ROUTES: MockRoute[] = [
 		const routeId = q.get("routeId");
 		if (routeId) {
 			positions = positions.filter((v) =>
-				v.tripId === DRIVER_TRIP_ID ? routeId === "1" : SIM_TRIPS.find((s) => s.tripId === v.tripId)?.routeId === Number(routeId),
+				v.tripId === DRIVER_TRIP_ID
+					? routeId === "1"
+					: SIM_TRIPS.find((s) => s.tripId === v.tripId)?.routeId ===
+						Number(routeId),
 			);
 		}
 		const freshness = q.get("freshness");
-		if (freshness) positions = positions.filter((v) => v.freshness === freshness);
+		if (freshness)
+			positions = positions.filter((v) => v.freshness === freshness);
 		return json(200, {
 			generatedAtUtc: nowIso(),
 			counts: {
 				inProgress: positions.length,
 				paused: driverTrip.status === "Paused" ? 1 : 0,
 				staleVehicles: positions.filter((v) => v.freshness === "Stale").length,
-				offlineVehicles: vehicles.filter((v) => v.status === "Maintenance").length,
+				offlineVehicles: vehicles.filter((v) => v.status === "Maintenance")
+					.length,
 			},
 			vehicles: positions,
 			activeAlerts: activeAlertsFor(),
@@ -1100,41 +1257,50 @@ const ROUTES: MockRoute[] = [
 		a.endsAtUtc = nowIso();
 		return json(200, a);
 	}),
-	route("GET", "/api/v1/admin/reports/(on-time|trips|gps-coverage)", ([kind], q) => {
-		const metrics = {
-			"on-time": [
-				{ name: "onTimeRate", value: 87.4, unit: "%" },
-				{ name: "averageDelay", value: 2.6, unit: "min" },
-				{ name: "measuredArrivals", value: 4210, unit: "arrivals" },
-			],
-			trips: [
-				{ name: "completedTrips", value: 150, unit: "trips" },
-				{ name: "cancelledTrips", value: 3, unit: "trips" },
-				{ name: "scheduledTrips", value: 156, unit: "trips" },
-			],
-			"gps-coverage": [
-				{ name: "coverage", value: 94.1, unit: "%" },
-				{ name: "staleSamples", value: 312, unit: "samples" },
-				{ name: "offlineMinutes", value: 48, unit: "min" },
-			],
-		}[kind as "on-time" | "trips" | "gps-coverage"];
-		return json(200, {
-			reportType: kind,
-			fromDate: q.get("fromDate"),
-			toDate: q.get("toDate"),
-			generatedAtUtc: nowIso(),
-			metrics,
-		});
-	}),
+	route(
+		"GET",
+		"/api/v1/admin/reports/(on-time|trips|gps-coverage)",
+		([kind], q) => {
+			const metrics = {
+				"on-time": [
+					{ name: "onTimeRate", value: 87.4, unit: "%" },
+					{ name: "averageDelay", value: 2.6, unit: "min" },
+					{ name: "measuredArrivals", value: 4210, unit: "arrivals" },
+				],
+				trips: [
+					{ name: "completedTrips", value: 150, unit: "trips" },
+					{ name: "cancelledTrips", value: 3, unit: "trips" },
+					{ name: "scheduledTrips", value: 156, unit: "trips" },
+				],
+				"gps-coverage": [
+					{ name: "coverage", value: 94.1, unit: "%" },
+					{ name: "staleSamples", value: 312, unit: "samples" },
+					{ name: "offlineMinutes", value: 48, unit: "min" },
+				],
+			}[kind as "on-time" | "trips" | "gps-coverage"];
+			return json(200, {
+				reportType: kind,
+				fromDate: q.get("fromDate"),
+				toDate: q.get("toDate"),
+				generatedAtUtc: nowIso(),
+				metrics,
+			});
+		},
+	),
 	route("GET", "/api/v1/admin/reports/export", (_, q) => {
 		const rows = Array.from({ length: 7 }, (_, i) => {
-			const d = dayjs(q.get("toDate") ?? undefined).subtract(i, "day").format("YYYY-MM-DD");
+			const d = dayjs(q.get("toDate") ?? undefined)
+				.subtract(i, "day")
+				.format("YYYY-MM-DD");
 			return `${d},${110 + i * 3},${i % 3}`;
 		});
-		return new Response(`serviceDate,completedTrips,cancelledTrips\n${rows.join("\n")}\n`, {
-			status: 200,
-			headers: { "content-type": "text/csv" },
-		});
+		return new Response(
+			`serviceDate,completedTrips,cancelledTrips\n${rows.join("\n")}\n`,
+			{
+				status: 200,
+				headers: { "content-type": "text/csv" },
+			},
+		);
 	}),
 	route("GET", "/api/v1/admin/audit-logs", (_, q) => {
 		let list = [...auditLogs];
@@ -1152,13 +1318,16 @@ const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Drop-in for `fetch`, answering from the tables above. */
 export const mockFetch: typeof fetch = async (input, init) => {
-	const { path, query } = parseUrl(typeof input === "string" ? input : input.toString());
+	const { path, query } = parseUrl(
+		typeof input === "string" ? input : input.toString(),
+	);
 	const method = (init?.method ?? "GET").toUpperCase();
 	await delay(120 + Math.random() * 200);
 
-	const match = ROUTES.map((r) => ({ r, m: r.method === method ? r.pattern.exec(path) : null })).find(
-		(x) => x.m,
-	);
+	const match = ROUTES.map((r) => ({
+		r,
+		m: r.method === method ? r.pattern.exec(path) : null,
+	})).find((x) => x.m);
 	if (!match?.m) {
 		return problem(404, "MOCK_NOT_FOUND", `No mock for ${method} ${path}`);
 	}
@@ -1166,10 +1335,14 @@ export const mockFetch: typeof fetch = async (input, init) => {
 		return problem(401, "UNAUTHENTICATED", "Chưa đăng nhập");
 	}
 	try {
-		const body = typeof init?.body === "string" && init.body ? JSON.parse(init.body) : undefined;
+		const body =
+			typeof init?.body === "string" && init.body
+				? JSON.parse(init.body)
+				: undefined;
 		return await match.r.handler(match.m.slice(1), query, body);
 	} catch (error) {
-		if (error instanceof MockProblem) return problem(error.status, error.code, error.message);
+		if (error instanceof MockProblem)
+			return problem(error.status, error.code, error.message);
 		return problem(500, "MOCK_ERROR", String(error));
 	}
 };

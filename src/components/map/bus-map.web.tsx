@@ -182,8 +182,22 @@ export default function BusMap({
 	);
 
 	// Latest values for the map's own event handlers.
-	const latest = useRef({ data, colors, labelMinZoom, onStopPress, onVehiclePress, onMapPress });
-	latest.current = { data, colors, labelMinZoom, onStopPress, onVehiclePress, onMapPress };
+	const latest = useRef({
+		data,
+		colors,
+		labelMinZoom,
+		onStopPress,
+		onVehiclePress,
+		onMapPress,
+	});
+	latest.current = {
+		data,
+		colors,
+		labelMinZoom,
+		onStopPress,
+		onVehiclePress,
+		onMapPress,
+	};
 
 	// Create the map once.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: created once; theme changes swap the style below
@@ -191,7 +205,9 @@ export default function BusMap({
 		if (!containerRef.current) return;
 		const map = new maplibregl.Map({
 			container: containerRef.current,
-			style: (isDark ? mapDarkStyle : mapStyle) as maplibregl.StyleSpecification,
+			style: (isDark
+				? mapDarkStyle
+				: mapStyle) as maplibregl.StyleSpecification,
 			center: DEFAULT_CENTER,
 			zoom: DEFAULT_ZOOM,
 			attributionControl: false,
@@ -252,7 +268,9 @@ export default function BusMap({
 	useEffect(() => {
 		const map = mapRef.current;
 		if (!map) return;
-		map.setStyle((isDark ? mapDarkStyle : mapStyle) as maplibregl.StyleSpecification);
+		map.setStyle(
+			(isDark ? mapDarkStyle : mapStyle) as maplibregl.StyleSpecification,
+		);
 	}, [isDark]);
 
 	// New data: replace the GeoJSON in place, no layer rebuild.

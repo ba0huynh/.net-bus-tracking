@@ -50,7 +50,10 @@ export default function DesktopSidebar() {
 								!active && hovered && { backgroundColor: colors.background },
 							]}
 						>
-							<item.Icon size={20} color={active ? colors.primary : colors.textMuted} />
+							<item.Icon
+								size={20}
+								color={active ? colors.primary : colors.textMuted}
+							/>
 							<Text
 								style={[
 									styles.itemLabel,
@@ -84,7 +87,10 @@ export default function DesktopSidebar() {
 						</Pressable>
 					</>
 				) : (
-					<Pressable style={styles.signIn} onPress={() => router.push("/signin")}>
+					<Pressable
+						style={styles.signIn}
+						onPress={() => router.push("/signin")}
+					>
 						<LogIn size={18} color={colors.primary} />
 						<Text style={{ color: colors.primary, fontWeight: "700" }}>
 							{t("account.signIn")}
@@ -104,7 +110,12 @@ const styles = StyleSheet.create({
 		padding: 16,
 		gap: 16,
 	},
-	brand: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 4 },
+	brand: {
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 10,
+		paddingVertical: 4,
+	},
 	logo: {
 		width: 36,
 		height: 36,

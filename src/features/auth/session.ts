@@ -4,11 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import i18n from "i18next";
 import { Platform } from "react-native";
 import env from "@/../env";
-import {
-	clearCsrfToken,
-	isUnauthorized,
-	onUnauthorized,
-} from "@/api/client";
+import { clearCsrfToken, isUnauthorized, onUnauthorized } from "@/api/client";
 import { identityApi } from "@/api/endpoints/identity";
 import { PRIVATE_KEYS, qk } from "@/api/query-keys";
 import type { UpdateMeRequest, User } from "@/api/types";

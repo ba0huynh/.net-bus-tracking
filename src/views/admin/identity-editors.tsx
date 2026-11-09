@@ -36,7 +36,11 @@ function CheckRow({
 		<Pressable
 			onPress={onToggle}
 			disabled={disabled}
-			style={[styles.check, { borderBottomColor: colors.border }, disabled && { opacity: 0.5 }]}
+			style={[
+				styles.check,
+				{ borderBottomColor: colors.border },
+				disabled && { opacity: 0.5 },
+			]}
 			accessibilityRole="checkbox"
 			accessibilityState={{ checked }}
 		>
@@ -70,7 +74,8 @@ export function UserEditor({ user }: { user: User }) {
 		.map((r) => r.id);
 	const [picked, setPicked] = useState<string[] | null>(null);
 	const roleIds = picked ?? initialRoleIds;
-	const canEditRoles = isSuperAdmin(me) || me?.permissions.includes(Permissions.UsersRolesManage);
+	const canEditRoles =
+		isSuperAdmin(me) || me?.permissions.includes(Permissions.UsersRolesManage);
 	const disabling = user.status === "Active";
 
 	return (
@@ -84,7 +89,11 @@ export function UserEditor({ user }: { user: User }) {
 			</View>
 
 			<FormField label={t("admin.statusReason")}>
-				<Input value={reason} onChangeText={setReason} placeholder={t("admin.statusReasonPlaceholder")} />
+				<Input
+					value={reason}
+					onChangeText={setReason}
+					placeholder={t("admin.statusReasonPlaceholder")}
+				/>
 			</FormField>
 			<Button
 				variant={disabling ? "destructive" : "default"}
@@ -94,7 +103,10 @@ export function UserEditor({ user }: { user: User }) {
 				onPress={() =>
 					setStatus.mutate({
 						id: user.id,
-						body: { status: disabling ? "Disabled" : "Active", reason: reason.trim() || undefined },
+						body: {
+							status: disabling ? "Disabled" : "Active",
+							reason: reason.trim() || undefined,
+						},
 					})
 				}
 			/>
@@ -110,7 +122,9 @@ export function UserEditor({ user }: { user: User }) {
 					disabled={!canEditRoles}
 					onToggle={() =>
 						setPicked(
-							roleIds.includes(r.id) ? roleIds.filter((x) => x !== r.id) : [...roleIds, r.id],
+							roleIds.includes(r.id)
+								? roleIds.filter((x) => x !== r.id)
+								: [...roleIds, r.id],
 						)
 					}
 				/>
@@ -134,11 +148,14 @@ export function RoleEditor({ role }: { role: Role }) {
 	const all = [...new Set([...known, ...role.permissions])];
 	const [codes, setCodes] = useState<string[]>(role.permissions);
 	const changed =
-		codes.length !== role.permissions.length || codes.some((c) => !role.permissions.includes(c));
+		codes.length !== role.permissions.length ||
+		codes.some((c) => !role.permissions.includes(c));
 
 	return (
 		<>
-			{role.description ? <Text variant="muted">{role.description}</Text> : null}
+			{role.description ? (
+				<Text variant="muted">{role.description}</Text>
+			) : null}
 			<Text style={styles.section}>{t("admin.permissions")}</Text>
 			{all.map((code) => (
 				<CheckRow
@@ -146,7 +163,11 @@ export function RoleEditor({ role }: { role: Role }) {
 					label={code}
 					checked={codes.includes(code)}
 					onToggle={() =>
-						setCodes(codes.includes(code) ? codes.filter((c) => c !== code) : [...codes, code])
+						setCodes(
+							codes.includes(code)
+								? codes.filter((c) => c !== code)
+								: [...codes, code],
+						)
 					}
 				/>
 			))}

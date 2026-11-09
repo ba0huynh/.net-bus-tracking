@@ -99,7 +99,12 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 			{ key: "code", label: "fields.code", type: "text", required: true },
 			{ key: "name", label: "fields.name", type: "text", required: true },
 			{ key: "description", label: "fields.description", type: "textarea" },
-			{ key: "color", label: "fields.color", type: "color", initial: "#2C7BE5" },
+			{
+				key: "color",
+				label: "fields.color",
+				type: "color",
+				initial: "#2C7BE5",
+			},
 		],
 	},
 	stops: {
@@ -110,16 +115,32 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		permissions: [Permissions.NetworkManage],
 		idOf: (s: Stop) => s.id,
 		titleOf: (s: Stop) => s.name,
-		subtitleOf: (s: Stop) => `${s.code} · ${s.latitude.toFixed(5)}, ${s.longitude.toFixed(5)}`,
+		subtitleOf: (s: Stop) =>
+			`${s.code} · ${s.latitude.toFixed(5)}, ${s.longitude.toFixed(5)}`,
 		statusOf: (s: Stop) => s.status,
 		statusFilters: ["Active", "Inactive"],
 		fields: [
 			{ key: "code", label: "fields.code", type: "text", required: true },
 			{ key: "name", label: "fields.name", type: "text", required: true },
 			{ key: "address", label: "fields.address", type: "text" },
-			{ key: "latitude", label: "fields.latitude", type: "number", required: true },
-			{ key: "longitude", label: "fields.longitude", type: "number", required: true },
-			{ key: "isAccessible", label: "fields.isAccessible", type: "boolean", initial: true },
+			{
+				key: "latitude",
+				label: "fields.latitude",
+				type: "number",
+				required: true,
+			},
+			{
+				key: "longitude",
+				label: "fields.longitude",
+				type: "number",
+				required: true,
+			},
+			{
+				key: "isAccessible",
+				label: "fields.isAccessible",
+				type: "boolean",
+				initial: true,
+			},
 			{
 				key: "status",
 				label: "fields.status",
@@ -142,8 +163,19 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		statusOf: (p: RoutePattern) => p.status,
 		statusFilters: PUBLISH,
 		fields: [
-			{ key: "routeId", label: "fields.routeId", type: "number", required: true, createOnly: true },
-			{ key: "patternCode", label: "fields.patternCode", type: "text", required: true },
+			{
+				key: "routeId",
+				label: "fields.routeId",
+				type: "number",
+				required: true,
+				createOnly: true,
+			},
+			{
+				key: "patternCode",
+				label: "fields.patternCode",
+				type: "text",
+				required: true,
+			},
 			{ key: "name", label: "fields.name", type: "text", required: true },
 			{
 				key: "direction",
@@ -173,12 +205,37 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		statusFilters: PUBLISH,
 		fields: [
 			{ key: "name", label: "fields.name", type: "text", required: true },
-			{ key: "startDate", label: "fields.startDate", type: "date", required: true },
+			{
+				key: "startDate",
+				label: "fields.startDate",
+				type: "date",
+				required: true,
+			},
 			{ key: "endDate", label: "fields.endDate", type: "date", required: true },
-			...(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const).map(
-				(d, i): FieldDef => ({ key: d, label: `weekdays.${d}`, type: "boolean", initial: i < 5 }),
+			...(
+				[
+					"monday",
+					"tuesday",
+					"wednesday",
+					"thursday",
+					"friday",
+					"saturday",
+					"sunday",
+				] as const
+			).map(
+				(d, i): FieldDef => ({
+					key: d,
+					label: `weekdays.${d}`,
+					type: "boolean",
+					initial: i < 5,
+				}),
 			),
-			{ key: "exceptions", label: "fields.exceptions", type: "json", initial: [] },
+			{
+				key: "exceptions",
+				label: "fields.exceptions",
+				type: "json",
+				initial: [],
+			},
 			{
 				key: "status",
 				label: "fields.status",
@@ -196,15 +253,31 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		Icon: Clock,
 		permissions: [Permissions.ScheduleManage],
 		idOf: (p: TripPlan) => p.id,
-		titleOf: (p: TripPlan) => `${formatServiceSeconds(p.plannedStartSeconds)} · ${p.publicHeadsign}`,
+		titleOf: (p: TripPlan) =>
+			`${formatServiceSeconds(p.plannedStartSeconds)} · ${p.publicHeadsign}`,
 		subtitleOf: (p: TripPlan) =>
 			`pattern #${p.routePatternId} · calendar #${p.serviceCalendarId} · ${p.stopTimes.length} stops`,
 		statusOf: (p: TripPlan) => p.status,
 		statusFilters: PUBLISH,
 		fields: [
-			{ key: "routePatternId", label: "fields.routePatternId", type: "number", required: true },
-			{ key: "serviceCalendarId", label: "fields.serviceCalendarId", type: "number", required: true },
-			{ key: "publicHeadsign", label: "fields.headsign", type: "text", required: true },
+			{
+				key: "routePatternId",
+				label: "fields.routePatternId",
+				type: "number",
+				required: true,
+			},
+			{
+				key: "serviceCalendarId",
+				label: "fields.serviceCalendarId",
+				type: "number",
+				required: true,
+			},
+			{
+				key: "publicHeadsign",
+				label: "fields.headsign",
+				type: "text",
+				required: true,
+			},
 			{
 				key: "plannedStartSeconds",
 				label: "fields.plannedStart",
@@ -226,10 +299,25 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		statusOf: (v: Vehicle) => v.status,
 		statusFilters: ["Available", "InService", "Maintenance", "Retired"],
 		fields: [
-			{ key: "fleetNumber", label: "fields.fleetNumber", type: "text", required: true },
-			{ key: "publicLabel", label: "fields.publicLabel", type: "text", required: true },
+			{
+				key: "fleetNumber",
+				label: "fields.fleetNumber",
+				type: "text",
+				required: true,
+			},
+			{
+				key: "publicLabel",
+				label: "fields.publicLabel",
+				type: "text",
+				required: true,
+			},
 			{ key: "plateNumber", label: "fields.plateNumber", type: "text" },
-			{ key: "capacity", label: "fields.capacity", type: "number", initial: 60 },
+			{
+				key: "capacity",
+				label: "fields.capacity",
+				type: "number",
+				initial: 60,
+			},
 			{
 				key: "status",
 				label: "fields.status",
@@ -248,12 +336,25 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		idOf: (d: Driver) => d.userId,
 		titleOf: (d: Driver) => `${d.displayName} · ${d.employeeCode}`,
 		subtitleOf: (d: Driver) =>
-			d.approvedAtUtc ? formatDateTime(d.approvedAtUtc) : (d.licenseReference ?? ""),
+			d.approvedAtUtc
+				? formatDateTime(d.approvedAtUtc)
+				: (d.licenseReference ?? ""),
 		statusOf: (d: Driver) => d.eligibilityStatus,
 		statusFilters: ["Pending", "Active", "Suspended"],
 		fields: [
-			{ key: "userId", label: "fields.userId", type: "text", required: true, createOnly: true },
-			{ key: "employeeCode", label: "fields.employeeCode", type: "text", required: true },
+			{
+				key: "userId",
+				label: "fields.userId",
+				type: "text",
+				required: true,
+				createOnly: true,
+			},
+			{
+				key: "employeeCode",
+				label: "fields.employeeCode",
+				type: "text",
+				required: true,
+			},
 			{
 				key: "eligibilityStatus",
 				label: "fields.eligibility",
@@ -261,7 +362,11 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 				options: opts(["Pending", "Active", "Suspended"]),
 				initial: "Pending",
 			},
-			{ key: "licenseReference", label: "fields.licenseReference", type: "text" },
+			{
+				key: "licenseReference",
+				label: "fields.licenseReference",
+				type: "text",
+			},
 		],
 	},
 	alerts: {
@@ -286,7 +391,12 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 				options: opts(["Info", "Warning", "Critical"]),
 				initial: "Warning",
 			},
-			{ key: "startsAtUtc", label: "fields.startsAt", type: "datetime", required: true },
+			{
+				key: "startsAtUtc",
+				label: "fields.startsAt",
+				type: "datetime",
+				required: true,
+			},
 			{ key: "endsAtUtc", label: "fields.endsAt", type: "datetime" },
 			{ key: "routeId", label: "fields.routeId", type: "number" },
 			{ key: "stopId", label: "fields.stopId", type: "number" },
@@ -314,7 +424,8 @@ export const RESOURCES: Record<AdminResource, ResourceConfig> = {
 		permissions: [Permissions.UsersRolesManage],
 		idOf: (r: Role) => r.id,
 		titleOf: (r: Role) => r.name,
-		subtitleOf: (r: Role) => `${r.description ?? ""} · ${r.permissions.length} permissions`,
+		subtitleOf: (r: Role) =>
+			`${r.description ?? ""} · ${r.permissions.length} permissions`,
 		fields: [],
 	},
 	auditLogs: {

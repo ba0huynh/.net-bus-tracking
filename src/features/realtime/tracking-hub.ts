@@ -79,22 +79,24 @@ function applyVehicleLocation(e: VehicleLocationUpdatedEvent) {
 
 function applyPredictions(e: ArrivalPredictionsUpdatedEvent) {
 	for (const p of e.predictions) {
-		queryClient.setQueryData<StopArrivals>(qk.stops.arrivals(p.stopId), (old) =>
-			old
-				? {
-						...old,
-						arrivals: old.arrivals.map((a) =>
-							a.tripId === e.tripId
-								? {
-										...a,
-										predictedArrivalAtUtc: p.predictedArrivalAtUtc,
-										calculatedAtUtc: e.generatedAtUtc,
-										status: p.status,
-									}
-								: a,
-						),
-					}
-				: old,
+		queryClient.setQueryData<StopArrivals>(
+			qk.stops.arrivals(p.stopId),
+			(old) =>
+				old
+					? {
+							...old,
+							arrivals: old.arrivals.map((a) =>
+								a.tripId === e.tripId
+									? {
+											...a,
+											predictedArrivalAtUtc: p.predictedArrivalAtUtc,
+											calculatedAtUtc: e.generatedAtUtc,
+											status: p.status,
+										}
+									: a,
+							),
+						}
+					: old,
 		);
 	}
 }
@@ -163,7 +165,9 @@ async function ensureStarted(): Promise<HubConnection | null> {
 			});
 	}
 	await starting;
-	return connection.state === HubConnectionState.Connected ? connection : null;
+	// Read again: `start()` changed it while we waited.
+	const hub = connection as HubConnection;
+	return hub.state === HubConnectionState.Connected ? hub : null;
 }
 
 async function invoke(method: string, arg: unknown) {

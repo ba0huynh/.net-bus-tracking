@@ -32,7 +32,12 @@ export function ErrorState({
 				{errorMessage(error, t("errors.generic"))}
 			</Text>
 			{onRetry ? (
-				<Button variant="outline" size="sm" label={t("common.retry")} onPress={onRetry} />
+				<Button
+					variant="outline"
+					size="sm"
+					label={t("common.retry")}
+					onPress={onRetry}
+				/>
 			) : null}
 		</View>
 	);

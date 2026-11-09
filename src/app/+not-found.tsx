@@ -10,7 +10,12 @@ export default function NotFound() {
 		<Screen title={t("errors.notFound")} back scroll={false}>
 			<EmptyState
 				title={t("errors.notFoundHint")}
-				action={<Button label={t("common.home")} onPress={() => router.replace("/")} />}
+				action={
+					<Button
+						label={t("common.home")}
+						onPress={() => router.replace("/")}
+					/>
+				}
 			/>
 		</Screen>
 	);

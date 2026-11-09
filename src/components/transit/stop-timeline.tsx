@@ -42,7 +42,14 @@ export default function StopTimeline({
 							<View
 								style={[
 									styles.line,
-									{ backgroundColor: i === 0 ? "transparent" : passed || next ? color : colors.border },
+									{
+										backgroundColor:
+											i === 0
+												? "transparent"
+												: passed || next
+													? color
+													: colors.border,
+									},
 								]}
 							/>
 							<View
@@ -60,7 +67,11 @@ export default function StopTimeline({
 									styles.line,
 									{
 										backgroundColor:
-											i === ordered.length - 1 ? "transparent" : passed ? color : colors.border,
+											i === ordered.length - 1
+												? "transparent"
+												: passed
+													? color
+													: colors.border,
 									},
 								]}
 							/>

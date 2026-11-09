@@ -16,7 +16,14 @@ import ListRow from "@/components/ui/list-row";
 import Segmented from "@/components/ui/segmented";
 import { useRouteLookup } from "@/features/network/network.hooks";
 
-const STATUSES = ["Scheduled", "Ready", "InProgress", "Paused", "Completed", "Cancelled"];
+const STATUSES = [
+	"Scheduled",
+	"Ready",
+	"InProgress",
+	"Paused",
+	"Completed",
+	"Cancelled",
+];
 
 /** The day's trips, filtered by route and status; generate them from plans. */
 export default function TripsView() {
@@ -51,21 +58,31 @@ export default function TripsView() {
 							onSuccess: (r) =>
 								Toast.show({
 									type: "success",
-									text1: t("admin.generated", { created: r.createdCount, existing: r.existingCount }),
+									text1: t("admin.generated", {
+										created: r.createdCount,
+										existing: r.existingCount,
+									}),
 								}),
 						})
 					}
 				/>
 			}
 		>
-			<DateStepper value={serviceDate} onChange={setDate} label={t("routes.serviceDate")} />
+			<DateStepper
+				value={serviceDate}
+				onChange={setDate}
+				label={t("routes.serviceDate")}
+			/>
 			<Segmented
 				scrollable
 				value={routeId}
 				onChange={setRouteId}
 				options={[
 					{ value: "", label: t("map.allRoutes") },
-					...[...routes.values()].map((r) => ({ value: String(r.id), label: r.code })),
+					...[...routes.values()].map((r) => ({
+						value: String(r.id),
+						label: r.code,
+					})),
 				]}
 			/>
 			<Segmented
@@ -80,7 +97,12 @@ export default function TripsView() {
 			<QueryState
 				query={trips}
 				isEmpty={(d) => d.items.length === 0}
-				empty={<EmptyState title={t("admin.noTrips")} description={t("admin.noTripsHint")} />}
+				empty={
+					<EmptyState
+						title={t("admin.noTrips")}
+						description={t("admin.noTripsHint")}
+					/>
+				}
 			>
 				{(data) => (
 					<View>
@@ -89,7 +111,12 @@ export default function TripsView() {
 							return (
 								<ListRow
 									key={trip.id}
-									left={<RouteBadge code={route?.code ?? "?"} color={route?.color} />}
+									left={
+										<RouteBadge
+											code={route?.code ?? "?"}
+											color={route?.color}
+										/>
+									}
 									title={`${formatTime(trip.plannedStartAtUtc)} · ${trip.publicHeadsign}`}
 									subtitle={`#${trip.id} · ${trip.vehicle?.publicLabel ?? t("admin.noVehicle")}`}
 									right={<StatusBadge status={trip.status} />}

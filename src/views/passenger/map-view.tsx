@@ -14,7 +14,12 @@ import Toast from "react-native-toast-message";
 import { useRouteVehicles, useStops } from "@/api/queries/public.queries";
 import { shadows } from "@/common/styles/shadow";
 import BusMap from "@/components/map/bus-map";
-import type { MapFocus, MapRouteLine, MapStop, MapVehicle } from "@/components/map/map.types";
+import type {
+	MapFocus,
+	MapRouteLine,
+	MapStop,
+	MapVehicle,
+} from "@/components/map/map.types";
 import RouteBadge from "@/components/route-badge";
 import StatusBadge from "@/components/status-badge";
 import ArrivalsList from "@/components/transit/arrivals-list";
@@ -120,14 +125,21 @@ export default function PassengerMapView() {
 
 	const locate = async () => {
 		const here = await device.locate();
-		if (here) setFocus({ kind: "center", center: here, zoom: 15, key: `me-${Date.now()}` });
+		if (here)
+			setFocus({
+				kind: "center",
+				center: here,
+				zoom: 15,
+				key: `me-${Date.now()}`,
+			});
 		else Toast.show({ type: "info", text1: t("map.locationUnavailable") });
 	};
 
-	const selectedStop = selection?.kind === "stop"
-		? stops.find((s) => s.id === selection.id) ??
-			allStops.data?.items.find((s) => s.id === selection.id)
-		: undefined;
+	const selectedStop =
+		selection?.kind === "stop"
+			? (stops.find((s) => s.id === selection.id) ??
+				allStops.data?.items.find((s) => s.id === selection.id))
+			: undefined;
 
 	return (
 		<View style={styles.root}>
@@ -147,7 +159,10 @@ export default function PassengerMapView() {
 			/>
 
 			{/* Route chips */}
-			<View style={[styles.top, { top: insets.top + 10 }]} pointerEvents="box-none">
+			<View
+				style={[styles.top, { top: insets.top + 10 }]}
+				pointerEvents="box-none"
+			>
 				<ScrollView
 					horizontal
 					showsHorizontalScrollIndicator={false}
@@ -157,7 +172,11 @@ export default function PassengerMapView() {
 						<Text style={styles.chipText}>{t("map.allRoutes")}</Text>
 					</Chip>
 					{routes.map((r) => (
-						<Chip key={r.id} active={routeId === r.id} onPress={() => pickRoute(r.id)}>
+						<Chip
+							key={r.id}
+							active={routeId === r.id}
+							onPress={() => pickRoute(r.id)}
+						>
 							<RouteBadge code={r.code} color={r.color} size="sm" />
 							<Text style={styles.chipText} numberOfLines={1}>
 								{r.name}
@@ -174,7 +193,10 @@ export default function PassengerMapView() {
 				style={[
 					styles.fab,
 					shadows.md,
-					{ backgroundColor: colors.background, bottom: selection || device.location ? 300 : 24 },
+					{
+						backgroundColor: colors.background,
+						bottom: selection || device.location ? 300 : 24,
+					},
 				]}
 			>
 				{device.status === "locating" ? (
@@ -210,7 +232,10 @@ export default function PassengerMapView() {
 							<ArrivalsList stopId={selectedStop.id} limit={3} />
 						</PanelSection>
 					) : selection?.kind === "vehicle" ? (
-						<VehiclePanel tripId={selection.tripId} onClose={() => setSelection(null)} />
+						<VehiclePanel
+							tripId={selection.tripId}
+							onClose={() => setSelection(null)}
+						/>
 					) : selectedRoute ? (
 						<PanelSection
 							title={selectedRoute.name}
@@ -257,7 +282,13 @@ export default function PassengerMapView() {
 	);
 }
 
-function VehiclePanel({ tripId, onClose }: { tripId: number; onClose: () => void }) {
+function VehiclePanel({
+	tripId,
+	onClose,
+}: {
+	tripId: number;
+	onClose: () => void;
+}) {
 	const { t } = useTranslation();
 	const { trip, route } = useTripWithRoute(tripId);
 	return (
@@ -265,17 +296,25 @@ function VehiclePanel({ tripId, onClose }: { tripId: number; onClose: () => void
 			title={trip.data?.publicHeadsign ?? t("arrivals.trip", { id: tripId })}
 			onClose={onClose}
 			action={
-				<Button size="sm" label={t("map.viewTrip")} onPress={() => router.push(`/trip/${tripId}`)} />
+				<Button
+					size="sm"
+					label={t("map.viewTrip")}
+					onPress={() => router.push(`/trip/${tripId}`)}
+				/>
 			}
 		>
 			<View style={styles.vehicleRow}>
 				{route ? <RouteBadge code={route.code} color={route.color} /> : null}
-				<Text style={{ fontWeight: "700" }}>{trip.data?.vehicle?.publicLabel ?? ""}</Text>
+				<Text style={{ fontWeight: "700" }}>
+					{trip.data?.vehicle?.publicLabel ?? ""}
+				</Text>
 				<StatusBadge status={trip.data?.status} />
 			</View>
 			{trip.data?.progressPercent != null ? (
 				<Text variant="muted">
-					{t("trip.progress", { percent: Math.round(trip.data.progressPercent) })}
+					{t("trip.progress", {
+						percent: Math.round(trip.data.progressPercent),
+					})}
 				</Text>
 			) : null}
 		</PanelSection>

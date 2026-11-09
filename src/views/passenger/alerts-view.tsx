@@ -19,7 +19,12 @@ export default function AlertsView() {
 			<QueryState
 				query={alerts}
 				isEmpty={(d) => d.items.length === 0}
-				empty={<EmptyState title={t("alerts.none")} description={t("alerts.noneHint")} />}
+				empty={
+					<EmptyState
+						title={t("alerts.none")}
+						description={t("alerts.noneHint")}
+					/>
+				}
 			>
 				{(data) => (
 					<View style={{ gap: 10 }}>

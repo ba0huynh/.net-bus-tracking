@@ -118,7 +118,9 @@ function Option({
 			]}
 		>
 			<View style={{ flex: 1 }}>
-				<Text style={[styles.optionLabel, selected && { color: colors.primary }]}>
+				<Text
+					style={[styles.optionLabel, selected && { color: colors.primary }]}
+				>
 					{label}
 				</Text>
 				{description ? <Text variant="caption">{description}</Text> : null}

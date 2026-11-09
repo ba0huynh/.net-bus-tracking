@@ -8,7 +8,11 @@ import {
 import { availableModes } from "@/features/account-mode/use-account-mode";
 import { useGpsPublisher } from "@/features/driver/gps-publisher.store";
 import { trackingHub } from "@/features/realtime/tracking-hub";
-import { applyPreferredLanguage, installSessionHandlers, useSession } from "./session";
+import {
+	applyPreferredLanguage,
+	installSessionHandlers,
+	useSession,
+} from "./session";
 
 installSessionHandlers();
 

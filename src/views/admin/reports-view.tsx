@@ -27,7 +27,11 @@ export default function ReportsView() {
 	const [routeId, setRouteId] = useState("");
 	const [exporting, setExporting] = useState(false);
 	const routes = useRouteLookup();
-	const params = { fromDate, toDate, routeId: routeId ? Number(routeId) : undefined };
+	const params = {
+		fromDate,
+		toDate,
+		routeId: routeId ? Number(routeId) : undefined,
+	};
 
 	const exportCsv = async () => {
 		setExporting(true);
@@ -45,7 +49,11 @@ export default function ReportsView() {
 				await Share.share({ title: name, message: csv });
 			}
 		} catch (error) {
-			Toast.show({ type: "error", text1: t("errors.actionFailed"), text2: errorMessage(error, "") });
+			Toast.show({
+				type: "error",
+				text1: t("errors.actionFailed"),
+				text2: errorMessage(error, ""),
+			});
 		} finally {
 			setExporting(false);
 		}
@@ -68,7 +76,11 @@ export default function ReportsView() {
 		>
 			<View style={styles.row}>
 				<View style={{ flex: 1 }}>
-					<DateStepper value={fromDate} onChange={setFrom} label={t("common.from")} />
+					<DateStepper
+						value={fromDate}
+						onChange={setFrom}
+						label={t("common.from")}
+					/>
 				</View>
 				<View style={{ flex: 1 }}>
 					<DateStepper value={toDate} onChange={setTo} label={t("common.to")} />
@@ -80,7 +92,10 @@ export default function ReportsView() {
 				onChange={setRouteId}
 				options={[
 					{ value: "", label: t("map.allRoutes") },
-					...[...routes.values()].map((r) => ({ value: String(r.id), label: r.code })),
+					...[...routes.values()].map((r) => ({
+						value: String(r.id),
+						label: r.code,
+					})),
 				]}
 			/>
 			{KINDS.map((kind) => (
@@ -114,7 +129,9 @@ function ReportCard({
 										{m.unit}
 									</Text>
 								</Text>
-								<Text variant="caption">{t(`admin.metrics.${m.name}`, { defaultValue: m.name })}</Text>
+								<Text variant="caption">
+									{t(`admin.metrics.${m.name}`, { defaultValue: m.name })}
+								</Text>
 							</View>
 						))}
 					</View>

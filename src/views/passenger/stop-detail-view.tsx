@@ -19,17 +19,34 @@ export default function StopDetailView({ stopId }: { stopId: number }) {
 	const { colors } = useTheme();
 	const stop = useStop(stopId);
 	const alerts = usePublicAlerts();
-	const stopAlerts = (alerts.data?.items ?? []).filter((a) => a.stopId === stopId);
+	const stopAlerts = (alerts.data?.items ?? []).filter(
+		(a) => a.stopId === stopId,
+	);
 	const s = stop.data;
 
 	const mapStops = useMemo(
-		() => (s ? [{ id: s.id, latitude: s.latitude, longitude: s.longitude, name: s.name, selected: true }] : []),
+		() =>
+			s
+				? [
+						{
+							id: s.id,
+							latitude: s.latitude,
+							longitude: s.longitude,
+							name: s.name,
+							selected: true,
+						},
+					]
+				: [],
 		[s],
 	);
 	const focus = useMemo(
 		() =>
 			s
-				? { kind: "center" as const, center: { latitude: s.latitude, longitude: s.longitude }, zoom: 16 }
+				? {
+						kind: "center" as const,
+						center: { latitude: s.latitude, longitude: s.longitude },
+						zoom: 16,
+					}
 				: null,
 		[s],
 	);
@@ -54,7 +71,9 @@ export default function StopDetailView({ stopId }: { stopId: number }) {
 									</Text>
 								</View>
 							) : null}
-							{data.status !== "Active" ? <Badge label={data.status} tone="warning" /> : null}
+							{data.status !== "Active" ? (
+								<Badge label={data.status} tone="warning" />
+							) : null}
 						</View>
 						<View style={[styles.map, { borderColor: colors.border }]}>
 							<BusMap stops={mapStops} focus={focus} labelMinZoom={12} />
@@ -80,6 +99,11 @@ export default function StopDetailView({ stopId }: { stopId: number }) {
 const styles = StyleSheet.create({
 	badges: { flexDirection: "row", gap: 8, alignItems: "center" },
 	accessible: { flexDirection: "row", alignItems: "center", gap: 6 },
-	map: { height: 200, borderRadius: 16, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth },
+	map: {
+		height: 200,
+		borderRadius: 16,
+		overflow: "hidden",
+		borderWidth: StyleSheet.hairlineWidth,
+	},
 	section: { fontWeight: "800", marginBottom: 4 },
 });

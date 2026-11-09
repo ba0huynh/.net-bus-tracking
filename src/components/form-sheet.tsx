@@ -1,6 +1,12 @@
 import { X } from "lucide-react-native";
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import {
+	Pressable,
+	ScrollView,
+	StyleSheet,
+	useWindowDimensions,
+	View,
+} from "react-native";
 import ModalUI from "@/components/ui/modal";
 import Text from "@/components/ui/text";
 import { useTheme } from "@/hooks/contexts/theme.context";
@@ -42,7 +48,9 @@ export default function FormSheet({
 				{children}
 			</ScrollView>
 			{footer ? (
-				<View style={[styles.footer, { borderTopColor: colors.border }]}>{footer}</View>
+				<View style={[styles.footer, { borderTopColor: colors.border }]}>
+					{footer}
+				</View>
 			) : null}
 		</ModalUI>
 	);

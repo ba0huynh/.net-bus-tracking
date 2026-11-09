@@ -13,7 +13,7 @@ import ListRow from "@/components/ui/list-row";
 import Segmented from "@/components/ui/segmented";
 import Text from "@/components/ui/text";
 import { useTheme } from "@/hooks/contexts/theme.context";
-import useDebounce from "@/hooks/useDebounce";
+import { useDebounce } from "@/hooks/useDebounce";
 
 /** Browse and search the published routes and stops. */
 export default function RoutesView() {
@@ -85,8 +85,13 @@ export default function RoutesView() {
 								/>
 							))}
 							{data.pagination.totalCount > data.items.length ? (
-								<Text variant="caption" style={{ textAlign: "center", marginTop: 8 }}>
-									{t("routes.refineSearch", { count: data.pagination.totalCount })}
+								<Text
+									variant="caption"
+									style={{ textAlign: "center", marginTop: 8 }}
+								>
+									{t("routes.refineSearch", {
+										count: data.pagination.totalCount,
+									})}
 								</Text>
 							) : null}
 						</View>

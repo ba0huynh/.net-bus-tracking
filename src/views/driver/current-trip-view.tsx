@@ -88,9 +88,13 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	useTripLiveUpdates(trip.id);
 
 	const color = route.data?.color ?? colors.primary;
-	const pattern = route.data?.patterns.find((p) => p.id === trip.routePatternId);
+	const pattern = route.data?.patterns.find(
+		(p) => p.id === trip.routePatternId,
+	);
 	const stops = useMemo(() => stopsOfRoute(route.data), [route.data]);
-	const ordered = [...trip.stopTimesSnapshot].sort((a, b) => a.sequence - b.sequence);
+	const ordered = [...trip.stopTimesSnapshot].sort(
+		(a, b) => a.sequence - b.sequence,
+	);
 	const next = ordered.find((s) => s.stopId === trip.nextStopId);
 	const running = trip.status === "InProgress";
 	const position = vehicles.data?.vehicles.find((v) => v.tripId === trip.id);
@@ -99,7 +103,8 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	useEffect(() => {
 		const sharing = trip.status === "InProgress" || trip.status === "Paused";
 		if (sharing) void useGpsPublisher.getState().start(trip.id);
-		else if (useGpsPublisher.getState().tripId === trip.id) useGpsPublisher.getState().stop();
+		else if (useGpsPublisher.getState().tripId === trip.id)
+			useGpsPublisher.getState().stop();
 	}, [trip.id, trip.status]);
 
 	const run = async (kind: TripAction) => {
@@ -127,28 +132,43 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	const skip = async () => {
 		if (!next) return;
 		const reason = await prompt({
-			title: t("driver.skipTitle", { name: stops.get(next.stopId)?.name ?? "" }),
+			title: t("driver.skipTitle", {
+				name: stops.get(next.stopId)?.name ?? "",
+			}),
 			placeholder: t("driver.skipPlaceholder"),
 			required: true,
 			variant: "destructive",
 		});
 		if (reason) {
-			stopEvent.mutate({ trip, stopId: next.stopId, stopSequence: next.sequence, skipReason: reason });
+			stopEvent.mutate({
+				trip,
+				stopId: next.stopId,
+				stopSequence: next.sequence,
+				skipReason: reason,
+			});
 		}
 	};
 
 	return (
 		<>
 			<Card style={styles.summary}>
-				{route.data ? <RouteBadge code={route.data.code} color={color} size="lg" /> : null}
+				{route.data ? (
+					<RouteBadge code={route.data.code} color={color} size="lg" />
+				) : null}
 				<View style={{ flex: 1, gap: 4 }}>
 					<Text style={styles.headsign}>{trip.publicHeadsign}</Text>
 					<Text variant="muted" style={{ fontSize: 14 }}>
-						{trip.vehicle ? `${trip.vehicle.publicLabel} · ${trip.vehicle.plateNumber ?? trip.vehicle.fleetNumber}` : t("trip.noVehicle")}
+						{trip.vehicle
+							? `${trip.vehicle.publicLabel} · ${trip.vehicle.plateNumber ?? trip.vehicle.fleetNumber}`
+							: t("trip.noVehicle")}
 					</Text>
 					<Text variant="caption">
-						{t("trip.plannedStart", { time: formatTime(trip.plannedStartAtUtc) })}
-						{trip.startedAtUtc ? ` · ${t("driver.startedAt", { time: formatTime(trip.startedAtUtc) })}` : ""}
+						{t("trip.plannedStart", {
+							time: formatTime(trip.plannedStartAtUtc),
+						})}
+						{trip.startedAtUtc
+							? ` · ${t("driver.startedAt", { time: formatTime(trip.startedAtUtc) })}`
+							: ""}
 					</Text>
 				</View>
 				<StatusBadge status={trip.status} />
@@ -203,9 +223,12 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 					<Text variant="caption">{t("driver.nextStop")}</Text>
 					<View style={styles.nextRow}>
 						<Text style={styles.nextName} numberOfLines={2}>
-							{next.sequence}. {stops.get(next.stopId)?.name ?? `#${next.stopId}`}
+							{next.sequence}.{" "}
+							{stops.get(next.stopId)?.name ?? `#${next.stopId}`}
 						</Text>
-						<Text style={styles.nextTime}>{formatServiceSeconds(next.arrivalSeconds)}</Text>
+						<Text style={styles.nextTime}>
+							{formatServiceSeconds(next.arrivalSeconds)}
+						</Text>
 					</View>
 					<View style={styles.actions}>
 						<Button
@@ -215,7 +238,11 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 							disabled={!running}
 							loading={stopEvent.isPending && !stopEvent.variables?.skipReason}
 							onPress={() =>
-								stopEvent.mutate({ trip, stopId: next.stopId, stopSequence: next.sequence })
+								stopEvent.mutate({
+									trip,
+									stopId: next.stopId,
+									stopSequence: next.sequence,
+								})
 							}
 						/>
 						<Button
@@ -227,7 +254,9 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 							onPress={skip}
 						/>
 					</View>
-					{!running ? <Text variant="caption">{t("driver.resumeToMark")}</Text> : null}
+					{!running ? (
+						<Text variant="caption">{t("driver.resumeToMark")}</Text>
+					) : null}
 				</Card>
 			) : null}
 
@@ -235,7 +264,13 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 			<Card style={styles.gps}>
 				<Radio
 					size={22}
-					color={gps.status === "sharing" ? colors.success : gps.status === "denied" || gps.status === "error" ? colors.danger : colors.textMuted}
+					color={
+						gps.status === "sharing"
+							? colors.success
+							: gps.status === "denied" || gps.status === "error"
+								? colors.danger
+								: colors.textMuted
+					}
 				/>
 				<View style={{ flex: 1, gap: 2 }}>
 					<Text style={{ fontWeight: "800" }}>{t(`gps.${gps.status}`)}</Text>
@@ -257,7 +292,17 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 
 			<View style={[styles.map, { borderColor: colors.border }]}>
 				<BusMap
-					routes={pattern ? [{ id: pattern.id, color, coordinates: pattern.geometry.coordinates }] : []}
+					routes={
+						pattern
+							? [
+									{
+										id: pattern.id,
+										color,
+										coordinates: pattern.geometry.coordinates,
+									},
+								]
+							: []
+					}
 					stops={[...stops.values()].map((s) => ({
 						id: s.id,
 						latitude: s.latitude,
@@ -282,14 +327,21 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 					showUserLocation={gps.status === "sharing"}
 					focus={
 						pattern
-							? { kind: "bounds", coordinates: pattern.geometry.coordinates, key: `driver-${pattern.id}` }
+							? {
+									kind: "bounds",
+									coordinates: pattern.geometry.coordinates,
+									key: `driver-${pattern.id}`,
+								}
 							: null
 					}
 				/>
 			</View>
 
 			<Card>
-				<Text variant="subheading" style={{ fontWeight: "800", marginBottom: 8 }}>
+				<Text
+					variant="subheading"
+					style={{ fontWeight: "800", marginBottom: 8 }}
+				>
 					{t("trip.stops")}
 				</Text>
 				<StopTimeline
@@ -307,7 +359,11 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 				label={t("incidents.report")}
 				onPress={() => setIncidentOpen(true)}
 			/>
-			<IncidentForm visible={incidentOpen} onClose={() => setIncidentOpen(false)} tripId={trip.id} />
+			<IncidentForm
+				visible={incidentOpen}
+				onClose={() => setIncidentOpen(false)}
+				tripId={trip.id}
+			/>
 			{confirmElement}
 			{promptElement}
 		</>
@@ -323,5 +379,10 @@ const styles = StyleSheet.create({
 	nextName: { flex: 1, fontSize: 20, fontWeight: "800" },
 	nextTime: { fontSize: 18, fontWeight: "800", fontVariant: ["tabular-nums"] },
 	gps: { flexDirection: "row", alignItems: "center", gap: 12 },
-	map: { height: 260, borderRadius: 16, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth },
+	map: {
+		height: 260,
+		borderRadius: 16,
+		overflow: "hidden",
+		borderWidth: StyleSheet.hairlineWidth,
+	},
 });

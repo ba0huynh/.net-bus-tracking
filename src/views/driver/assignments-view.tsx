@@ -1,6 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
-import { useAcceptAssignment, useAssignments } from "@/api/queries/driver.queries";
+import {
+	useAcceptAssignment,
+	useAssignments,
+} from "@/api/queries/driver.queries";
 import { formatDateTime, formatTime } from "@/common/format/time";
 import Screen from "@/components/layout/screen";
 import QueryState, { EmptyState } from "@/components/query-state";
@@ -29,7 +32,9 @@ export default function AssignmentsView() {
 					<View style={{ gap: 10 }}>
 						{data.items.map((a) => (
 							<Card key={a.id} style={{ gap: 8 }}>
-								<View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+								<View
+									style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+								>
 									<Text style={{ flex: 1, fontSize: 16, fontWeight: "800" }}>
 										{t("arrivals.trip", { id: a.tripId })}
 									</Text>
@@ -38,7 +43,9 @@ export default function AssignmentsView() {
 								<Text variant="muted" style={{ fontSize: 14 }}>
 									{formatDateTime(a.startsAtUtc)} → {formatTime(a.endsAtUtc)}
 								</Text>
-								<Text variant="caption">{t("driver.vehicle", { id: a.vehicleId })}</Text>
+								<Text variant="caption">
+									{t("driver.vehicle", { id: a.vehicleId })}
+								</Text>
 								{a.status === "Assigned" ? (
 									<Button
 										size="sm"

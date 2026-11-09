@@ -24,7 +24,9 @@ import { QueryProvider } from "@/features/query/query.provider";
 import { KeyboardProvider } from "@/hooks/contexts/keyboard.context";
 import { ThemeProvider, useTheme } from "@/hooks/contexts/theme.context";
 
-LogBox.ignoreLogs(["props.pointerEvents is deprecated. Use style.pointerEvents"]);
+LogBox.ignoreLogs([
+	"props.pointerEvents is deprecated. Use style.pointerEvents",
+]);
 
 export default function RootLayout() {
 	// Nunito is bundled, so this is a moment behind the splash, not a wait. If

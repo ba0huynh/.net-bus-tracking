@@ -33,7 +33,10 @@ export function toFormValues(
 	return values;
 }
 
-function parse(f: FieldDef, text: string | boolean): { value?: unknown; error?: string } {
+function parse(
+	f: FieldDef,
+	text: string | boolean,
+): { value?: unknown; error?: string } {
 	if (f.type === "boolean") return { value: Boolean(text) };
 	const s = String(text).trim();
 	if (!s) {
@@ -62,7 +65,9 @@ function parse(f: FieldDef, text: string | boolean): { value?: unknown; error?: 
 		case "date":
 			return /^\d{4}-\d{2}-\d{2}$/.test(s) ? { value: s } : { error: "date" };
 		case "color":
-			return /^#[0-9a-f]{6}$/i.test(s) ? { value: s.toUpperCase() } : { error: "color" };
+			return /^#[0-9a-f]{6}$/i.test(s)
+				? { value: s.toUpperCase() }
+				: { error: "color" };
 		default:
 			return { value: s };
 	}

@@ -29,7 +29,12 @@ export default function FavoriteButton({
 	const toggle = () => {
 		if (!isSignedIn) return router.push("/signin");
 		if (favorite) remove.mutate(favorite.id);
-		else add.mutate(kind === "Route" ? { type: "Route", routeId: id } : { type: "Stop", stopId: id });
+		else
+			add.mutate(
+				kind === "Route"
+					? { type: "Route", routeId: id }
+					: { type: "Stop", stopId: id },
+			);
 	};
 
 	return (

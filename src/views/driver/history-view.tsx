@@ -2,7 +2,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTripHistory } from "@/api/queries/driver.queries";
-import { formatDate, formatTime, shiftDate, todayIso } from "@/common/format/time";
+import {
+	formatDate,
+	formatTime,
+	shiftDate,
+	todayIso,
+} from "@/common/format/time";
 import DateStepper from "@/components/date-stepper";
 import Screen from "@/components/layout/screen";
 import QueryState, { EmptyState } from "@/components/query-state";
@@ -27,7 +32,11 @@ export default function HistoryView() {
 		>
 			<View style={{ flexDirection: "row", gap: 8 }}>
 				<View style={{ flex: 1 }}>
-					<DateStepper value={fromDate} onChange={setFrom} label={t("common.from")} />
+					<DateStepper
+						value={fromDate}
+						onChange={setFrom}
+						label={t("common.from")}
+					/>
 				</View>
 				<View style={{ flex: 1 }}>
 					<DateStepper value={toDate} onChange={setTo} label={t("common.to")} />
@@ -45,7 +54,12 @@ export default function HistoryView() {
 							return (
 								<ListRow
 									key={trip.id}
-									left={<RouteBadge code={route?.code ?? "?"} color={route?.color} />}
+									left={
+										<RouteBadge
+											code={route?.code ?? "?"}
+											color={route?.color}
+										/>
+									}
 									title={trip.publicHeadsign}
 									subtitle={`${formatDate(trip.serviceDate)} · ${formatTime(trip.plannedStartAtUtc)} · ${trip.vehicle?.publicLabel ?? ""}`}
 									right={<StatusBadge status={trip.status} />}

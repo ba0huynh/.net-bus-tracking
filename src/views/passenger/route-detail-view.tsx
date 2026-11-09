@@ -47,7 +47,8 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 	const [patternId, setPatternId] = useState(route.patterns[0]?.id ?? 0);
 	const [tab, setTab] = useState<"stops" | "timetable" | "alerts">("stops");
 	const [date, setDate] = useState(todayIso());
-	const pattern = route.patterns.find((p) => p.id === patternId) ?? route.patterns[0];
+	const pattern =
+		route.patterns.find((p) => p.id === patternId) ?? route.patterns[0];
 	const vehicles = useRouteVehicles(route.id);
 	const timetable = useTimetable(route.id, date);
 	useRouteLiveUpdates(route.id);
@@ -62,17 +63,34 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 		label: route.code,
 	}));
 	const line = pattern
-		? [{ id: pattern.id, color: route.color, coordinates: pattern.geometry.coordinates }]
+		? [
+				{
+					id: pattern.id,
+					color: route.color,
+					coordinates: pattern.geometry.coordinates,
+				},
+			]
 		: [];
 	const stops = (pattern?.stops ?? []).flatMap((s) =>
 		s.stop
-			? [{ id: s.stopId, latitude: s.stop.latitude, longitude: s.stop.longitude, name: s.stop.name }]
+			? [
+					{
+						id: s.stopId,
+						latitude: s.stop.latitude,
+						longitude: s.stop.longitude,
+						name: s.stop.name,
+					},
+				]
 			: [],
 	);
 	const focus = useMemo(
 		() =>
 			pattern
-				? { kind: "bounds" as const, coordinates: pattern.geometry.coordinates, key: `p-${pattern.id}` }
+				? {
+						kind: "bounds" as const,
+						coordinates: pattern.geometry.coordinates,
+						key: `p-${pattern.id}`,
+					}
 				: null,
 		[pattern],
 	);
@@ -99,13 +117,18 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 				</>
 			}
 		>
-			{route.description ? <Text variant="muted">{route.description}</Text> : null}
+			{route.description ? (
+				<Text variant="muted">{route.description}</Text>
+			) : null}
 
 			{route.patterns.length > 1 ? (
 				<Segmented
 					value={String(patternId)}
 					onChange={(v) => setPatternId(Number(v))}
-					options={route.patterns.map((p) => ({ value: String(p.id), label: p.name }))}
+					options={route.patterns.map((p) => ({
+						value: String(p.id),
+						label: p.name,
+					}))}
 				/>
 			) : null}
 
@@ -122,7 +145,9 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 					}}
 				/>
 			</View>
-			<Text variant="caption">{t("map.liveBuses", { count: buses.length })}</Text>
+			<Text variant="caption">
+				{t("map.liveBuses", { count: buses.length })}
+			</Text>
 
 			<Segmented
 				value={tab}
@@ -164,7 +189,11 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 
 			{tab === "timetable" ? (
 				<View style={{ gap: 12 }}>
-					<DateStepper value={date} onChange={setDate} label={t("routes.serviceDate")} />
+					<DateStepper
+						value={date}
+						onChange={setDate}
+						label={t("routes.serviceDate")}
+					/>
 					<QueryState
 						query={timetable}
 						isEmpty={() => departures.length === 0}
@@ -177,7 +206,9 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 										key={`${d.tripPlanId}-${d.departureSeconds}`}
 										style={[styles.time, { backgroundColor: colors.surface }]}
 									>
-										<Text style={styles.timeText}>{formatServiceSeconds(d.departureSeconds)}</Text>
+										<Text style={styles.timeText}>
+											{formatServiceSeconds(d.departureSeconds)}
+										</Text>
 									</View>
 								))}
 							</View>
@@ -215,7 +246,9 @@ function SubscribeButton({ routeId }: { routeId: number }) {
 		<Pressable
 			hitSlop={10}
 			disabled={save.isPending}
-			accessibilityLabel={on ? t("subscriptions.turnOff") : t("subscriptions.turnOn")}
+			accessibilityLabel={
+				on ? t("subscriptions.turnOff") : t("subscriptions.turnOn")
+			}
 			onPress={() => {
 				if (!isSignedIn) return router.push("/signin");
 				save.mutate({
@@ -229,7 +262,11 @@ function SubscribeButton({ routeId }: { routeId: number }) {
 				});
 			}}
 		>
-			{on ? <Bell size={22} color={colors.primary} /> : <BellOff size={22} color={colors.textMuted} />}
+			{on ? (
+				<Bell size={22} color={colors.primary} />
+			) : (
+				<BellOff size={22} color={colors.textMuted} />
+			)}
 		</Pressable>
 	);
 }

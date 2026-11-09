@@ -24,7 +24,12 @@ export default function IncidentsView() {
 			onRefresh={() => incidents.refetch()}
 			refreshing={incidents.isRefetching}
 			right={
-				<Button size="sm" icon={<Plus size={16} color="#fff" />} label={t("incidents.new")} onPress={() => setOpen(true)} />
+				<Button
+					size="sm"
+					icon={<Plus size={16} color="#fff" />}
+					label={t("incidents.new")}
+					onPress={() => setOpen(true)}
+				/>
 			}
 		>
 			<QueryState
@@ -36,9 +41,13 @@ export default function IncidentsView() {
 					<View style={{ gap: 10 }}>
 						{data.items.map((i) => (
 							<Card key={i.id} style={{ gap: 6 }}>
-								<View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+								<View
+									style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+								>
 									<Text style={{ flex: 1, fontWeight: "800" }}>
-										{t(`incidents.categories.${i.category}`, { defaultValue: i.category })}
+										{t(`incidents.categories.${i.category}`, {
+											defaultValue: i.category,
+										})}
 									</Text>
 									<StatusBadge status={i.impact} />
 								</View>
@@ -54,7 +63,11 @@ export default function IncidentsView() {
 					</View>
 				)}
 			</QueryState>
-			<IncidentForm visible={open} onClose={() => setOpen(false)} tripId={current.data?.id} />
+			<IncidentForm
+				visible={open}
+				onClose={() => setOpen(false)}
+				tripId={current.data?.id}
+			/>
 		</Screen>
 	);
 }

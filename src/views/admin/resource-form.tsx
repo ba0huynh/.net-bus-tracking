@@ -17,7 +17,11 @@ import Input from "@/components/ui/input";
 import Select from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import Text from "@/components/ui/text";
-import { type FormValues, fromFormValues, toFormValues } from "@/features/admin/form-values";
+import {
+	type FormValues,
+	fromFormValues,
+	toFormValues,
+} from "@/features/admin/form-values";
 import type { FieldDef, ResourceConfig } from "@/features/admin/resources";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import { RoleEditor, UserEditor } from "./identity-editors";
@@ -48,7 +52,9 @@ export default function ResourceForm({
 	const save = useAdminSave(config.resource);
 	const publish = useAdminPublish(config.resource);
 	const endAlert = useEndAlert();
-	const [values, setValues] = useState<FormValues>(() => toFormValues(config.fields, item));
+	const [values, setValues] = useState<FormValues>(() =>
+		toFormValues(config.fields, item),
+	);
 	const [errors, setErrors] = useState<Record<string, string>>({});
 	const [endReason, setEndReason] = useState("");
 
@@ -65,12 +71,22 @@ export default function ResourceForm({
 		? config.titleOf(item)
 		: t("admin.newItem", { name: t(config.title) });
 
-	if (config.resource === "users" || config.resource === "roles" || config.resource === "auditLogs") {
+	if (
+		config.resource === "users" ||
+		config.resource === "roles" ||
+		config.resource === "auditLogs"
+	) {
 		return (
 			<FormSheet visible={visible} onClose={onClose} title={title}>
-				{item && config.resource === "users" ? <UserEditor user={item} /> : null}
-				{item && config.resource === "roles" ? <RoleEditor role={item} /> : null}
-				{item && config.resource === "auditLogs" ? <JsonBlock value={item} /> : null}
+				{item && config.resource === "users" ? (
+					<UserEditor user={item} />
+				) : null}
+				{item && config.resource === "roles" ? (
+					<RoleEditor role={item} />
+				) : null}
+				{item && config.resource === "auditLogs" ? (
+					<JsonBlock value={item} />
+				) : null}
 			</FormSheet>
 		);
 	}
@@ -95,9 +111,17 @@ export default function ResourceForm({
 			footer={
 				<>
 					{!readOnly ? (
-						<Button style={styles.grow} label={t("common.save")} loading={save.isPending} onPress={submit} />
+						<Button
+							style={styles.grow}
+							label={t("common.save")}
+							loading={save.isPending}
+							onPress={submit}
+						/>
 					) : null}
-					{item && caps.canPublish && status !== "Published" && status !== "Ended" ? (
+					{item &&
+					caps.canPublish &&
+					status !== "Published" &&
+					status !== "Ended" ? (
 						<Button
 							style={styles.grow}
 							variant="secondary"
@@ -129,13 +153,21 @@ export default function ResourceForm({
 					/>
 				))}
 
-			{item && config.resource === "patterns" ? <PatternStopsEditor pattern={item} /> : null}
-			{item && config.resource === "tripPlans" ? <StopTimesEditor plan={item} /> : null}
+			{item && config.resource === "patterns" ? (
+				<PatternStopsEditor pattern={item} />
+			) : null}
+			{item && config.resource === "tripPlans" ? (
+				<StopTimesEditor plan={item} />
+			) : null}
 
 			{item && config.resource === "alerts" && status === "Published" ? (
 				<View style={styles.danger}>
 					<FormField label={t("admin.endAlertReason")} required>
-						<Input value={endReason} onChangeText={setEndReason} placeholder={t("admin.endAlertPlaceholder")} />
+						<Input
+							value={endReason}
+							onChangeText={setEndReason}
+							placeholder={t("admin.endAlertPlaceholder")}
+						/>
 					</FormField>
 					<Button
 						variant="destructive"
@@ -143,7 +175,10 @@ export default function ResourceForm({
 						disabled={!endReason.trim()}
 						loading={endAlert.isPending}
 						onPress={() =>
-							endAlert.mutate({ id: Number(id), reason: endReason.trim() }, { onSuccess: onClose })
+							endAlert.mutate(
+								{ id: Number(id), reason: endReason.trim() },
+								{ onSuccess: onClose },
+							)
 						}
 					/>
 				</View>
@@ -172,7 +207,11 @@ function FieldInput({
 		return (
 			<View style={styles.switchRow}>
 				<Text style={{ flex: 1, fontWeight: "700" }}>{label}</Text>
-				<Switch checked={Boolean(value)} onCheckedChange={onChange} disabled={disabled} />
+				<Switch
+					checked={Boolean(value)}
+					onCheckedChange={onChange}
+					disabled={disabled}
+				/>
 			</View>
 		);
 	}
@@ -193,7 +232,13 @@ function FieldInput({
 					value={String(value)}
 					onChangeText={onChange}
 					editable={!disabled}
-					textarea={field.type === "textarea" ? 3 : field.type === "json" ? 6 : undefined}
+					textarea={
+						field.type === "textarea"
+							? 3
+							: field.type === "json"
+								? 6
+								: undefined
+					}
 					keyboardType={field.type === "number" ? "decimal-pad" : "default"}
 					autoCapitalize="none"
 					autoCorrect={false}
@@ -231,7 +276,13 @@ function PatternStopsEditor({ pattern }: { pattern: Item }) {
 	return (
 		<View style={styles.block}>
 			<FormField label={t("admin.patternStops")} errorMessage={error}>
-				<Input value={text} onChangeText={setText} textarea={6} autoCapitalize="none" style={styles.mono} />
+				<Input
+					value={text}
+					onChangeText={setText}
+					textarea={6}
+					autoCapitalize="none"
+					style={styles.mono}
+				/>
 			</FormField>
 			<Button
 				variant="outline"
@@ -255,12 +306,20 @@ function PatternStopsEditor({ pattern }: { pattern: Item }) {
 function StopTimesEditor({ plan }: { plan: Item }) {
 	const { t } = useTranslation();
 	const replace = useReplaceStopTimes();
-	const [text, setText] = useState(JSON.stringify(plan.stopTimes ?? [], null, 2));
+	const [text, setText] = useState(
+		JSON.stringify(plan.stopTimes ?? [], null, 2),
+	);
 	const [error, setError] = useState<string>();
 	return (
 		<View style={styles.block}>
 			<FormField label={t("admin.stopTimes")} errorMessage={error}>
-				<Input value={text} onChangeText={setText} textarea={6} autoCapitalize="none" style={styles.mono} />
+				<Input
+					value={text}
+					onChangeText={setText}
+					textarea={6}
+					autoCapitalize="none"
+					style={styles.mono}
+				/>
 			</FormField>
 			<Text variant="caption">{t("admin.stopTimesHint")}</Text>
 			<Button
@@ -293,7 +352,12 @@ export function JsonBlock({ value }: { value: unknown }) {
 const styles = StyleSheet.create({
 	grow: { flex: 1, minWidth: 140 },
 	statusRow: { flexDirection: "row", alignItems: "center", gap: 8 },
-	switchRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 4 },
+	switchRow: {
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 10,
+		paddingVertical: 4,
+	},
 	mono: { fontFamily: "monospace", fontSize: 12 },
 	block: { gap: 10, paddingTop: 8 },
 	danger: { gap: 10, paddingTop: 8 },

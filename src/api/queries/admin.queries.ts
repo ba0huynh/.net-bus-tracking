@@ -167,8 +167,13 @@ export function useEndAlert() {
 
 export function useReplacePatternStops() {
 	return useMutation({
-		mutationFn: ({ id, body }: { id: number; body: ReplacePatternStopsRequest }) =>
-			networkApi.replacePatternStops(id, body),
+		mutationFn: ({
+			id,
+			body,
+		}: {
+			id: number;
+			body: ReplacePatternStopsRequest;
+		}) => networkApi.replacePatternStops(id, body),
 		onSuccess: () => refresh("patterns"),
 		meta: { successMessage: "admin.saved" },
 	});

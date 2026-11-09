@@ -59,9 +59,19 @@ export default function AlertCard({
 				{alert.body}
 			</Text>
 			<View style={styles.meta}>
-				{route ? <RouteBadge code={route.code} color={route.color} size="sm" /> : null}
-				{alert.stopId ? <Text variant="caption">{t("alerts.stop", { id: alert.stopId })}</Text> : null}
-				{alert.tripId ? <Text variant="caption">{t("alerts.trip", { id: alert.tripId })}</Text> : null}
+				{route ? (
+					<RouteBadge code={route.code} color={route.color} size="sm" />
+				) : null}
+				{alert.stopId ? (
+					<Text variant="caption">
+						{t("alerts.stop", { id: alert.stopId })}
+					</Text>
+				) : null}
+				{alert.tripId ? (
+					<Text variant="caption">
+						{t("alerts.trip", { id: alert.tripId })}
+					</Text>
+				) : null}
 				<Text variant="caption">
 					{formatDateTime(alert.startsAtUtc)}
 					{alert.endsAtUtc ? ` → ${formatDateTime(alert.endsAtUtc)}` : ""}
@@ -76,5 +86,10 @@ const styles = StyleSheet.create({
 	head: { flexDirection: "row", alignItems: "center", gap: 8 },
 	title: { flex: 1, fontSize: 15, fontWeight: "800" },
 	body: { fontSize: 14 },
-	meta: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
+	meta: {
+		flexDirection: "row",
+		alignItems: "center",
+		flexWrap: "wrap",
+		gap: 8,
+	},
 });

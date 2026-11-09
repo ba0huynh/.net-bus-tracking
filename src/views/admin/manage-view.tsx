@@ -20,11 +20,22 @@ export default function ManageView() {
 	const allowed = (permissions: string[]) =>
 		permissions.some((p) => hasPermission(user, p));
 
-	const tile = (key: string, title: string, hint: string, Icon: typeof ChartColumn, href: Href, enabled: boolean) => (
+	const tile = (
+		key: string,
+		title: string,
+		hint: string,
+		Icon: typeof ChartColumn,
+		href: Href,
+		enabled: boolean,
+	) => (
 		<Card
 			key={key}
 			onPress={enabled ? () => router.push(href) : undefined}
-			style={[styles.tile, isWide && styles.tileWide, !enabled && { opacity: 0.45 }]}
+			style={[
+				styles.tile,
+				isWide && styles.tileWide,
+				!enabled && { opacity: 0.45 },
+			]}
 		>
 			<View style={[styles.icon, { backgroundColor: colors.primarySubtle }]}>
 				<Icon size={20} color={colors.primary} />
@@ -74,10 +85,22 @@ export default function ManageView() {
 }
 
 const styles = StyleSheet.create({
-	group: { fontSize: 13, fontWeight: "800", textTransform: "uppercase", letterSpacing: 0.6, opacity: 0.7 },
+	group: {
+		fontSize: 13,
+		fontWeight: "800",
+		textTransform: "uppercase",
+		letterSpacing: 0.6,
+		opacity: 0.7,
+	},
 	grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
 	tile: { width: "48%", flexGrow: 1, gap: 6 },
 	tileWide: { width: "31%", flexGrow: 0 },
-	icon: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+	icon: {
+		width: 36,
+		height: 36,
+		borderRadius: 10,
+		alignItems: "center",
+		justifyContent: "center",
+	},
 	tileTitle: { fontSize: 15, fontWeight: "800" },
 });

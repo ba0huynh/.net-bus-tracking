@@ -45,7 +45,12 @@ export default function ArrivalsList({
 		<QueryState
 			query={query}
 			isEmpty={(d) => d.arrivals.length === 0}
-			empty={<EmptyState title={t("arrivals.none")} description={t("arrivals.noneHint")} />}
+			empty={
+				<EmptyState
+					title={t("arrivals.none")}
+					description={t("arrivals.noneHint")}
+				/>
+			}
 		>
 			{() => (
 				<View>
@@ -55,8 +60,12 @@ export default function ArrivalsList({
 						return (
 							<ListRow
 								key={`${a.tripId}-${i}`}
-								left={<RouteBadge code={route?.code ?? "?"} color={route?.color} />}
-								title={trip?.publicHeadsign ?? t("arrivals.trip", { id: a.tripId })}
+								left={
+									<RouteBadge code={route?.code ?? "?"} color={route?.color} />
+								}
+								title={
+									trip?.publicHeadsign ?? t("arrivals.trip", { id: a.tripId })
+								}
 								subtitle={trip?.vehicle?.publicLabel ?? undefined}
 								right={<Eta arrival={a} />}
 								onPress={() => router.push(`/trip/${a.tripId}`)}
@@ -77,15 +86,21 @@ export function Eta({ arrival }: { arrival: Arrival }) {
 		return (
 			<View style={styles.eta}>
 				<Text style={[styles.minutes, { color: colors.success }]}>
-					{predicted <= 0 ? t("arrivals.now") : t("arrivals.minutes", { count: predicted })}
+					{predicted <= 0
+						? t("arrivals.now")
+						: t("arrivals.minutes", { count: predicted })}
 				</Text>
-				<Text variant="caption">{formatTime(arrival.predictedArrivalAtUtc)}</Text>
+				<Text variant="caption">
+					{formatTime(arrival.predictedArrivalAtUtc)}
+				</Text>
 			</View>
 		);
 	}
 	return (
 		<View style={styles.eta}>
-			<Text style={styles.minutes}>{formatTime(arrival.scheduledArrivalAtUtc)}</Text>
+			<Text style={styles.minutes}>
+				{formatTime(arrival.scheduledArrivalAtUtc)}
+			</Text>
 			<StatusBadge status={arrival.status} />
 		</View>
 	);

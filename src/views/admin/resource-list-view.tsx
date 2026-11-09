@@ -14,7 +14,7 @@ import Segmented from "@/components/ui/segmented";
 import Text from "@/components/ui/text";
 import { RESOURCES } from "@/features/admin/resources";
 import { useTheme } from "@/hooks/contexts/theme.context";
-import useDebounce from "@/hooks/useDebounce";
+import { useDebounce } from "@/hooks/useDebounce";
 import ResourceForm from "./resource-form";
 
 // biome-ignore lint/suspicious/noExplicitAny: items of any admin resource
@@ -23,7 +23,11 @@ type Item = any;
 const PAGE_SIZE = 20;
 
 /** Search, filter, page through and open any admin resource. */
-export default function ResourceListView({ resource }: { resource: AdminResource }) {
+export default function ResourceListView({
+	resource,
+}: {
+	resource: AdminResource;
+}) {
 	const { t } = useTranslation();
 	const { colors } = useTheme();
 	const config = RESOURCES[resource];
@@ -105,7 +109,14 @@ export default function ResourceListView({ resource }: { resource: AdminResource
 							/>
 						))}
 						{data.pagination.totalPages > 1 ? (
-							<View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 12 }}>
+							<View
+								style={{
+									flexDirection: "row",
+									alignItems: "center",
+									gap: 10,
+									marginTop: 12,
+								}}
+							>
 								<Button
 									size="sm"
 									variant="outline"

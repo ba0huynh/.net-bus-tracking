@@ -246,14 +246,23 @@ export function apiRequest<T>(path: string, options: RequestOptions = {}) {
 }
 
 export const api = {
-	get: <T>(path: string, query?: RequestOptions["query"], signal?: AbortSignal) =>
-		apiRequest<T>(path, { query, signal }),
-	post: <T>(path: string, body?: unknown, opts?: Omit<RequestOptions, "body">) =>
-		apiRequest<T>(path, { ...opts, method: "POST", body }),
+	get: <T>(
+		path: string,
+		query?: RequestOptions["query"],
+		signal?: AbortSignal,
+	) => apiRequest<T>(path, { query, signal }),
+	post: <T>(
+		path: string,
+		body?: unknown,
+		opts?: Omit<RequestOptions, "body">,
+	) => apiRequest<T>(path, { ...opts, method: "POST", body }),
 	put: <T>(path: string, body?: unknown, opts?: Omit<RequestOptions, "body">) =>
 		apiRequest<T>(path, { ...opts, method: "PUT", body }),
-	patch: <T>(path: string, body?: unknown, opts?: Omit<RequestOptions, "body">) =>
-		apiRequest<T>(path, { ...opts, method: "PATCH", body }),
+	patch: <T>(
+		path: string,
+		body?: unknown,
+		opts?: Omit<RequestOptions, "body">,
+	) => apiRequest<T>(path, { ...opts, method: "PATCH", body }),
 	delete: <T = void>(path: string, opts?: Omit<RequestOptions, "body">) =>
 		apiRequest<T>(path, { ...opts, method: "DELETE" }),
 };
@@ -264,7 +273,9 @@ export function errorMessage(error: unknown, fallback: string): string {
 		const fieldErrors = error.errors
 			? Object.values(error.errors).flat().filter(Boolean)
 			: [];
-		return [error.detail, ...fieldErrors].filter(Boolean).join("\n") || fallback;
+		return (
+			[error.detail, ...fieldErrors].filter(Boolean).join("\n") || fallback
+		);
 	}
 	if (error instanceof Error && error.message) return error.message;
 	return fallback;

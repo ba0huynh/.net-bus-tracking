@@ -46,7 +46,9 @@ export default function TripAdminView({ tripId }: { tripId: number }) {
 			subtitle={`#${tripId}`}
 			onRefresh={() => trip.refetch()}
 		>
-			<QueryState query={trip}>{(data) => <TripAdmin trip={data} />}</QueryState>
+			<QueryState query={trip}>
+				{(data) => <TripAdmin trip={data} />}
+			</QueryState>
 		</Screen>
 	);
 }
@@ -61,15 +63,25 @@ function TripAdmin({ trip }: { trip: TripDetail }) {
 	return (
 		<>
 			<Card style={styles.summary}>
-				{route.data ? <RouteBadge code={route.data.code} color={route.data.color} size="lg" /> : null}
+				{route.data ? (
+					<RouteBadge
+						code={route.data.code}
+						color={route.data.color}
+						size="lg"
+					/>
+				) : null}
 				<View style={{ flex: 1, gap: 4 }}>
 					<Text style={styles.headsign}>{trip.publicHeadsign}</Text>
 					<Text variant="muted" style={{ fontSize: 14 }}>
 						{formatDateTime(trip.plannedStartAtUtc)} · v{trip.version}
 					</Text>
 					<Text variant="caption">
-						{trip.startedAtUtc ? t("driver.startedAt", { time: formatTime(trip.startedAtUtc) }) : ""}
-						{trip.endedAtUtc ? ` · ${t("admin.endedAt", { time: formatTime(trip.endedAtUtc) })}` : ""}
+						{trip.startedAtUtc
+							? t("driver.startedAt", { time: formatTime(trip.startedAtUtc) })
+							: ""}
+						{trip.endedAtUtc
+							? ` · ${t("admin.endedAt", { time: formatTime(trip.endedAtUtc) })}`
+							: ""}
 					</Text>
 				</View>
 				<StatusBadge status={trip.status} />
@@ -92,24 +104,47 @@ function TripAdmin({ trip }: { trip: TripDetail }) {
 }
 
 /** POST / DELETE /admin/trips/{id}/assignments. */
-function AssignmentCard({ trip, disabled }: { trip: TripDetail; disabled: boolean }) {
+function AssignmentCard({
+	trip,
+	disabled,
+}: {
+	trip: TripDetail;
+	disabled: boolean;
+}) {
 	const { t } = useTranslation();
-	const drivers = useAdminList<Driver>("drivers", { status: "Active", page: 1, pageSize: 100 });
-	const vehicles = useAdminList<Vehicle>("vehicles", { page: 1, pageSize: 100 });
+	const drivers = useAdminList<Driver>("drivers", {
+		status: "Active",
+		page: 1,
+		pageSize: 100,
+	});
+	const vehicles = useAdminList<Vehicle>("vehicles", {
+		page: 1,
+		pageSize: 100,
+	});
 	const assign = useAssignTrip();
 	const unassign = useUnassignTrip();
 	const { confirm, confirmElement } = useConfirm();
 	const a = trip.assignment;
 
-	const [driverId, setDriverId] = useState<string | null>(a?.driverUserId ?? null);
-	const [vehicleId, setVehicleId] = useState<number | null>(a?.vehicleId ?? trip.vehicle?.id ?? null);
-	const [startsAt, setStartsAt] = useState(utcToLocalInput(a?.startsAtUtc ?? trip.plannedStartAtUtc));
+	const [driverId, setDriverId] = useState<string | null>(
+		a?.driverUserId ?? null,
+	);
+	const [vehicleId, setVehicleId] = useState<number | null>(
+		a?.vehicleId ?? trip.vehicle?.id ?? null,
+	);
+	const [startsAt, setStartsAt] = useState(
+		utcToLocalInput(a?.startsAtUtc ?? trip.plannedStartAtUtc),
+	);
 	const [endsAt, setEndsAt] = useState(
-		utcToLocalInput(a?.endsAtUtc ?? dayjs(trip.plannedStartAtUtc).add(2, "hour").toISOString()),
+		utcToLocalInput(
+			a?.endsAtUtc ??
+				dayjs(trip.plannedStartAtUtc).add(2, "hour").toISOString(),
+		),
 	);
 
 	const driverName = (id: string) =>
-		drivers.data?.items.find((d) => d.userId === id)?.displayName ?? id.slice(0, 8);
+		drivers.data?.items.find((d) => d.userId === id)?.displayName ??
+		id.slice(0, 8);
 
 	const submit = () => {
 		const startsAtUtc = localInputToUtc(startsAt);
@@ -117,7 +152,13 @@ function AssignmentCard({ trip, disabled }: { trip: TripDetail; disabled: boolea
 		if (!driverId || !vehicleId || !startsAtUtc || !endsAtUtc) return;
 		assign.mutate({
 			id: trip.id,
-			body: { driverUserId: driverId, vehicleId, startsAtUtc, endsAtUtc, expectedVersion: trip.version },
+			body: {
+				driverUserId: driverId,
+				vehicleId,
+				startsAtUtc,
+				endsAtUtc,
+				expectedVersion: trip.version,
+			},
 		});
 	};
 
@@ -127,9 +168,12 @@ function AssignmentCard({ trip, disabled }: { trip: TripDetail; disabled: boolea
 			{a ? (
 				<View style={styles.assigned}>
 					<View style={{ flex: 1 }}>
-						<Text style={{ fontWeight: "700" }}>{driverName(a.driverUserId)}</Text>
+						<Text style={{ fontWeight: "700" }}>
+							{driverName(a.driverUserId)}
+						</Text>
 						<Text variant="caption">
-							{t("driver.vehicle", { id: a.vehicleId })} · {formatTime(a.startsAtUtc)}–{formatTime(a.endsAtUtc)}
+							{t("driver.vehicle", { id: a.vehicleId })} ·{" "}
+							{formatTime(a.startsAtUtc)}–{formatTime(a.endsAtUtc)}
 						</Text>
 					</View>
 					<StatusBadge status={a.status} />
@@ -158,19 +202,29 @@ function AssignmentCard({ trip, disabled }: { trip: TripDetail; disabled: boolea
 							options={(vehicles.data?.items ?? []).map((v) => ({
 								value: v.id,
 								label: `${v.fleetNumber} · ${v.publicLabel}`,
-								description: t(`status.${v.status}`, { defaultValue: v.status }),
+								description: t(`status.${v.status}`, {
+									defaultValue: v.status,
+								}),
 							}))}
 						/>
 					</FormField>
 					<View style={styles.row}>
 						<View style={{ flex: 1 }}>
 							<FormField label={t("fields.startsAt")}>
-								<Input value={startsAt} onChangeText={setStartsAt} placeholder="YYYY-MM-DD HH:mm" />
+								<Input
+									value={startsAt}
+									onChangeText={setStartsAt}
+									placeholder="YYYY-MM-DD HH:mm"
+								/>
 							</FormField>
 						</View>
 						<View style={{ flex: 1 }}>
 							<FormField label={t("fields.endsAt")}>
-								<Input value={endsAt} onChangeText={setEndsAt} placeholder="YYYY-MM-DD HH:mm" />
+								<Input
+									value={endsAt}
+									onChangeText={setEndsAt}
+									placeholder="YYYY-MM-DD HH:mm"
+								/>
 							</FormField>
 						</View>
 					</View>
@@ -216,13 +270,20 @@ function CommandCard({ trip }: { trip: TripDetail }) {
 			<Text style={styles.section}>{t("admin.cancelTrip")}</Text>
 			<Text variant="caption">{t("admin.cancelHint")}</Text>
 			<FormField label={t("admin.reason")} required>
-				<Input value={reason} onChangeText={setReason} placeholder={t("admin.reasonPlaceholder")} />
+				<Input
+					value={reason}
+					onChangeText={setReason}
+					placeholder={t("admin.reasonPlaceholder")}
+				/>
 			</FormField>
 			<FormField label={t("incidents.impact")}>
 				<Segmented
 					value={impact}
 					onChange={setImpact}
-					options={(["Low", "Medium", "High"] as const).map((v) => ({ value: v, label: t(`status.${v}`) }))}
+					options={(["Low", "Medium", "High"] as const).map((v) => ({
+						value: v,
+						label: t(`status.${v}`),
+					}))}
 				/>
 			</FormField>
 			<Button
@@ -233,7 +294,12 @@ function CommandCard({ trip }: { trip: TripDetail }) {
 				onPress={() =>
 					command.mutate({
 						id: trip.id,
-						body: { command: "Cancel", reason: reason.trim(), impact, expectedVersion: trip.version },
+						body: {
+							command: "Cancel",
+							reason: reason.trim(),
+							impact,
+							expectedVersion: trip.version,
+						},
 					})
 				}
 			/>

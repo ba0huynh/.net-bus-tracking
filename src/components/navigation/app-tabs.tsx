@@ -24,13 +24,22 @@ export default function AppTabs({ mode }: { mode: AccountMode }) {
 			tabBar={(props) => <TabBar {...props} mode={mode} />}
 		>
 			{items.map((item) => (
-				<Tabs.Screen key={item.name} name={item.name} options={{ title: t(item.label) }} />
+				<Tabs.Screen
+					key={item.name}
+					name={item.name}
+					options={{ title: t(item.label) }}
+				/>
 			))}
 		</Tabs>
 	);
 }
 
-function TabBar({ state, navigation, mode }: BottomTabBarProps & { mode: AccountMode }) {
+function TabBar({
+	state,
+	emitter,
+	navigateToTab,
+	mode,
+}: BottomTabBarProps & { mode: AccountMode }) {
 	const { t } = useTranslation();
 	const { colors } = useTheme();
 	const insets = useSafeAreaInsets();
@@ -65,18 +74,21 @@ function TabBar({ state, navigation, mode }: BottomTabBarProps & { mode: Account
 							}
 						}}
 						onPress={() => {
-							const event = navigation.emit({
+							const event = emitter.emit({
 								type: "tabPress",
 								target: route.key,
 								canPreventDefault: true,
 							});
-							if (!focused && !event.defaultPrevented) {
-								navigation.navigate(route.name, route.params);
-							}
+							if (!focused && !event.defaultPrevented) navigateToTab(route.key);
 						}}
 						style={styles.tab}
 					>
-						<View style={[styles.iconPill, focused && { backgroundColor: colors.primarySubtle }]}>
+						<View
+							style={[
+								styles.iconPill,
+								focused && { backgroundColor: colors.primarySubtle },
+							]}
+						>
 							<item.Icon size={22} color={color} />
 						</View>
 						<Text numberOfLines={1} style={[styles.label, { color }]}>

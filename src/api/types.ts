@@ -163,7 +163,9 @@ export type CreatePatternRequest = {
 	direction: Direction;
 	geometry: LineString;
 };
-export type UpdatePatternRequest = Partial<Omit<CreatePatternRequest, "routeId">>;
+export type UpdatePatternRequest = Partial<
+	Omit<CreatePatternRequest, "routeId">
+>;
 
 export type ReplacePatternStopsRequest = {
 	stops: { stopId: number; sequence: number; distanceMeters: number }[];

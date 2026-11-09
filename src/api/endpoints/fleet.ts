@@ -23,7 +23,8 @@ export const fleetApi = {
 
 	listDrivers: (params: SearchParams) =>
 		api.get<Paged<Driver>>("/api/v1/admin/drivers", params),
-	getDriver: (userId: Uuid) => api.get<Driver>(`/api/v1/admin/drivers/${userId}`),
+	getDriver: (userId: Uuid) =>
+		api.get<Driver>(`/api/v1/admin/drivers/${userId}`),
 	createDriver: (body: CreateDriverRequest) =>
 		api.post<Driver>("/api/v1/admin/drivers", body),
 	updateDriver: (userId: Uuid, body: UpdateDriverRequest) =>

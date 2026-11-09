@@ -44,11 +44,23 @@ export const operationsApi = {
 	getCurrentTrip: () => api.get<TripDetail>("/api/v1/driver/trips/current"),
 	/** Account must be Active and the trip Ready. */
 	startTrip: (id: number, body: VersionedRequest, key?: string) =>
-		api.post<TripTransition>(`/api/v1/driver/trips/${id}/start`, body, idem(key)),
+		api.post<TripTransition>(
+			`/api/v1/driver/trips/${id}/start`,
+			body,
+			idem(key),
+		),
 	pauseTrip: (id: number, body: PauseTripRequest, key?: string) =>
-		api.post<TripTransition>(`/api/v1/driver/trips/${id}/pause`, body, idem(key)),
+		api.post<TripTransition>(
+			`/api/v1/driver/trips/${id}/pause`,
+			body,
+			idem(key),
+		),
 	resumeTrip: (id: number, body: VersionedRequest, key?: string) =>
-		api.post<TripTransition>(`/api/v1/driver/trips/${id}/resume`, body, idem(key)),
+		api.post<TripTransition>(
+			`/api/v1/driver/trips/${id}/resume`,
+			body,
+			idem(key),
+		),
 	completeTrip: (id: number, body: VersionedRequest, key?: string) =>
 		api.post<TripTransition>(
 			`/api/v1/driver/trips/${id}/complete`,
@@ -63,7 +75,11 @@ export const operationsApi = {
 		),
 	/** Skipping needs a reason. */
 	skipStop: (id: number, body: SkipStopRequest, key?: string) =>
-		api.post<StopEvent>(`/api/v1/driver/trips/${id}/stops/skip`, body, idem(key)),
+		api.post<StopEvent>(
+			`/api/v1/driver/trips/${id}/stops/skip`,
+			body,
+			idem(key),
+		),
 	listIncidents: (params: PageParams) =>
 		api.get<Paged<Incident>>("/api/v1/driver/incidents", params),
 	reportIncident: (body: CreateIncidentRequest) =>
@@ -74,7 +90,8 @@ export const operationsApi = {
 	// Admin
 	adminListTrips: (params: AdminTripsParams) =>
 		api.get<Paged<TripSummary>>("/api/v1/admin/trips", params),
-	adminGetTrip: (id: number) => api.get<TripDetail>(`/api/v1/admin/trips/${id}`),
+	adminGetTrip: (id: number) =>
+		api.get<TripDetail>(`/api/v1/admin/trips/${id}`),
 	/** Refused (409) when the driver or vehicle is busy in that window. */
 	assignTrip: (id: number, body: CreateAssignmentRequest, key?: string) =>
 		api.post<Assignment>(

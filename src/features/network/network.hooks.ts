@@ -35,7 +35,9 @@ export function useAllRouteDetails(): RouteDetail[] {
 }
 
 /** Stops of a route detail, by id, from all its patterns. */
-export function stopsOfRoute(route: RouteDetail | undefined): Map<number, Stop> {
+export function stopsOfRoute(
+	route: RouteDetail | undefined,
+): Map<number, Stop> {
 	const map = new Map<number, Stop>();
 	for (const p of route?.patterns ?? []) {
 		for (const s of p.stops) if (s.stop) map.set(s.stopId, s.stop);

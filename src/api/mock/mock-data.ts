@@ -147,7 +147,14 @@ export const mockStops: Stop[] = [
 	stop(301, "LY-THUONG-KIET", "Lý Thường Kiệt", 106.658, 10.77, "Quận 10"),
 	stop(302, "BAY-HIEN", "Ngã tư Bảy Hiền", 106.662, 10.79, "Tân Bình"),
 	stop(303, "CONG-HOA", "Cộng Hòa", 106.666, 10.81, "Tân Bình"),
-	stop(304, "TAN-SON-NHAT", "Sân bay Tân Sơn Nhất", 106.665, 10.818, "Tân Bình"),
+	stop(
+		304,
+		"TAN-SON-NHAT",
+		"Sân bay Tân Sơn Nhất",
+		106.665,
+		10.818,
+		"Tân Bình",
+	),
 ];
 
 type RouteSeed = {
@@ -252,7 +259,8 @@ function distanceAlong(line: [number, number][], point: [number, number]) {
 
 export function lineLength(line: [number, number][]) {
 	let total = 0;
-	for (let i = 1; i < line.length; i++) total += haversine(line[i - 1], line[i]);
+	for (let i = 1; i < line.length; i++)
+		total += haversine(line[i - 1], line[i]);
 	return total;
 }
 

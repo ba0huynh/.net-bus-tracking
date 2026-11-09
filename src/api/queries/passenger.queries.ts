@@ -33,8 +33,9 @@ export function useAddFavorite() {
 	return useMutation({
 		mutationFn: (body: CreateFavoriteRequest) => passengerApi.addFavorite(body),
 		onSuccess: (favorite) => {
-			queryClient.setQueryData<Paged<Favorite>>(qk.passenger.favorites, (old) =>
-				old ? { ...old, items: [...old.items, favorite] } : old,
+			queryClient.setQueryData<Paged<Favorite>>(
+				qk.passenger.favorites,
+				(old) => (old ? { ...old, items: [...old.items, favorite] } : old),
 			);
 			void queryClient.invalidateQueries({ queryKey: qk.passenger.favorites });
 		},
@@ -51,8 +52,10 @@ export function useRemoveFavorite() {
 			const previous = queryClient.getQueryData<Paged<Favorite>>(
 				qk.passenger.favorites,
 			);
-			queryClient.setQueryData<Paged<Favorite>>(qk.passenger.favorites, (old) =>
-				old ? { ...old, items: old.items.filter((f) => f.id !== id) } : old,
+			queryClient.setQueryData<Paged<Favorite>>(
+				qk.passenger.favorites,
+				(old) =>
+					old ? { ...old, items: old.items.filter((f) => f.id !== id) } : old,
 			);
 			return { previous };
 		},

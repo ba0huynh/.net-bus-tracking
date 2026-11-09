@@ -34,17 +34,32 @@ export const NAVIGATION: Record<AccountMode, NavItem[]> = {
 		{ name: "routes", href: "/routes", label: "nav.routes", Icon: Route },
 		{ name: "alerts", href: "/alerts", label: "nav.alerts", Icon: Bell },
 		{ name: "saved", href: "/saved", label: "nav.saved", Icon: Star },
-		{ name: "account", href: "/account", label: "nav.account", Icon: UserRound },
+		{
+			name: "account",
+			href: "/account",
+			label: "nav.account",
+			Icon: UserRound,
+		},
 	],
 	driver: [
-		{ name: "index", href: "/driver", label: "nav.currentTrip", Icon: BusFront },
+		{
+			name: "index",
+			href: "/driver",
+			label: "nav.currentTrip",
+			Icon: BusFront,
+		},
 		{
 			name: "assignments",
 			href: "/driver/assignments",
 			label: "nav.assignments",
 			Icon: ClipboardList,
 		},
-		{ name: "history", href: "/driver/history", label: "nav.history", Icon: History },
+		{
+			name: "history",
+			href: "/driver/history",
+			label: "nav.history",
+			Icon: History,
+		},
 		{
 			name: "incidents",
 			href: "/driver/incidents",
@@ -65,8 +80,18 @@ export const NAVIGATION: Record<AccountMode, NavItem[]> = {
 			label: "nav.dashboard",
 			Icon: LayoutDashboard,
 		},
-		{ name: "trips", href: "/admin/trips", label: "nav.trips", Icon: ListChecks },
-		{ name: "manage", href: "/admin/manage", label: "nav.manage", Icon: Settings2 },
+		{
+			name: "trips",
+			href: "/admin/trips",
+			label: "nav.trips",
+			Icon: ListChecks,
+		},
+		{
+			name: "manage",
+			href: "/admin/manage",
+			label: "nav.manage",
+			Icon: Settings2,
+		},
 		{
 			name: "account",
 			href: "/admin/account",

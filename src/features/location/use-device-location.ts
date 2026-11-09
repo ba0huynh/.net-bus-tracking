@@ -8,9 +8,9 @@ import type { Coordinate } from "@/common/interfaces/Location";
  */
 export default function useDeviceLocation() {
 	const [location, setLocation] = useState<Coordinate | null>(null);
-	const [status, setStatus] = useState<"idle" | "locating" | "denied" | "error">(
-		"idle",
-	);
+	const [status, setStatus] = useState<
+		"idle" | "locating" | "denied" | "error"
+	>("idle");
 
 	const locate = useCallback(async (): Promise<Coordinate | null> => {
 		setStatus("locating");

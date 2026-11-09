@@ -7,5 +7,7 @@ import ResourceListView from "@/views/admin/resource-list-view";
 export default function AdminResourceScreen() {
 	const { resource } = useLocalSearchParams<{ resource: string }>();
 	if (!(resource in RESOURCES)) return <NotFound />;
-	return <ResourceListView key={resource} resource={resource as AdminResource} />;
+	return (
+		<ResourceListView key={resource} resource={resource as AdminResource} />
+	);
 }

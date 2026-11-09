@@ -2,7 +2,12 @@ import { StyleSheet, View } from "react-native";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import Text from "./text";
 
-export type BadgeTone = "neutral" | "primary" | "success" | "warning" | "danger";
+export type BadgeTone =
+	| "neutral"
+	| "primary"
+	| "success"
+	| "warning"
+	| "danger";
 
 /** A small rounded label: statuses, severities, roles. */
 export default function Badge({
@@ -17,7 +22,10 @@ export default function Badge({
 		neutral: { bg: isDark ? "#2C2C2E" : "#F1F5F9", fg: colors.textMuted },
 		primary: { bg: colors.primarySubtle, fg: colors.primary },
 		success: { bg: colors.successSubtle, fg: colors.success },
-		warning: { bg: isDark ? "#3a2a05" : "#FEF3C7", fg: isDark ? "#FBBF24" : "#B45309" },
+		warning: {
+			bg: isDark ? "#3a2a05" : "#FEF3C7",
+			fg: isDark ? "#FBBF24" : "#B45309",
+		},
 		danger: { bg: colors.dangerSubtle, fg: colors.danger },
 	};
 	const { bg, fg } = palette[tone];

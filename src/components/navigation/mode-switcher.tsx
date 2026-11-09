@@ -46,7 +46,10 @@ export default function ModeSwitcher({ compact }: { compact?: boolean }) {
 								!enabled && { opacity: 0.4 },
 							]}
 						>
-							<Icon size={compact ? 16 : 18} color={active ? "#fff" : colors.textMuted} />
+							<Icon
+								size={compact ? 16 : 18}
+								color={active ? "#fff" : colors.textMuted}
+							/>
 							<Text
 								numberOfLines={1}
 								style={[

@@ -49,7 +49,8 @@ function Favorites() {
 	const remove = useRemoveFavorite();
 	const routes = useRouteLookup();
 	const stops = useStops();
-	const stopName = (id: number) => stops.data?.items.find((s) => s.id === id)?.name;
+	const stopName = (id: number) =>
+		stops.data?.items.find((s) => s.id === id)?.name;
 
 	return (
 		<Card>
@@ -59,7 +60,12 @@ function Favorites() {
 			<QueryState
 				query={favorites}
 				isEmpty={(d) => d.items.length === 0}
-				empty={<EmptyState title={t("favorites.none")} description={t("favorites.noneHint")} />}
+				empty={
+					<EmptyState
+						title={t("favorites.none")}
+						description={t("favorites.noneHint")}
+					/>
+				}
 			>
 				{(data) => (
 					<View>
@@ -77,9 +83,16 @@ function Favorites() {
 									}
 									title={
 										route?.name ??
-										(f.stopId ? (stopName(f.stopId) ?? t("alerts.stop", { id: f.stopId })) : "")
+										(f.stopId
+											? (stopName(f.stopId) ??
+												t("alerts.stop", { id: f.stopId }))
+											: "")
 									}
-									subtitle={f.type === "Route" ? t("favorites.route") : t("favorites.stop")}
+									subtitle={
+										f.type === "Route"
+											? t("favorites.route")
+											: t("favorites.stop")
+									}
 									right={
 										<Pressable
 											hitSlop={10}
@@ -132,11 +145,28 @@ function Subscriptions() {
 							return (
 								<ListRow
 									key={s.id}
-									left={route ? <RouteBadge code={route.code} color={route.color} size="sm" /> : undefined}
-									title={route?.name ?? (s.stopId ? t("alerts.stop", { id: s.stopId }) : "—")}
+									left={
+										route ? (
+											<RouteBadge
+												code={route.code}
+												color={route.color}
+												size="sm"
+											/>
+										) : undefined
+									}
+									title={
+										route?.name ??
+										(s.stopId ? t("alerts.stop", { id: s.stopId }) : "—")
+									}
 									subtitle={`${t(`subscriptions.type.${s.subscriptionType}`, { defaultValue: s.subscriptionType })} · ${s.channel}`}
 									right={
-										<View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+										<View
+											style={{
+												flexDirection: "row",
+												alignItems: "center",
+												gap: 12,
+											}}
+										>
 											<Switch
 												checked={s.isEnabled}
 												onCheckedChange={(isEnabled) =>
@@ -152,7 +182,10 @@ function Subscriptions() {
 													})
 												}
 											/>
-											<Pressable hitSlop={10} onPress={() => remove.mutate(s.id)}>
+											<Pressable
+												hitSlop={10}
+												onPress={() => remove.mutate(s.id)}
+											>
 												<Trash2 size={18} color={colors.textMuted} />
 											</Pressable>
 										</View>

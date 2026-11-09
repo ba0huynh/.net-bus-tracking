@@ -28,17 +28,28 @@ export default function SignInView() {
 				else router.replace("/");
 			}
 		} catch (error) {
-			Toast.show({ type: "error", text1: t("auth.signInFailed"), text2: errorMessage(error, "") });
+			Toast.show({
+				type: "error",
+				text1: t("auth.signInFailed"),
+				text2: errorMessage(error, ""),
+			});
 		} finally {
 			setBusy(false);
 		}
 	};
 
 	return (
-		<View style={[styles.root, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+		<View
+			style={[
+				styles.root,
+				{ backgroundColor: colors.background, paddingTop: insets.top },
+			]}
+		>
 			<Pressable
 				style={[styles.close, { top: insets.top + 12 }]}
-				onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+				onPress={() =>
+					router.canGoBack() ? router.back() : router.replace("/")
+				}
 				hitSlop={12}
 				accessibilityLabel={t("common.close")}
 			>
@@ -85,7 +96,13 @@ const styles = StyleSheet.create({
 		width: "100%",
 		alignSelf: "center",
 	},
-	logo: { width: 88, height: 88, borderRadius: 26, alignItems: "center", justifyContent: "center" },
+	logo: {
+		width: 88,
+		height: 88,
+		borderRadius: 26,
+		alignItems: "center",
+		justifyContent: "center",
+	},
 	title: { fontSize: 28, fontWeight: "800" },
 	text: { textAlign: "center" },
 });

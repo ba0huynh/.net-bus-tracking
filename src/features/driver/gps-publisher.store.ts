@@ -92,7 +92,10 @@ export const useGpsPublisher = create<GpsState>((set, get) => ({
 			);
 			set({ status: "sharing" });
 		} catch (error) {
-			set({ status: "error", lastError: errorMessage(error, "GPS unavailable") });
+			set({
+				status: "error",
+				lastError: errorMessage(error, "GPS unavailable"),
+			});
 		}
 	},
 

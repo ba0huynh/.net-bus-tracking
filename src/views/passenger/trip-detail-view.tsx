@@ -11,8 +11,14 @@ import StatusBadge from "@/components/status-badge";
 import StopTimeline from "@/components/transit/stop-timeline";
 import Card from "@/components/ui/card";
 import Text from "@/components/ui/text";
-import { stopsOfRoute, useTripWithRoute } from "@/features/network/network.hooks";
-import { useRouteLiveUpdates, useTripLiveUpdates } from "@/features/realtime/tracking-hub";
+import {
+	stopsOfRoute,
+	useTripWithRoute,
+} from "@/features/network/network.hooks";
+import {
+	useRouteLiveUpdates,
+	useTripLiveUpdates,
+} from "@/features/realtime/tracking-hub";
 import { useTheme } from "@/hooks/contexts/theme.context";
 
 /** One trip as a passenger sees it: where the bus is and its stops. */
@@ -26,7 +32,9 @@ export default function TripDetailView({ tripId }: { tripId: number }) {
 	useTripLiveUpdates(tripId);
 	useRouteLiveUpdates(routeId);
 
-	const pattern = route.data?.patterns.find((p) => p.id === trip.data?.routePatternId);
+	const pattern = route.data?.patterns.find(
+		(p) => p.id === trip.data?.routePatternId,
+	);
 	const position = vehicles.data?.vehicles.find((v) => v.tripId === tripId);
 	const stops = useMemo(() => stopsOfRoute(route.data), [route.data]);
 	const color = route.data?.color ?? colors.primary;
@@ -41,7 +49,11 @@ export default function TripDetailView({ tripId }: { tripId: number }) {
 			};
 		}
 		return pattern
-			? { kind: "bounds" as const, coordinates: pattern.geometry.coordinates, key: `trip-${tripId}` }
+			? {
+					kind: "bounds" as const,
+					coordinates: pattern.geometry.coordinates,
+					key: `trip-${tripId}`,
+				}
 			: null;
 	}, [position, pattern, tripId]);
 
@@ -56,38 +68,63 @@ export default function TripDetailView({ tripId }: { tripId: number }) {
 				{(data) => (
 					<>
 						<Card style={styles.summary}>
-							{route.data ? <RouteBadge code={route.data.code} color={color} size="lg" /> : null}
+							{route.data ? (
+								<RouteBadge code={route.data.code} color={color} size="lg" />
+							) : null}
 							<View style={{ flex: 1, gap: 4 }}>
-								<Text style={styles.vehicle}>{data.vehicle?.publicLabel ?? t("trip.noVehicle")}</Text>
+								<Text style={styles.vehicle}>
+									{data.vehicle?.publicLabel ?? t("trip.noVehicle")}
+								</Text>
 								<Text variant="muted">
-									{t("trip.plannedStart", { time: formatTime(data.plannedStartAtUtc) })}
+									{t("trip.plannedStart", {
+										time: formatTime(data.plannedStartAtUtc),
+									})}
 								</Text>
 								<View style={styles.badges}>
 									<StatusBadge status={data.status} />
-									{position ? <StatusBadge status={position.freshness} /> : null}
+									{position ? (
+										<StatusBadge status={position.freshness} />
+									) : null}
 								</View>
 							</View>
 						</Card>
 
 						{data.progressPercent != null ? (
 							<View style={{ gap: 6 }}>
-								<View style={[styles.track, { backgroundColor: colors.surface }]}>
+								<View
+									style={[styles.track, { backgroundColor: colors.surface }]}
+								>
 									<View
 										style={[
 											styles.fill,
-											{ width: `${Math.min(100, data.progressPercent)}%`, backgroundColor: color },
+											{
+												width: `${Math.min(100, data.progressPercent)}%`,
+												backgroundColor: color,
+											},
 										]}
 									/>
 								</View>
 								<Text variant="caption">
-									{t("trip.progress", { percent: Math.round(data.progressPercent) })}
+									{t("trip.progress", {
+										percent: Math.round(data.progressPercent),
+									})}
 								</Text>
 							</View>
 						) : null}
 
 						<View style={[styles.map, { borderColor: colors.border }]}>
 							<BusMap
-								routes={pattern ? [{ id: pattern.id, color, coordinates: pattern.geometry.coordinates }] : []}
+								routes={
+									pattern
+										? [
+												{
+													id: pattern.id,
+													color,
+													coordinates: pattern.geometry.coordinates,
+												},
+											]
+										: []
+								}
 								stops={[...stops.values()].map((s) => ({
 									id: s.id,
 									latitude: s.latitude,
@@ -138,6 +175,11 @@ const styles = StyleSheet.create({
 	badges: { flexDirection: "row", gap: 6 },
 	track: { height: 8, borderRadius: 4, overflow: "hidden" },
 	fill: { height: 8, borderRadius: 4 },
-	map: { height: 260, borderRadius: 16, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth },
+	map: {
+		height: 260,
+		borderRadius: 16,
+		overflow: "hidden",
+		borderWidth: StyleSheet.hairlineWidth,
+	},
 	section: { fontWeight: "800", marginBottom: 8 },
 });

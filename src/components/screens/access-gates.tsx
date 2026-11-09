@@ -26,7 +26,10 @@ export function SignInPrompt({ message }: { message?: string }) {
 			<Text variant="muted" style={styles.text}>
 				{message ?? t("auth.signInRequiredHint")}
 			</Text>
-			<Button label={t("account.signIn")} onPress={() => router.push("/signin")} />
+			<Button
+				label={t("account.signIn")}
+				onPress={() => router.push("/signin")}
+			/>
 		</View>
 	);
 }

@@ -70,41 +70,43 @@ export default function IncidentForm({
 				/>
 			}
 		>
-				<FormField label={t("incidents.category")}>
-					<Select
-						value={category}
-						onChange={(v) => v && setCategory(v)}
-						title={t("incidents.category")}
-						options={CATEGORIES.map((c) => ({
-							value: c,
-							label: t(`incidents.categories.${c}`, { defaultValue: c }),
-						}))}
-					/>
-				</FormField>
-				<FormField label={t("incidents.impact")}>
-					<Segmented
-						value={impact}
-						onChange={setImpact}
-						options={(["Low", "Medium", "High"] as const).map((v) => ({
-							value: v,
-							label: t(`status.${v}`),
-						}))}
-					/>
-				</FormField>
-				<FormField label={t("incidents.description")} required>
-					<Input
-						value={description}
-						onChangeText={setDescription}
-						textarea={4}
-						placeholder={t("incidents.descriptionPlaceholder")}
-					/>
-				</FormField>
-				{tripId ? (
-					<View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-						<Text style={{ flex: 1 }}>{t("incidents.attachTrip", { id: tripId })}</Text>
-						<Switch checked={attachTrip} onCheckedChange={setAttachTrip} />
-					</View>
-				) : null}
+			<FormField label={t("incidents.category")}>
+				<Select
+					value={category}
+					onChange={(v) => v && setCategory(v)}
+					title={t("incidents.category")}
+					options={CATEGORIES.map((c) => ({
+						value: c,
+						label: t(`incidents.categories.${c}`, { defaultValue: c }),
+					}))}
+				/>
+			</FormField>
+			<FormField label={t("incidents.impact")}>
+				<Segmented
+					value={impact}
+					onChange={setImpact}
+					options={(["Low", "Medium", "High"] as const).map((v) => ({
+						value: v,
+						label: t(`status.${v}`),
+					}))}
+				/>
+			</FormField>
+			<FormField label={t("incidents.description")} required>
+				<Input
+					value={description}
+					onChangeText={setDescription}
+					textarea={4}
+					placeholder={t("incidents.descriptionPlaceholder")}
+				/>
+			</FormField>
+			{tripId ? (
+				<View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+					<Text style={{ flex: 1 }}>
+						{t("incidents.attachTrip", { id: tripId })}
+					</Text>
+					<Switch checked={attachTrip} onCheckedChange={setAttachTrip} />
+				</View>
+			) : null}
 		</FormSheet>
 	);
 }

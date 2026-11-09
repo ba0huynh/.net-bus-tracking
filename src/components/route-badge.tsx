@@ -25,7 +25,10 @@ export default function RouteBadge({
 			]}
 		>
 			<Text
-				style={[styles.code, { fontSize: size === "lg" ? 18 : size === "sm" ? 12 : 14 }]}
+				style={[
+					styles.code,
+					{ fontSize: size === "lg" ? 18 : size === "sm" ? 12 : 14 },
+				]}
 				numberOfLines={1}
 			>
 				{code}
@@ -35,6 +38,10 @@ export default function RouteBadge({
 }
 
 const styles = StyleSheet.create({
-	badge: { alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+	badge: {
+		alignItems: "center",
+		justifyContent: "center",
+		paddingHorizontal: 6,
+	},
 	code: { color: "#ffffff", fontWeight: "800" },
 });

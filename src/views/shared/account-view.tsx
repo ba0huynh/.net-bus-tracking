@@ -42,16 +42,24 @@ export default function AccountView() {
 					</Text>
 				</View>
 				<View style={{ flex: 1, gap: 4 }}>
-					<Text style={styles.name}>{user?.displayName ?? t("account.guest")}</Text>
+					<Text style={styles.name}>
+						{user?.displayName ?? t("account.guest")}
+					</Text>
 					<Text variant="muted" style={{ fontSize: 14 }}>
 						{user?.email ?? t("account.guestHint")}
 					</Text>
 					{user ? (
 						<View style={styles.roles}>
 							{user.roles.map((r) => (
-								<Badge key={r} label={t(`roles.${r}`, { defaultValue: r })} tone="primary" />
+								<Badge
+									key={r}
+									label={t(`roles.${r}`, { defaultValue: r })}
+									tone="primary"
+								/>
 							))}
-							{user.status !== "Active" ? <Badge label={user.status} tone="danger" /> : null}
+							{user.status !== "Active" ? (
+								<Badge label={user.status} tone="danger" />
+							) : null}
 						</View>
 					) : null}
 				</View>
@@ -90,7 +98,9 @@ export default function AccountView() {
 				{user ? (
 					<View style={styles.row}>
 						<View style={{ flex: 1 }}>
-							<Text style={{ fontWeight: "700" }}>{t("account.notifications")}</Text>
+							<Text style={{ fontWeight: "700" }}>
+								{t("account.notifications")}
+							</Text>
 							<Text variant="caption">{t("account.notificationsHint")}</Text>
 						</View>
 						<Switch
@@ -128,7 +138,9 @@ export default function AccountView() {
 				/>
 			)}
 			<Text variant="caption" style={{ textAlign: "center" }}>
-				{t("account.server", { url: env.USE_MOCK_API ? "mock" : env.API_URL || "—" })}
+				{t("account.server", {
+					url: env.USE_MOCK_API ? "mock" : env.API_URL || "—",
+				})}
 			</Text>
 		</Screen>
 	);
@@ -136,7 +148,13 @@ export default function AccountView() {
 
 const styles = StyleSheet.create({
 	profile: { flexDirection: "row", alignItems: "center", gap: 14 },
-	avatar: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+	avatar: {
+		width: 56,
+		height: 56,
+		borderRadius: 28,
+		alignItems: "center",
+		justifyContent: "center",
+	},
 	avatarText: { color: "#fff", fontSize: 22, fontWeight: "800" },
 	name: { fontSize: 18, fontWeight: "800" },
 	roles: { flexDirection: "row", flexWrap: "wrap", gap: 6 },

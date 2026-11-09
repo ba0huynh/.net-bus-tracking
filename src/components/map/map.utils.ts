@@ -1,10 +1,5 @@
 import { DEFAULT_MAP_CENTER } from "@/common/constants/map";
-import type {
-	MapFocus,
-	MapRouteLine,
-	MapStop,
-	MapVehicle,
-} from "./map.types";
+import type { MapFocus, MapRouteLine, MapStop, MapVehicle } from "./map.types";
 
 /** Bus dot colours by GPS freshness (doc: Live / Stale / Offline). */
 export const FRESHNESS_COLORS = {
@@ -46,7 +41,9 @@ export function routesToGeoJSON(
 	};
 }
 
-export function stopsToGeoJSON(stops: MapStop[] = []): GeoJSON.FeatureCollection {
+export function stopsToGeoJSON(
+	stops: MapStop[] = [],
+): GeoJSON.FeatureCollection {
 	return {
 		type: "FeatureCollection",
 		features: stops.map((s) => ({
@@ -75,7 +72,8 @@ export function vehiclesToGeoJSON(
 				color: freshnessColor(v.freshness, v.color),
 				label: v.label ?? "",
 				heading: v.headingDegrees ?? 0,
-				hasHeading: v.headingDegrees === null || v.headingDegrees === undefined ? 0 : 1,
+				hasHeading:
+					v.headingDegrees === null || v.headingDegrees === undefined ? 0 : 1,
 			},
 			geometry: { type: "Point", coordinates: [v.longitude, v.latitude] },
 		})),
@@ -138,5 +136,10 @@ export function focusKey(focus: MapFocus | null | undefined) {
 		return `c:${focus.center.latitude.toFixed(5)},${focus.center.longitude.toFixed(5)},${focus.zoom ?? ""}`;
 	}
 	const b = boundsOf(focus.coordinates);
-	return b ? `b:${b.flat().map((n) => n.toFixed(4)).join(",")}` : "";
+	return b
+		? `b:${b
+				.flat()
+				.map((n) => n.toFixed(4))
+				.join(",")}`
+		: "";
 }

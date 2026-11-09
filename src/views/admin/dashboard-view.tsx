@@ -22,7 +22,9 @@ export default function DashboardView() {
 	const { colors } = useTheme();
 	const { isWide } = useResponsive();
 	const [routeId, setRouteId] = useState("");
-	const snapshot = useOperationsSnapshot(routeId ? { routeId: Number(routeId) } : {});
+	const snapshot = useOperationsSnapshot(
+		routeId ? { routeId: Number(routeId) } : {},
+	);
 	const routes = useAllRouteDetails();
 
 	const lines = useMemo(
@@ -44,7 +46,11 @@ export default function DashboardView() {
 		<Screen
 			title={t("nav.dashboard")}
 			subtitle={
-				snapshot.data ? t("admin.updatedAt", { time: formatTime(snapshot.data.generatedAtUtc) }) : undefined
+				snapshot.data
+					? t("admin.updatedAt", {
+							time: formatTime(snapshot.data.generatedAtUtc),
+						})
+					: undefined
 			}
 			onRefresh={() => snapshot.refetch()}
 			refreshing={snapshot.isRefetching}
@@ -56,20 +62,45 @@ export default function DashboardView() {
 				onChange={setRouteId}
 				options={[
 					{ value: "", label: t("map.allRoutes") },
-					...routes.map((r) => ({ value: String(r.id), label: `${r.code} · ${r.name}` })),
+					...routes.map((r) => ({
+						value: String(r.id),
+						label: `${r.code} · ${r.name}`,
+					})),
 				]}
 			/>
 			<QueryState query={snapshot}>
 				{(data) => (
 					<>
 						<View style={styles.counts}>
-							<Count label={t("admin.counts.inProgress")} value={data.counts.inProgress} color={colors.success} />
-							<Count label={t("admin.counts.paused")} value={data.counts.paused} color={colors.warning} />
-							<Count label={t("admin.counts.stale")} value={data.counts.staleVehicles} color={FRESHNESS_COLORS.Stale} />
-							<Count label={t("admin.counts.offline")} value={data.counts.offlineVehicles} color={FRESHNESS_COLORS.Offline} />
+							<Count
+								label={t("admin.counts.inProgress")}
+								value={data.counts.inProgress}
+								color={colors.success}
+							/>
+							<Count
+								label={t("admin.counts.paused")}
+								value={data.counts.paused}
+								color={colors.warning}
+							/>
+							<Count
+								label={t("admin.counts.stale")}
+								value={data.counts.staleVehicles}
+								color={FRESHNESS_COLORS.Stale}
+							/>
+							<Count
+								label={t("admin.counts.offline")}
+								value={data.counts.offlineVehicles}
+								color={FRESHNESS_COLORS.Offline}
+							/>
 						</View>
 						<View style={[styles.body, isWide && styles.bodyWide]}>
-							<View style={[styles.map, isWide && styles.mapWide, { borderColor: colors.border }]}>
+							<View
+								style={[
+									styles.map,
+									isWide && styles.mapWide,
+									{ borderColor: colors.border },
+								]}
+							>
 								<BusMap
 									routes={lines}
 									vehicles={data.vehicles.map((v) => ({
@@ -84,7 +115,10 @@ export default function DashboardView() {
 										data.vehicles.length
 											? {
 													kind: "bounds",
-													coordinates: data.vehicles.map((v) => [v.longitude, v.latitude]),
+													coordinates: data.vehicles.map((v) => [
+														v.longitude,
+														v.latitude,
+													]),
 													key: `dash-${routeId}`,
 												}
 											: null
@@ -98,7 +132,13 @@ export default function DashboardView() {
 							<View style={[styles.side, isWide && styles.sideWide]}>
 								<Text style={styles.section}>{t("admin.activeAlerts")}</Text>
 								{data.activeAlerts.length ? (
-									data.activeAlerts.map((a) => <AlertCard key={a.id} alert={a} onPress={() => router.push("/admin/manage/alerts")} />)
+									data.activeAlerts.map((a) => (
+										<AlertCard
+											key={a.id}
+											alert={a}
+											onPress={() => router.push("/admin/manage/alerts")}
+										/>
+									))
 								) : (
 									<Text variant="muted">{t("alerts.none")}</Text>
 								)}
@@ -111,7 +151,15 @@ export default function DashboardView() {
 	);
 }
 
-function Count({ label, value, color }: { label: string; value: number; color: string }) {
+function Count({
+	label,
+	value,
+	color,
+}: {
+	label: string;
+	value: number;
+	color: string;
+}) {
 	return (
 		<Card style={styles.count}>
 			<Text style={[styles.countValue, { color }]}>{value}</Text>
@@ -128,7 +176,12 @@ const styles = StyleSheet.create({
 	countValue: { fontSize: 28, fontWeight: "800" },
 	body: { gap: 14 },
 	bodyWide: { flexDirection: "row", alignItems: "flex-start" },
-	map: { height: 340, borderRadius: 16, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth },
+	map: {
+		height: 340,
+		borderRadius: 16,
+		overflow: "hidden",
+		borderWidth: StyleSheet.hairlineWidth,
+	},
 	mapWide: { flex: 2, height: 520 },
 	side: { gap: 10 },
 	sideWide: { flex: 1 },

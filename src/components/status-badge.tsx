@@ -46,7 +46,11 @@ const TONES: Record<string, BadgeTone> = {
 	Retired: "neutral",
 };
 
-export default function StatusBadge({ status }: { status: string | null | undefined }) {
+export default function StatusBadge({
+	status,
+}: {
+	status: string | null | undefined;
+}) {
 	const { t } = useTranslation();
 	if (!status) return null;
 	return (
