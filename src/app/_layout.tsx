@@ -81,7 +81,6 @@ function AppStack() {
 					<Stack screenOptions={{ headerShown: false, animation: "default" }}>
 						<Stack.Screen name="(passenger)" options={{ animation: "fade" }} />
 						<Stack.Screen name="driver" options={{ animation: "fade" }} />
-						<Stack.Screen name="admin" options={{ animation: "fade" }} />
 						<Stack.Screen name="signin" options={{ presentation: "modal" }} />
 					</Stack>
 				</DesktopShell>

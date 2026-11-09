@@ -6,7 +6,6 @@ import { createJSONStorage, persist } from "zustand/middleware";
 export const AccountModes = {
 	Passenger: "passenger",
 	Driver: "driver",
-	Admin: "admin",
 } as const;
 
 export type AccountMode = (typeof AccountModes)[keyof typeof AccountModes];
@@ -14,14 +13,12 @@ export type AccountMode = (typeof AccountModes)[keyof typeof AccountModes];
 export const ACCOUNT_MODES: AccountMode[] = [
 	AccountModes.Passenger,
 	AccountModes.Driver,
-	AccountModes.Admin,
 ];
 
 /** Where each side starts. */
 export const MODE_HOME = {
 	passenger: "/",
 	driver: "/driver",
-	admin: "/admin",
 } as const satisfies Record<AccountMode, string>;
 
 type AccountModeStore = {

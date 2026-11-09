@@ -52,7 +52,7 @@ export function RequireSignIn({
 }
 
 /**
- * Wraps the driver and admin sides. A guest is asked to sign in; a user
+ * Wraps the driver side. A guest is asked to sign in; a user
  * without the role is told so and offered the passenger side — the server
  * would refuse every request anyway (403).
  */

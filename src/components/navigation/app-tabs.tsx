@@ -12,7 +12,7 @@ import * as Haptics from "expo-haptics";
 import { Platform } from "react-native";
 
 /**
- * The tab navigator of one side (passenger / driver / admin), from
+ * The tab navigator of one side (passenger / driver), from
  * NAVIGATION. On desktop web there is no tab bar: the sidebar navigates.
  */
 export default function AppTabs({ mode }: { mode: AccountMode }) {

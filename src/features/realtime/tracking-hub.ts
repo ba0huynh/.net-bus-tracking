@@ -11,7 +11,6 @@ import type {
 	ArrivalPredictionsUpdatedEvent,
 	HubEnvelope,
 	LocationSample,
-	OperationsSnapshot,
 	RouteVehicles,
 	ServiceAlertChangedEvent,
 	StopArrivals,
@@ -62,10 +61,6 @@ function applyVehicleLocation(e: VehicleLocationUpdatedEvent) {
 		{ queryKey: ["routes", "vehicles"] },
 		(old) => (old ? { ...old, vehicles: patch(old.vehicles) } : old),
 	);
-	queryClient.setQueriesData<OperationsSnapshot>(
-		{ queryKey: ["admin", "snapshot"] },
-		(old) => (old ? { ...old, vehicles: patch(old.vehicles) } : old),
-	);
 	// The event does not name the route: a bus not yet on screen is picked up
 	// by re-reading the routes this device listens to.
 	if (!known) {
@@ -104,13 +99,11 @@ function applyPredictions(e: ArrivalPredictionsUpdatedEvent) {
 function applyTripStatus(e: TripStatusChangedEvent) {
 	void queryClient.invalidateQueries({ queryKey: qk.trips.public(e.tripId) });
 	void queryClient.invalidateQueries({ queryKey: qk.driver.current });
-	void queryClient.invalidateQueries({ queryKey: qk.admin.resource("trips") });
 	void queryClient.invalidateQueries({ queryKey: ["routes", "vehicles"] });
 }
 
 function applyAlert(e: ServiceAlertChangedEvent) {
 	void queryClient.invalidateQueries({ queryKey: qk.alerts.all });
-	void queryClient.invalidateQueries({ queryKey: qk.admin.resource("alerts") });
 	if (e.routeId) {
 		void queryClient.invalidateQueries({
 			queryKey: qk.routes.detail(e.routeId),
@@ -143,7 +136,6 @@ function build(): HubConnection {
 		// Whatever was missed while offline: read the REST snapshot again.
 		void queryClient.invalidateQueries({ queryKey: ["routes", "vehicles"] });
 		void queryClient.invalidateQueries({ queryKey: ["stops", "arrivals"] });
-		void queryClient.invalidateQueries({ queryKey: ["admin", "snapshot"] });
 	});
 	return hub;
 }

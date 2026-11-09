@@ -1,7 +1,7 @@
 import { type Href, router } from "expo-router";
 import { useMemo } from "react";
 import type { User } from "@/api/types";
-import { canAdminister, canDrive } from "@/features/auth/permissions";
+import { canDrive } from "@/features/auth/permissions";
 import { useSession } from "@/features/auth/session";
 import {
 	type AccountMode,
@@ -14,7 +14,6 @@ import {
 export function availableModes(user: User | null): AccountMode[] {
 	const modes: AccountMode[] = [AccountModes.Passenger];
 	if (canDrive(user)) modes.push(AccountModes.Driver);
-	if (canAdminister(user)) modes.push(AccountModes.Admin);
 	return modes;
 }
 

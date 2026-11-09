@@ -18,16 +18,6 @@ export const Permissions = {
 
 export type Permission = (typeof Permissions)[keyof typeof Permissions];
 
-const ADMIN_PERMISSIONS: string[] = [
-	Permissions.NetworkManage,
-	Permissions.ScheduleManage,
-	Permissions.OperationsReadAll,
-	Permissions.AssignmentsManage,
-	Permissions.AlertsManage,
-	Permissions.UsersRolesManage,
-	Permissions.AuditRead,
-];
-
 const DRIVER_PERMISSIONS: string[] = [
 	Permissions.TripReadAssigned,
 	Permissions.TripExecuteAssigned,
@@ -43,23 +33,10 @@ export function hasRole(user: User | null | undefined, role: string) {
 	return !!user?.roles?.some((r) => r.toLowerCase() === wanted);
 }
 
-export function isSuperAdmin(user: User | null | undefined) {
-	return hasRole(user, "SuperAdmin") || hasRole(user, "Super Admin");
-}
-
 /** Can open the driver side: the Driver role or any driver permission. */
 export function canDrive(user: User | null | undefined) {
 	return (
 		hasRole(user, "Driver") ||
 		DRIVER_PERMISSIONS.some((p) => hasPermission(user, p))
-	);
-}
-
-/** Can open the admin side: an admin role or any admin permission. */
-export function canAdminister(user: User | null | undefined) {
-	return (
-		hasRole(user, "Admin") ||
-		isSuperAdmin(user) ||
-		ADMIN_PERMISSIONS.some((p) => hasPermission(user, p))
 	);
 }

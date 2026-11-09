@@ -73,37 +73,11 @@ export const NAVIGATION: Record<AccountMode, NavItem[]> = {
 			Icon: UserRound,
 		},
 	],
-	admin: [
-		{
-			name: "index",
-			href: "/admin",
-			label: "nav.dashboard",
-			Icon: LayoutDashboard,
-		},
-		{
-			name: "trips",
-			href: "/admin/trips",
-			label: "nav.trips",
-			Icon: ListChecks,
-		},
-		{
-			name: "manage",
-			href: "/admin/manage",
-			label: "nav.manage",
-			Icon: Settings2,
-		},
-		{
-			name: "account",
-			href: "/admin/account",
-			label: "nav.account",
-			Icon: UserRound,
-		},
-	],
 };
 
 /** Whether `pathname` is inside a nav item (the root tab only matches itself). */
 export function isActive(item: NavItem, pathname: string) {
-	if (item.href === "/" || item.href === "/driver" || item.href === "/admin") {
+	if (item.href === "/" || item.href === "/driver") {
 		return pathname === item.href || pathname === `${item.href}/`;
 	}
 	return pathname === item.href || pathname.startsWith(`${item.href}/`);

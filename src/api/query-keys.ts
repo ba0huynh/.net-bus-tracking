@@ -1,14 +1,8 @@
 import type {
-	AdminTripsParams,
-	AuditLogParams,
 	DateRangeParams,
 	IsoDate,
 	PageParams,
 	PublicAlertsParams,
-	ReportKind,
-	ReportParams,
-	SearchParams,
-	SnapshotParams,
 	StopSearchParams,
 } from "./types";
 
@@ -16,7 +10,7 @@ import type {
  * Every query key in one place, as factories, so invalidation can target a
  * whole branch (`qk.routes.all`) or one entry (`qk.routes.detail(1)`).
  *
- * Keys under `qk.me`, `qk.driver` and `qk.admin` belong to the signed-in
+ * Keys under `qk.me`, and `qk.driver` belong to the signed-in
  * user and are dropped on sign-out; the public ones are kept.
  */
 export const qk = {
@@ -61,21 +55,7 @@ export const qk = {
 			["driver", "history", p] as const,
 	},
 
-	admin: {
-		all: ["admin"] as const,
-		/** One branch per admin resource: users, routes, stops, vehicles… */
-		resource: (name: string) => ["admin", name] as const,
-		list: (name: string, p: SearchParams | AuditLogParams) =>
-			["admin", name, "list", p] as const,
-		item: (name: string, id: number | string) =>
-			["admin", name, "item", id] as const,
-		trips: (p: AdminTripsParams) => ["admin", "trips", "list", p] as const,
-		trip: (id: number) => ["admin", "trips", "item", id] as const,
-		snapshot: (p: SnapshotParams) => ["admin", "snapshot", p] as const,
-		report: (kind: ReportKind, p: ReportParams) =>
-			["admin", "reports", kind, p] as const,
-	},
 };
 
 /** Branches that hold the signed-in user's own data. */
-export const PRIVATE_KEYS = [qk.me, qk.driver.all, qk.admin.all] as const;
+export const PRIVATE_KEYS = [qk.me, qk.driver.all] as const;

@@ -17,7 +17,7 @@ const persister = createAsyncStoragePersister({
  * Provides the query cache, restored from device storage.
  *
  * Only queries marked `meta.persist` are written out (public routes, stops,
- * timetables) — never the session user, driver or admin data. The cache is
+ * timetables) — never the session user, or driver data. The cache is
  * thrown away when the app version changes, so a new build never reads an
  * old shape.
  *

@@ -4,7 +4,13 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import Text from "./text";
 
-/** One row of a list: optional leading element, title, subtitle, trailing. */
+/**
+ * One row of a list: optional leading element, title, subtitle, trailing.
+ *
+ * The pressable area (left, text, chevron) and `right` are siblings, not
+ * nested: `right` often holds its own buttons (favourite star, delete), and a
+ * button inside a button is invalid HTML on the web.
+ */
 export default function ListRow({
 	title,
 	subtitle,
@@ -21,7 +27,7 @@ export default function ListRow({
 	chevron?: boolean;
 }) {
 	const { colors } = useTheme();
-	const content = (
+	const main = (
 		<>
 			{left ? <View style={styles.left}>{left}</View> : null}
 			<View style={styles.body}>
@@ -40,23 +46,30 @@ export default function ListRow({
 					subtitle
 				)}
 			</View>
-			{right ? <View style={styles.right}>{right}</View> : null}
-			{chevron ? <ChevronRight size={18} color={colors.textMuted} /> : null}
+			{chevron && !right ? (
+				<ChevronRight size={18} color={colors.textMuted} />
+			) : null}
 		</>
 	);
-	const rowStyle = [styles.row, { borderBottomColor: colors.border }];
-	if (!onPress) return <View style={rowStyle}>{content}</View>;
+
 	return (
-		<Pressable
-			onPress={onPress}
-			accessibilityRole="button"
-			style={({ pressed }) => [
-				rowStyle,
-				pressed && { backgroundColor: colors.primarySubtle },
-			]}
-		>
-			{content}
-		</Pressable>
+		<View style={[styles.row, { borderBottomColor: colors.border }]}>
+			{onPress ? (
+				<Pressable
+					onPress={onPress}
+					accessibilityRole="button"
+					style={({ pressed }) => [
+						styles.main,
+						pressed && { backgroundColor: colors.primarySubtle },
+					]}
+				>
+					{main}
+				</Pressable>
+			) : (
+				<View style={styles.main}>{main}</View>
+			)}
+			{right ? <View style={styles.right}>{right}</View> : null}
+		</View>
 	);
 }
 
@@ -65,13 +78,19 @@ const styles = StyleSheet.create({
 		flexDirection: "row",
 		alignItems: "center",
 		gap: 12,
+		borderBottomWidth: StyleSheet.hairlineWidth,
+	},
+	main: {
+		flex: 1,
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 12,
 		paddingVertical: 12,
 		paddingHorizontal: 4,
-		borderBottomWidth: StyleSheet.hairlineWidth,
 	},
 	left: { alignItems: "center", justifyContent: "center" },
 	body: { flex: 1, gap: 2 },
 	title: { fontSize: 15, fontWeight: "700" },
 	subtitle: { fontSize: 13 },
-	right: { alignItems: "flex-end", gap: 4 },
+	right: { alignItems: "flex-end", gap: 4, paddingRight: 4 },
 });

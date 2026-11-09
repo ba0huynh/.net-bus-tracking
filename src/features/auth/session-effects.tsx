@@ -22,7 +22,7 @@ installSessionHandlers();
  * - Applies the profile's preferred language.
  * - Reconnects the tracking hub when the user changes (new cookie).
  * - Stops GPS sharing after sign-out.
- * - At launch, opens the side the user last used (driver / admin) when the
+ * - At launch, opens the side the user last used (driver) when the
  *   app starts on the passenger home and the user still has that role.
  */
 export default function SessionEffects() {

@@ -1,4 +1,4 @@
-import { BusFront, Shield, UserRound } from "lucide-react-native";
+import { BusFront, UserRound } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import Text from "@/components/ui/text";
@@ -9,10 +9,10 @@ import {
 import useAccountMode from "@/features/account-mode/use-account-mode";
 import { useTheme } from "@/hooks/contexts/theme.context";
 
-const ICONS = { passenger: UserRound, driver: BusFront, admin: Shield };
+const ICONS = { passenger: UserRound, driver: BusFront };
 
 /**
- * The account-type toggle: Passenger / Driver / Admin. Sides the user has no
+ * The account-type toggle: Passenger / Driver. Sides the user has no
  * role for are shown greyed out with a hint, so it is clear they exist.
  */
 export default function ModeSwitcher({ compact }: { compact?: boolean }) {
