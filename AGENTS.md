@@ -22,7 +22,7 @@ src/
 ├── views/               # screen implementations by side (passenger/, driver/, shared/)
 ├── features/            # account-mode, auth, driver GPS, realtime hub, query client
 ├── components/          # ui/ kit, map/, navigation/, transit/ widgets, layout/screen
-└── i18n/locales/        # vi.json, en.json (one namespace)
+└── i18n/locales/        # vi.json (Vietnamese only)
 ```
 
 ## Rules
@@ -34,6 +34,6 @@ src/
 - **Map**: use `components/map/bus-map` (native) / `bus-map.web.tsx` (web) — same props. Draw with GeoJSON layers, not marker views. Style files live in `assets/maps/`.
 - **Live data**: call `useRouteLiveUpdates(routeId)` / `useTripLiveUpdates(tripId)` on screens that show buses; REST polling stays on as a fallback.
 - **No nested `<Modal>`** (iOS refuses the second one): `ui/select` opens inline; forms use `components/form-sheet`.
-- **Strings**: never hardcode user-facing text; add to both `vi.json` and `en.json`.
+- **Strings**: never hardcode user-facing text; add to `vi.json`. One language and one (light) theme by design: neither the API doc nor the spec asks for more.
 - **Theme colours** are hex in `hooks/contexts/theme.context.tsx` (alpha is appended as `color + "22"` in places).
 - **Desktop web** (≥768px): `DesktopShell` draws the sidebar once; tab bars hide themselves. Never add a sidebar to a screen.

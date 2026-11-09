@@ -37,9 +37,10 @@ npm run export:web  # static web build in dist/ (see Dockerfile + nginx.conf)
 - **Expo SDK 58 / React Native 0.88 / Expo Router** — file-based routes in `src/app`
 - **TanStack Query** — every API read/write ([src/api/queries](src/api/queries)); public network data is persisted to device storage so the map opens instantly
 - **Zustand** — client state: account mode, driver GPS sharing
-- **MapLibre** — `@maplibre/maplibre-react-native` on phones, `maplibre-gl` on web, both drawing [assets/maps/map.json](assets/maps/map.json) (and `map-dark.json`)
+- **MapLibre** — `@maplibre/maplibre-react-native` on phones, `maplibre-gl` on web, both drawing [assets/maps/map.json](assets/maps/map.json)
 - **SignalR** (`@microsoft/signalr`) — `/hubs/tracking` live updates written straight into the query cache
-- **i18next** — Vietnamese (default) and English; follows the user's `preferredLanguage`
+- **i18next** — Vietnamese only (the spec asks for one language); strings live in `src/i18n/locales/vi.json`
+- **Light theme only** — the spec has no dark mode
 
 ## Things the API doc leaves open
 

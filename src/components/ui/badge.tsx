@@ -17,14 +17,14 @@ export default function Badge({
 	label: string;
 	tone?: BadgeTone;
 }) {
-	const { colors, isDark } = useTheme();
+	const { colors } = useTheme();
 	const palette: Record<BadgeTone, { bg: string; fg: string }> = {
-		neutral: { bg: isDark ? "#2C2C2E" : "#F1F5F9", fg: colors.textMuted },
+		neutral: { bg: "#F1F5F9", fg: colors.textMuted },
 		primary: { bg: colors.primarySubtle, fg: colors.primary },
 		success: { bg: colors.successSubtle, fg: colors.success },
 		warning: {
-			bg: isDark ? "#3a2a05" : "#FEF3C7",
-			fg: isDark ? "#FBBF24" : "#B45309",
+			bg: "#FEF3C7",
+			fg: "#B45309",
 		},
 		danger: { bg: colors.dangerSubtle, fg: colors.danger },
 	};

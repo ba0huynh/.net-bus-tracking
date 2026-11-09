@@ -32,7 +32,7 @@ export default function Select<T extends string | number>({
 	allowClear?: boolean;
 	clearLabel?: string;
 }) {
-	const { colors, isDark } = useTheme();
+	const { colors } = useTheme();
 	const [open, setOpen] = useState(false);
 	const current = options.find((o) => o.value === value);
 	const Chevron = open ? ChevronUp : ChevronDown;
@@ -52,7 +52,7 @@ export default function Select<T extends string | number>({
 					styles.field,
 					{
 						borderColor: open ? colors.primary : colors.border,
-						backgroundColor: isDark ? colors.surface : "#ffffff",
+						backgroundColor: "#ffffff",
 					},
 				]}
 			>

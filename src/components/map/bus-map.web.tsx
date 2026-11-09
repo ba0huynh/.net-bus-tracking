@@ -3,7 +3,6 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 import mapStyle from "@/../assets/maps/map.json";
-import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import type { BusMapProps } from "./map.types";
 import {
@@ -167,7 +166,7 @@ export default function BusMap({
 	onMapPress,
 	labelMinZoom = 14,
 }: BusMapProps) {
-	const { isDark, colors } = useTheme();
+	const { colors } = useTheme();
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const mapRef = useRef<maplibregl.Map | null>(null);
 
@@ -205,9 +204,7 @@ export default function BusMap({
 		if (!containerRef.current) return;
 		const map = new maplibregl.Map({
 			container: containerRef.current,
-			style: (isDark
-				? mapDarkStyle
-				: mapStyle) as maplibregl.StyleSpecification,
+			style: mapStyle as maplibregl.StyleSpecification,
 			center: DEFAULT_CENTER,
 			zoom: DEFAULT_ZOOM,
 			attributionControl: false,
@@ -263,18 +260,6 @@ export default function BusMap({
 			mapRef.current = null;
 		};
 	}, []);
-
-	// Light / dark: swap the base style; the overlay is added back on style.load.
-	// Not on mount: the map was just created with the right style.
-	const shownDark = useRef(isDark);
-	useEffect(() => {
-		const map = mapRef.current;
-		if (!map || shownDark.current === isDark) return;
-		shownDark.current = isDark;
-		map.setStyle(
-			(isDark ? mapDarkStyle : mapStyle) as maplibregl.StyleSpecification,
-		);
-	}, [isDark]);
 
 	// New data: replace the GeoJSON in place, no layer rebuild.
 	useEffect(() => {

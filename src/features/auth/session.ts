@@ -1,7 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
-import i18n from "i18next";
 import { Platform } from "react-native";
 import env from "@/../env";
 import { clearCsrfToken, isUnauthorized, onUnauthorized } from "@/api/client";
@@ -131,12 +130,4 @@ export function useUpdateMe() {
 		mutationFn: (body: UpdateMeRequest) => identityApi.updateMe(body),
 		onSuccess: (user) => queryClient.setQueryData(qk.me, user),
 	});
-}
-
-/** Applies the profile's language once it is known. */
-export function applyPreferredLanguage(user: User | null) {
-	const lang = user?.preferredLanguage?.split("-")[0];
-	if (lang && ["vi", "en"].includes(lang) && i18n.language !== lang) {
-		void i18n.changeLanguage(lang);
-	}
 }

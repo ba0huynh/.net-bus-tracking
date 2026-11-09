@@ -11,7 +11,6 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import mapStyle from "@/../assets/maps/map.json";
-import mapDarkStyle from "@/../assets/maps/map-dark.json";
 import { useTheme } from "@/hooks/contexts/theme.context";
 import type { BusMapProps } from "./map.types";
 import {
@@ -41,7 +40,7 @@ export default function BusMap({
 	onMapPress,
 	labelMinZoom = 14,
 }: BusMapProps) {
-	const { isDark, colors } = useTheme();
+	const { colors } = useTheme();
 	const camera = useRef<CameraRef>(null);
 	const [ready, setReady] = useState(false);
 
@@ -69,7 +68,7 @@ export default function BusMap({
 		<View style={styles.container}>
 			<MapView
 				style={styles.map}
-				mapStyle={isDark ? mapDarkStyle : mapStyle}
+				mapStyle={mapStyle}
 				logoEnabled={false}
 				attributionEnabled={false}
 				compassEnabled={false}

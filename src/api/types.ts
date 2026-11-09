@@ -63,7 +63,7 @@ export type User = {
 
 /** PATCH: send only the fields that change. */
 export type UpdateMeRequest = Partial<
-	Pick<User, "displayName" | "preferredLanguage" | "notificationsEnabled">
+	Pick<User, "displayName" | "notificationsEnabled">
 >;
 
 export type CsrfToken = { token: string };

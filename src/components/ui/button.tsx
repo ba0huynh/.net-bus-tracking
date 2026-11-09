@@ -54,7 +54,7 @@ const Button = React.forwardRef<ViewInstance, ButtonProps>(
 		},
 		ref,
 	) => {
-		const { colors, isDark } = useTheme();
+		const { colors } = useTheme();
 		const isDisabled = disabled || loading;
 
 		// ─── Dynamic Styles based on Theme ────────────────────────────────────────
@@ -67,7 +67,7 @@ const Button = React.forwardRef<ViewInstance, ButtonProps>(
 				borderWidth: 1.5,
 				borderColor: colors.border,
 			},
-			secondary: { backgroundColor: isDark ? colors.surface : "#f1f5f9" },
+			secondary: { backgroundColor: "#f1f5f9" },
 			ghost: { backgroundColor: "transparent" },
 			link: { backgroundColor: "transparent" },
 		};

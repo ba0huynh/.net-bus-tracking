@@ -91,7 +91,7 @@ const Input = React.forwardRef<TextInputInstance, InputProps>(
 		},
 		ref,
 	) => {
-		const { colors, isDark } = useTheme();
+		const { colors } = useTheme();
 		const [isFocused, setIsFocused] = useState(false);
 		const leftIconToUse = leftIcon || icon;
 
@@ -177,7 +177,7 @@ const Input = React.forwardRef<TextInputInstance, InputProps>(
 					style={[
 						styles.container,
 						{
-							backgroundColor: isDark ? colors.surface : "#ffffff",
+							backgroundColor: "#ffffff",
 							// The focused field says so with its own border, in the app's
 							// colours, on every platform.
 							borderColor: isFocused ? colors.primary : colors.border,

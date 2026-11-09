@@ -18,7 +18,7 @@
 		"hint": "Chuyển giữa giao diện hành khách và tài xế trong cùng một ứng dụng.",
 		"passenger": "Hành khách",
 		"driver": "Tài xế",
-		"lockedHint": "Các mục mờ cần vai trò tương ứng trên tài khoản của bạn."
+		"lockedHint": "Mục mờ cần đăng nhập bằng tài khoản có vai trò tương ứng."
 	},
 	"common": {
 		"back": "Quay lại",
@@ -74,11 +74,6 @@
 		"guestHint": "Chưa đăng nhập",
 		"signIn": "Đăng nhập",
 		"signOut": "Đăng xuất",
-		"preferences": "Cài đặt",
-		"language": "Ngôn ngữ",
-		"theme": "Giao diện",
-		"themeLight": "Sáng",
-		"themeDark": "Tối",
 		"notifications": "Thông báo",
 		"notificationsHint": "Nhận thông báo về tuyến và trạm bạn theo dõi.",
 		"mockNotice": "Đang chạy với máy chủ giả lập (EXPO_PUBLIC_USE_MOCK_API=true). Dữ liệu chỉ để thử nghiệm.",

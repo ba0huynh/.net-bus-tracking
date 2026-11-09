@@ -55,11 +55,11 @@ export default function RootLayout() {
 }
 
 function AppStack() {
-	const { isDark, colors } = useTheme();
+	const { colors } = useTheme();
 	const navigationTheme = useMemo(
 		() => ({
 			...DefaultTheme,
-			dark: isDark,
+			dark: false,
 			colors: {
 				...DefaultTheme.colors,
 				background: colors.background,
@@ -69,7 +69,7 @@ function AppStack() {
 				primary: colors.primary,
 			},
 		}),
-		[isDark, colors],
+		[colors],
 	);
 
 	return (
@@ -85,7 +85,7 @@ function AppStack() {
 					</Stack>
 				</DesktopShell>
 			</NavigationThemeProvider>
-			<StatusBar style={isDark ? "light" : "dark"} />
+			<StatusBar style="dark" />
 			<Toast config={toastConfig} />
 		</>
 	);

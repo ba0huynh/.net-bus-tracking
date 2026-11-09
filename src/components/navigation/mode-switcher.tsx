@@ -1,12 +1,15 @@
+import { router } from "expo-router";
 import { BusFront, UserRound } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 import Text from "@/components/ui/text";
 import {
 	ACCOUNT_MODES,
 	type AccountMode,
 } from "@/features/account-mode/account-mode.store";
 import useAccountMode from "@/features/account-mode/use-account-mode";
+import { useSession } from "@/features/auth/session";
 import { useTheme } from "@/hooks/contexts/theme.context";
 
 const ICONS = { passenger: UserRound, driver: BusFront };
@@ -17,17 +20,21 @@ const ICONS = { passenger: UserRound, driver: BusFront };
  */
 export default function ModeSwitcher({ compact }: { compact?: boolean }) {
 	const { t } = useTranslation();
-	const { colors, isDark } = useTheme();
+	const { colors } = useTheme();
 	const { mode, available, switchTo } = useAccountMode();
+	const { user } = useSession();
+
+	// A side the user cannot open is still tappable: guests are sent to sign in,
+	// signed-in users without the role are told why. A dead tab explains nothing.
+	const pick = (m: AccountMode) => {
+		if (available.includes(m)) return switchTo(m);
+		if (!user) return router.push("/signin");
+		Toast.show({ type: "info", text1: t(`auth.${m}NoAccess`) });
+	};
 
 	return (
 		<View style={{ gap: 6 }}>
-			<View
-				style={[
-					styles.track,
-					{ backgroundColor: isDark ? colors.background : "#EEF2F6" },
-				]}
-			>
+			<View style={[styles.track, { backgroundColor: "#EEF2F6" }]}>
 				{ACCOUNT_MODES.map((m: AccountMode) => {
 					const Icon = ICONS[m];
 					const active = m === mode;
@@ -35,10 +42,9 @@ export default function ModeSwitcher({ compact }: { compact?: boolean }) {
 					return (
 						<Pressable
 							key={m}
-							disabled={!enabled}
-							onPress={() => switchTo(m)}
+							onPress={() => pick(m)}
 							accessibilityRole="tab"
-							accessibilityState={{ selected: active, disabled: !enabled }}
+							accessibilityState={{ selected: active }}
 							style={[
 								styles.item,
 								compact && styles.itemCompact,

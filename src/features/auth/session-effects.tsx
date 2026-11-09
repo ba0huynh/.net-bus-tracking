@@ -8,18 +8,13 @@ import {
 import { availableModes } from "@/features/account-mode/use-account-mode";
 import { useGpsPublisher } from "@/features/driver/gps-publisher.store";
 import { trackingHub } from "@/features/realtime/tracking-hub";
-import {
-	applyPreferredLanguage,
-	installSessionHandlers,
-	useSession,
-} from "./session";
+import { installSessionHandlers, useSession } from "./session";
 
 installSessionHandlers();
 
 /**
  * App-wide reactions to who is signed in. Renders nothing.
  *
- * - Applies the profile's preferred language.
  * - Reconnects the tracking hub when the user changes (new cookie).
  * - Stops GPS sharing after sign-out.
  * - At launch, opens the side the user last used (driver) when the
@@ -34,7 +29,6 @@ export default function SessionEffects() {
 
 	useEffect(() => {
 		if (isLoading) return;
-		applyPreferredLanguage(user);
 		if (previousUser.current !== undefined && previousUser.current !== userId) {
 			void trackingHub.restart();
 			if (!userId) useGpsPublisher.getState().stop();

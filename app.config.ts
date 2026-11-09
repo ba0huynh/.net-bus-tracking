@@ -16,7 +16,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	orientation: "portrait",
 	icon: "./assets/icons/icon.png",
 	scheme: "bustracking",
-	userInterfaceStyle: "automatic",
+	userInterfaceStyle: "light",
 	ios: {
 		supportsTablet: true,
 		// Placeholder identifier: change it before the first store build.
@@ -68,15 +68,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 				imageWidth: 200,
 				resizeMode: "contain",
 				backgroundColor: "#ffffff",
-			},
-		],
-		[
-			"expo-localization",
-			{
-				supportedLocales: {
-					ios: ["vi", "en"],
-					android: ["vi", "en"],
-				},
 			},
 		],
 	],

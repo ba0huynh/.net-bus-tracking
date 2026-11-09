@@ -8,30 +8,20 @@ import ModeSwitcher from "@/components/navigation/mode-switcher";
 import Badge from "@/components/ui/badge";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
-import Segmented from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
 import Text from "@/components/ui/text";
+import { useTheme } from "@/hooks/contexts/theme.context";
 import { signOut, useSession, useUpdateMe } from "@/features/auth/session";
-import { type ThemeMode, useTheme } from "@/hooks/contexts/theme.context";
-import { type Language, saveLanguage } from "@/i18n";
 
 /**
  * The account tab, the same on every side: who is signed in, the
  * account-type switch, and app preferences.
  */
 export default function AccountView() {
-	const { t, i18n } = useTranslation();
-	const { colors, mode, setMode } = useTheme();
+	const { t } = useTranslation();
+	const { colors } = useTheme();
 	const { user, isSignedIn } = useSession();
 	const updateMe = useUpdateMe();
-
-	const changeLanguage = async (language: Language) => {
-		await saveLanguage(language);
-		// Saved on the profile too, so it follows the user to other devices.
-		if (isSignedIn && user?.preferredLanguage !== language) {
-			updateMe.mutate({ preferredLanguage: language });
-		}
-	};
 
 	return (
 		<Screen title={t("nav.account")}>
@@ -71,47 +61,22 @@ export default function AccountView() {
 				<ModeSwitcher />
 			</Card>
 
-			<Card style={{ gap: 14 }}>
-				<Text style={styles.section}>{t("account.preferences")}</Text>
-				<View style={{ gap: 6 }}>
-					<Text variant="label">{t("account.language")}</Text>
-					<Segmented
-						value={(i18n.language?.split("-")[0] as Language) ?? "vi"}
-						onChange={(v) => void changeLanguage(v)}
-						options={[
-							{ value: "vi", label: "Tiếng Việt" },
-							{ value: "en", label: "English" },
-						]}
-					/>
-				</View>
-				<View style={{ gap: 6 }}>
-					<Text variant="label">{t("account.theme")}</Text>
-					<Segmented<ThemeMode>
-						value={mode}
-						onChange={setMode}
-						options={[
-							{ value: "light", label: t("account.themeLight") },
-							{ value: "dark", label: t("account.themeDark") },
-						]}
-					/>
-				</View>
-				{user ? (
-					<View style={styles.row}>
-						<View style={{ flex: 1 }}>
-							<Text style={{ fontWeight: "700" }}>
-								{t("account.notifications")}
-							</Text>
-							<Text variant="caption">{t("account.notificationsHint")}</Text>
-						</View>
-						<Switch
-							checked={user.notificationsEnabled}
-							onCheckedChange={(notificationsEnabled) =>
-								updateMe.mutate({ notificationsEnabled })
-							}
-						/>
+			{user ? (
+				<Card style={styles.row}>
+					<View style={{ flex: 1 }}>
+						<Text style={{ fontWeight: "700" }}>
+							{t("account.notifications")}
+						</Text>
+						<Text variant="caption">{t("account.notificationsHint")}</Text>
 					</View>
-				) : null}
-			</Card>
+					<Switch
+						checked={user.notificationsEnabled}
+						onCheckedChange={(notificationsEnabled) =>
+							updateMe.mutate({ notificationsEnabled })
+						}
+					/>
+				</Card>
+			) : null}
 
 			{env.USE_MOCK_API ? (
 				<Card style={styles.mock}>

@@ -20,7 +20,7 @@ export default function Segmented<T extends string>({
 	onChange: (value: T) => void;
 	scrollable?: boolean;
 }) {
-	const { colors, isDark } = useTheme();
+	const { colors } = useTheme();
 	const items = options.map((o) => {
 		const active = o.value === value;
 		return (
@@ -33,7 +33,7 @@ export default function Segmented<T extends string>({
 					styles.item,
 					!scrollable && styles.itemFill,
 					active && {
-						backgroundColor: isDark ? colors.primarySubtle : colors.background,
+						backgroundColor: colors.background,
 						...styles.activeShadow,
 					},
 				]}
@@ -51,10 +51,7 @@ export default function Segmented<T extends string>({
 		);
 	});
 
-	const trackStyle = [
-		styles.track,
-		{ backgroundColor: isDark ? colors.surface : "#EEF2F6" },
-	];
+	const trackStyle = [styles.track, { backgroundColor: "#EEF2F6" }];
 	if (scrollable) {
 		return (
 			<ScrollView

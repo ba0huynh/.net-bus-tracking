@@ -1,5 +1,4 @@
 import env from "@/../env";
-import { localeHeaders } from "@/features/locale/locale.store";
 import type { ProblemDetails } from "./types";
 
 /**
@@ -173,7 +172,6 @@ async function send<T>(
 	const method = options.method ?? "GET";
 	const headers: Record<string, string> = {
 		Accept: "application/json, application/problem+json, text/csv",
-		...localeHeaders(),
 	};
 	if (options.body !== undefined) headers["Content-Type"] = "application/json";
 	if (withCsrf) {
