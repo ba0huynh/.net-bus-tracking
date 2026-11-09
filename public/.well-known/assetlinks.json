@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jobfling.jobfling",
+      "sha256_cert_fingerprints": [
+        "FA:B7:39:46:84:27:E1:05:D6:1B:53:C7:8B:2D:68:72:5B:58:FF:BC:41:1C:34:F7:17:67:F1:9F:98:A3:5C:F1"
+      ]
+    }
+  }
+]

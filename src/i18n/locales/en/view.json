@@ -1,0 +1,1031 @@
+{
+	"jobAlert": {
+		"title": "Job alerts",
+		"subtitle": "Receive job notifications when it meet your criteria",
+		"radius": {
+			"label": "Radius: {{radius}} km"
+		},
+		"minimumPayment": {
+			"amount": {
+				"label": "Minimum payment",
+				"placeholder": "240.000k"
+			},
+			"hourly": {
+				"label": "Hourly rate",
+				"placeholder": "30.000k"
+			},
+			"title": "Minimum payment"
+		},
+		"alwaysAvailable": {
+			"title": "Always available",
+			"description": "Receive job notifications even if you haven't added a schedule."
+		},
+		"availability": {
+			"manage": "View availability",
+			"add": "Add availability"
+		},
+		"warning": {
+			"noLocation": "Please select a location",
+			"notificationDisabled": "Notification disabled",
+			"availabilityNotConfigured": "Availability not configured"
+		},
+		"error": {
+			"location": "Please enter your location"
+		},
+		"remove": {
+			"button": "Remove job alert",
+			"confirmTitle": "Remove your job alert?",
+			"confirmBody": "You won't be notified about new jobs any more. You can set it up again at any time.",
+			"confirmButton": "Remove",
+			"done": "Job alert removed",
+			"failed": "Couldn't remove it, please try again"
+		}
+	},
+	"shiftCreate": {
+		"notes": {
+			"label": "Notes",
+			"placeholder": "Tasks, what to bring or wear, anything workers should know…"
+		},
+		"addShift": "Add shift",
+		"duplicateShift": "Duplicate shift",
+		"removeShift": "Remove shift",
+		"success": {
+			"title": "Shift created successfully",
+			"description": "Add more shifts or go back."
+		},
+		"date": {
+			"section": "Date",
+			"label": "Date"
+		},
+		"shift": {
+			"section": "Shifts",
+			"item": "Shift {{number}}"
+		},
+		"startTime": {
+			"label": "Start time"
+		},
+		"endTime": {
+			"label": "End time"
+		},
+		"paymentAmount": {
+			"label": "Payment amount",
+			"placeholder": "240.000"
+		},
+		"maxPaymentAmount": {
+			"label": "Max payment (optional)",
+			"placeholder": "300.000"
+		},
+		"numberOfWorkers": {
+			"label": "Number of workers",
+			"placeholder": "10"
+		},
+		"workDuration": {
+			"label": "Work duration (minutes)",
+			"placeholder": "Whole shift",
+			"help": "Set this when the worker only has to be there for part of the shift — an event where they check in for a couple of hours, say. Leave it empty and they work the shift from start to finish.",
+			"error": "Must be between 1 and {{minutes}} minutes, the length of this shift."
+		},
+		"approvalRequired": {
+			"label": "Approval required",
+			"description": "Workers join only after you approve them."
+		},
+		"isUrgent": {
+			"label": "Urgent shift",
+			"description": "For a shift that needs people now: stays in the job search after it starts, until it ends. Only for one-off shifts starting soon."
+		},
+		"place": {
+			"label": "Work location",
+			"allPlaces": "All locations",
+			"allPlacesDesc": "Applies to all locations of this job",
+			"followDay": "Default (follow day)"
+		}
+	},
+	"jobShiftListEmployer": {
+		"tab": {
+			"past": "Past",
+			"upcoming": "Upcoming",
+			"pending": "Pending"
+		},
+		"addShift": "Add shift",
+		"deleteShift": "Cancel shift",
+		"deleteShiftTitle": "Cancel this shift?",
+		"deleteShiftDescription": "The shift will be cancelled and can't be brought back. Anyone holding a place on it is told.",
+		"deleteDateTitle": "Cancel every shift on this day?",
+		"deleteDateDescription": "Every shift on this day will be cancelled and can't be brought back. Anyone holding a place on them is told.",
+		"filter": {
+			"title": "Filter by date",
+			"from": "From",
+			"to": "To",
+			"any": "Any",
+			"status": "Shift status",
+			"place": "Location",
+			"allPlaces": "All locations",
+			"pendingOnly": "Only shifts with applicants"
+		},
+		"empty": {
+			"upcoming": {
+				"title": "No upcoming shifts",
+				"description": "Post a shift and workers can start applying."
+			},
+			"past": {
+				"title": "No past shifts",
+				"description": "Shifts move here once they have finished."
+			},
+			"pending": {
+				"title": "Nobody waiting",
+				"description": "Workers who apply to a shift show up here for approval."
+			},
+			"filtered": {
+				"title": "No shifts in these dates",
+				"description": "Try a wider range, or clear the filter to see everything."
+			},
+			"none": {
+				"title": "No shifts yet",
+				"description": "Post a shift for workers to apply to."
+			}
+		},
+		"title": "Shifts",
+		"finishShift": "Mark finished",
+		"status": {
+			"due": "To finish",
+			"in_progress": "Open",
+			"finished": "Finished",
+			"cancelled": "Cancelled"
+		},
+		"keepShift": "Keep",
+		"finishAll": "Finish all ({{count}})",
+		"finishAllConfirmTitle": "Finish {{count}} shifts?",
+		"finishAllConfirmDescription": "Every ended shift of this job will be marked finished so workers' pay is recorded. This can't be undone.",
+		"finishAllConfirm": "Finish all",
+		"editShift": "Edit shift",
+		"noPlace": "No location attached"
+	},
+	"shiftDetailEmployer": {
+		"workers": "Workers",
+		"pending": "Pending",
+		"all": "All",
+		"selected": "selected",
+		"changeSlot": "Change slot",
+		"remove": "Take off shift",
+		"noWorkers": "No workers assigned",
+		"more": "more",
+		"unassigned": "Unassigned",
+		"requests": "Requests",
+		"deleteShiftTitle": "Delete shift?",
+		"deleteShiftDescription": "This shift will be permanently removed.",
+		"removeWorkersTitle": "Remove workers?",
+		"removeWorkersDescription": "These workers will be removed from the shift",
+		"delete": "Delete",
+		"cancel": "Cancel",
+		"payments": "Payments",
+		"paymentsDescription": "See who is owed what and record transfers",
+		"hidden": "Hidden",
+		"finishTitle": "This shift has ended",
+		"finishDescription": "Mark it finished to record what each worker is owed.",
+		"finish": "Finish",
+		"reconfirming": "to confirm",
+		"tabs": {
+			"onShift": "On shift",
+			"confirmed": "Confirmed",
+			"approved": "Not confirmed",
+			"pending": "Pending",
+			"requests": "Requests"
+		},
+		"reviewApplicants": "Review {{count}} applicant(s)",
+		"emptyPending": "Nobody is waiting for approval",
+		"emptyRequests": "No requests",
+		"emptyTab": "Nobody here",
+		"slotEmpty": "Nobody yet",
+		"deselectAll": "Deselect",
+		"selectAll": "Select all",
+		"finishEarlyTitle": "This shift is under way",
+		"finishEarlyDescription": "Done early? Mark it finished to record what each worker is owed.",
+		"finishEarly": "Finish early"
+	},
+	"jobDetailEmployer": {
+		"manage": "Manage",
+		"applicationForm": "Application form",
+		"applicationFormDescription": "Questions applicants answer",
+		"applicationFormDraftCount_one": "{{count}} question — saved with the job",
+		"applicationFormDraftCount_other": "{{count}} questions — saved with the job",
+		"workers": "Workers",
+		"workersDescription": "Approve and manage workers",
+		"workerFields": "Custom worker fields",
+		"workerFieldsDescription": "Your own columns on your workers — staff id, uniform size, locker number.",
+		"workerFieldsDraftCount_one": "{{count}} field — saved with the job",
+		"workerFieldsDraftCount_other": "{{count}} fields — saved with the job"
+	},
+	"chatCall": {
+		"incoming": "Incoming call",
+		"calling": "Calling…",
+		"connecting": "Connecting…",
+		"accept": "Accept",
+		"decline": "Decline",
+		"end": "End",
+		"mute": "Mute",
+		"unmute": "Unmute",
+		"speaker": "Speaker",
+		"unknown": "Unknown",
+		"microphoneDenied": "Microphone access is needed for calls",
+		"failed": "Call could not be connected",
+		"close": "Close",
+		"outgoingCall": "Outgoing call",
+		"incomingCall": "Incoming call",
+		"tapToCall": "Tap to call back",
+		"microphoneDeniedDescription": "JobFling needs microphone access to place calls. Turn it on in Settings.",
+		"openSettings": "Open settings",
+		"ended": "Call ended",
+		"call": "Call",
+		"callUnavailable": "Calls unavailable",
+		"callsOffMineTitle": "Your calls are turned off",
+		"callsOffMineDescription": "You have voice calls switched off, so you cannot make or receive them. Turn them back on in your profile settings.",
+		"openSettingsMine": "Go to settings",
+		"callsOffTheirsTitle": "They do not take calls",
+		"callsOffTheirsDescription": "{{name}} has voice calls switched off, so you cannot call them. You can still send a message.",
+		"declinedByThem": "They declined the call",
+		"noAnswer": "No answer",
+		"endedByThem": "They ended the call"
+	},
+	"reviewList": {
+		"title": "Reviews",
+		"titleAbout": "Reviews of {{name}}",
+		"titleWritten": "Reviews by {{name}}",
+		"tabAbout": "About them",
+		"tabWritten": "Written by them",
+		"count": "{{count}} reviews",
+		"noReviews": "No reviews yet",
+		"emptyAbout": "Nobody has reviewed this user yet.",
+		"emptyWritten": "This user has not reviewed anyone yet.",
+		"seeAll": "See all reviews",
+		"leave": "Leave a review",
+		"edit": "Edit your review"
+	},
+	"employerProfile": {
+		"notFound": "Employer not found",
+		"notFoundHint": "This account may have been removed.",
+		"notVerified": "Identity not verified",
+		"verified": "Identity verified",
+		"reviewCount": "{{count}} reviews",
+		"noReviews": "No reviews yet",
+		"jobsPosted": "{{count}} jobs",
+		"shiftsRun": "{{count}} shifts",
+		"follow": "Follow",
+		"unfollow": "Following",
+		"message": "Message",
+		"mute": "Mute",
+		"unmute": "Unmute",
+		"block": "Block",
+		"unblock": "Unblock",
+		"blocked": "You blocked this employer. You will not see their jobs in search, and cannot message them.",
+		"blockConfirmTitle": "Block {{name}}?",
+		"blockConfirmDescription": "You will not be able to message them or see their jobs. You can unblock them from this screen at any time.",
+		"dmDisabled": "This employer has turned off direct messages.",
+		"deleted": "This account has been deleted. You cannot apply to its jobs or message it.",
+		"blockedBy": "This employer has blocked you, so you cannot message them or apply to their jobs.",
+		"signedOut": "Sign in to follow this employer, message them, and see your history together.",
+		"reviews": "Reviews",
+		"review": {
+			"leave": "Leave a review",
+			"edit": "Edit your review",
+			"yours": "Your review"
+		},
+		"yourHistory": "Your history",
+		"yourHistorySummary": "You are on {{jobs}} of their jobs and have worked {{shifts}} shifts",
+		"shiftsWorked": "{{count}} shifts worked",
+		"historyLoadError": "Could not load your history.",
+		"historyRetry": "Try again",
+		"theirJobs": "Their jobs",
+		"seeAllJobs": "See all jobs",
+		"jobsTitle": "Jobs by {{name}}",
+		"shiftCount": "{{count}} shifts",
+		"noJobs": "No public jobs posted yet",
+		"jobsCapped": "Showing their 20 most recent public jobs.",
+		"untitledJob": "Untitled job"
+	},
+	"workerProfile": {
+		"historyButton": "Experience & jobs posted",
+		"historySummary": "{{shifts}} shifts across {{jobs}} jobs · {{posted}} jobs posted",
+		"historyTitleFor": "{{name}}'s history",
+		"historyEmpty": "No work history or posted jobs yet.",
+		"unavailable": "Profile unavailable",
+		"unavailableHint": "This worker may have left the job, or the job is not yours.",
+		"statusInvited": "Invited",
+		"yearsOld": "{{count}} years old",
+		"gender": {
+			"male": "Male",
+			"female": "Female"
+		},
+		"reviewCount": "{{count}} reviews",
+		"noReviews": "No reviews yet",
+		"message": "Message",
+		"thisJob": "This job",
+		"idConsent": "ID sharing",
+		"idConsentYes": "Agreed",
+		"idConsentNo": "Not agreed",
+		"invitedYes": "Yes",
+		"approvedBy": "Approved by",
+		"muted": "Muted in chat",
+		"mutedYes": "Yes",
+		"thisShift": {
+			"notes": "Notes",
+			"title": "This shift",
+			"hint": "This person's details for the shift you opened them from.",
+			"name": "Shift",
+			"time": "Time",
+			"shiftStatus": "Shift status",
+			"shiftStatuses": {
+				"in_progress": "In progress",
+				"finished": "Finished",
+				"cancelled": "Cancelled"
+			},
+			"theirStatus": "Their status",
+			"notOnShift": "Hasn't applied to this shift",
+			"status": {
+				"pending": "Waiting for approval",
+				"approved": "Approved, not yet confirmed",
+				"confirmed": "Confirmed"
+			},
+			"exit": {
+				"left": "Left the shift {{date}}",
+				"denied": "Turned down {{date}}",
+				"kicked": "Removed from the shift {{date}}"
+			},
+			"slot": "Slot",
+			"request": "Request",
+			"requests": {
+				"leave": "Asked to leave the shift",
+				"swap": "Asked to swap shifts"
+			},
+			"requestSwap": "Asked to swap with {{name}}",
+			"payment": "Payment",
+			"paid": "Paid {{amount}}",
+			"unpaid": "Not paid yet, {{amount}}",
+			"reports": "Reports & Attendance",
+			"noReports": "No check-in, check-out, or reports yet",
+			"reportTypes": {
+				"check_in": "Check-in",
+				"check_out": "Check-out",
+				"report": "Report"
+			},
+			"viewMap": "View on map",
+			"openMapApp": "Open map app",
+			"noLocation": "No location data",
+			"attachedMedia": "Attached files"
+		},
+		"fields": "Your fields",
+		"noValue": "Not set",
+		"form": "Application answers",
+		"experience": "Experience",
+		"experienceSummary": "{{shifts}} shifts worked across {{jobs}} jobs",
+		"shiftsWorked": "{{count}} shifts worked",
+		"yourJob": "Your job",
+		"untitledJob": "Untitled job",
+		"reviews": "Reviews",
+		"review": {
+			"leave": "Leave a review",
+			"edit": "Edit your review",
+			"yours": "Your review"
+		},
+		"payout": "Payout",
+		"bankName": "Bank",
+		"bankNumber": "Account number",
+		"groups": "Your groups",
+		"member": "Member",
+		"postedJobs": "Jobs they posted",
+		"dmDisabled": "This worker has turned off direct messages.",
+		"qr": {
+			"button": "Show transfer QR",
+			"title": "Pay {{name}}",
+			"description": "Scan this with your banking app to transfer to this account.",
+			"save": "Save image",
+			"saveFailed": "Could not save the QR code. Please try again.",
+			"openBankApp": "Open my banking app",
+			"bankAppUnavailable": "{{bank}} has no app link available. Scan or save the QR instead.",
+			"bankAppFailed": "Could not open your banking app.",
+			"noDefaultTitle": "No default bank account",
+			"noDefaultDescription": "Set a default bank account so we know which banking app to open for you.",
+			"noDefaultConfirm": "Set one up"
+		},
+		"fieldsEdit": "Edit fields",
+		"fieldsLoadFailed": "Could not load the fields to edit.",
+		"fieldsSaveFailed": "Could not save the fields.",
+		"idCard": {
+			"title": "ID card",
+			"front": "Front",
+			"back": "Back",
+			"privacyNote": "This person agreed to let you see their ID for this job. Use it only to check who they are; do not save or share it.",
+			"unavailable": "This person agreed to share, but there is no ID image to show: they have not submitted verification documents, or they are no longer on this job."
+		},
+		"groupsManage": {
+			"title": "Worker groups",
+			"notInAny": "This person isn't in any of your groups yet.",
+			"manage": "Manage groups",
+			"sheetTitle": "{{name}}'s groups",
+			"sheetHint": "Tick to add to a group, untick to remove. Members of an auto-approve group join your jobs and shifts without waiting for approval.",
+			"autoVerified": "Auto-approve",
+			"noGroups": "You don't have any groups for this job yet.",
+			"createGroup": "Create group",
+			"done": "Done",
+			"saveFailed": "Couldn't update the group. Please try again."
+		}
+	},
+	"notificationSound": {
+		"title": "Notification sound",
+		"description": "This is the sound your phone plays for JobFling notifications. Pick one that is different from your other apps and you will know an alert is from JobFling without looking at your screen.",
+		"section": "Sounds",
+		"hint": "Tap a sound to hear it and use it for notifications.",
+		"sounds": {
+			"correctAnswer": "Correct Answer",
+			"messagePop": "Message pop",
+			"bell": "Bell",
+			"happyBells": "Happy bells",
+			"magicRing": "Magic ring",
+			"marimba": "Marimba",
+			"positive": "Positive"
+		}
+	},
+	"webPush": {
+		"prompt": {
+			"title": "Turn on browser notifications",
+			"body": "Know right away when a shift is approved, a message arrives or a matching job opens, even with this tab closed.",
+			"enable": "Turn on",
+			"later": "Later"
+		},
+		"title": "Browser notifications",
+		"status": {
+			"unsupported": "Not supported",
+			"off": "Turn on",
+			"on": "On",
+			"denied": "Blocked"
+		},
+		"deniedHint": "Your browser is blocking notifications. Allow notifications for this site in the browser's settings."
+	},
+	"viewModeSelect": {
+		"title": "How will you use JobFling?",
+		"description": "Pick what you are here for. This just sets up your home screen.",
+		"worker": {
+			"title": "Find work",
+			"description": "Browse shifts near you and apply in a tap."
+		},
+		"employer": {
+			"title": "Hire workers",
+			"description": "Post jobs, manage shifts and approve applicants."
+		},
+		"hint": "You can switch at any time from your profile.",
+		"skip": "Skip",
+		"next": "Next",
+		"start": "Get started",
+		"onboarding": {
+			"worker": {
+				"find": {
+					"title": "Shift work near you",
+					"body": "Find shifts around you, see the hours and pay up front, and apply in one tap."
+				},
+				"schedule": {
+					"title": "Work that fits your week",
+					"body": "Add when you are free and turn on new-job alerts to hear about shifts that fit. Every shift you take sits in your Calendar tab."
+				},
+				"safe": {
+					"title": "Know who you work for",
+					"body": "See whether an employer has verified their ID and read reviews from people who worked there. Chat and call in the app without sharing your number."
+				},
+				"pay": {
+					"title": "Get paid fast, to the right account",
+					"body": "Save your bank account once and employers pay by scanning a VietQR code. Your shift history shows which shifts are paid."
+				}
+			},
+			"employer": {
+				"post": {
+					"title": "Post a job and add shifts in minutes",
+					"body": "Every shift has its hours, headcount and pay. Repeating shifts, daily, weekly or monthly, are set up once."
+				},
+				"people": {
+					"title": "Approve and schedule in one place",
+					"body": "See profiles, work history and application answers, then approve people one by one or many at once."
+				},
+				"trust": {
+					"title": "Keep the people who do well",
+					"body": "Prefer ID-verified workers, review each other once you have worked together, and add regulars to an auto-approve group."
+				},
+				"pay": {
+					"title": "Pay with VietQR",
+					"body": "Each person's QR code carries their account, the amount and the transfer note. Money goes straight from your bank; JobFling never holds it."
+				}
+			}
+		}
+	},
+	"shiftPendingWorker": {
+		"title": "Pending workers",
+		"tabs": {
+			"shift": "This shift",
+			"job": "The job"
+		},
+		"approve": "Approve",
+		"reject": "Reject",
+		"selectAll": "Select all {{count}}",
+		"selected": "{{count}} selected",
+		"emptyTitle": "Nobody waiting",
+		"emptyTabDescription": "No one is waiting on a decision here. Other workers on this shift are already decided.",
+		"emptyShiftDescription": "Nobody has applied to this shift yet.",
+		"unavailable": "Cannot show this roster",
+		"unavailableHint": "This shift may have been deleted, or it belongs to another employer."
+	},
+	"shiftEdit": {
+		"title": "Edit shift",
+		"description": "Change the shift's name, head count, slots, approval and lock time.",
+		"recurrenceNotice": "This shift repeats. Your change applies to whichever scope you pick.",
+		"shiftNotes": "Shift notes (optional)",
+		"shiftNotesPlaceholder": "Tasks, what to bring or wear, anything workers should know…",
+		"maxPaymentAmount": "Max payment (optional)",
+		"maxPaymentAmountPlaceholder": "e.g. 300,000",
+		"numberOfWorkers": "Workers needed",
+		"manageSlots": "Manage slots",
+		"approvalRequired": "Requires approval",
+		"lockTime": "Lock time",
+		"lockTimeHint": "Before this time, workers can leave freely and nothing is recorded. After it, they can still leave at once, but it is recorded and you are told. Leave blank and leaving is always recorded.",
+		"totalCost": "Total cost of this shift:",
+		"totalBreakdown": "{{workers}} workers × {{amount}} đ",
+		"save": "Update",
+		"fixedTitle": "Hours, pay and location",
+		"perPerson": "{{amount}} đ / person",
+		"fixedNotice": "A shift's hours, pay and location can't be changed once it exists. To change them, cancel this shift and create a new one.",
+		"cancelShift": "Cancel this shift",
+		"cancelKeep": "Keep the shift",
+		"cancelTitle": "Cancel this shift?",
+		"cancelDescription": "The shift will be cancelled and can't be brought back.",
+		"cancelDescriptionWorkers": "{{count}} worker(s) holding a place will be told it was cancelled, with your reason if you give one. A cancelled shift can't be brought back.",
+		"cancelReason": "Reason for cancelling (optional)",
+		"cancelReasonPlaceholder": "e.g. The café is closed that day for repairs. Sorry!",
+		"isUrgent": "Urgent shift",
+		"isUrgentHint": "For a shift that needs people now: stays in the job search after it starts, until it ends. Only for one-off shifts starting soon.",
+		"noPlace": "No location attached"
+	},
+	"workerFields": {
+		"title": "Custom worker fields",
+		"description": "Your own columns on this job's workers.",
+		"privateNotice": "Workers never see these. Anything typed here is a private note, and the ID-sharing consent rules do not cover it.",
+		"add": "Add field",
+		"delete": "Delete",
+		"emptyTitle": "No custom fields yet",
+		"emptyDescription": "Add one for the things your workplace tracks — a staff id, a uniform size, a locker number.",
+		"deleteTitle": "Delete this field?",
+		"deleteDescription": "\"{{name}}\" and every worker's value for it will be removed. This cannot be undone.",
+		"deleteLinkedDescription": "\"{{name}}\" is linked to: {{questions}}. Deleting it will unlink it from those questions and remove every worker's value for it. This cannot be undone.",
+		"untitledQuestion": "Untitled question",
+		"createTitle": "New field",
+		"renameTitle": "Rename field",
+		"formDescription": "The name is what you will see beside each worker.",
+		"nameLabel": "Field name",
+		"namePlaceholder": "e.g. Staff ID",
+		"typeLabel": "Type",
+		"nameHint": "Values are typed per worker on their profile."
+	},
+	"notifications": {
+		"title": "Notifications",
+		"unread": "{{count}} unread",
+		"markAllRead": "Mark all read",
+		"emptyTitle": "No notifications yet",
+		"emptyDescription": "Updates about your jobs and shifts will appear here.",
+		"loadFailed": "Could not load your notifications.",
+		"retry": "Try again",
+		"detailNote": "This notification does not record what it was about, so there is nowhere to open from here.",
+		"goneTitle": "Notification not found",
+		"goneDescription": "It may have been removed, or it was never yours to see.",
+		"globalTag": "Announcement",
+		"openTarget": "Open",
+		"openJob": "View job",
+		"openShift": "View shift",
+		"openWorkers": "View applicants",
+		"openSupport": "View support request",
+		"openOrganization": "View organization",
+		"viewProfile": "View profile"
+	},
+	"organizations": {
+		"title": "Organizations",
+		"personal": "Personal",
+		"switcherDescription": "Which organizations jobs you are working on.",
+		"switcherHint": "Opens the organizations list, where you can switch",
+		"switcherHintPending": "Opens the organizations list, where you can switch. You have invitations waiting",
+		"invitations": "Invitations"
+	},
+	"changePassword": {
+		"title": "Password",
+		"headingChange": "Change your password",
+		"headingSet": "Set a password",
+		"subtitleChange": "Enter your current password, then choose a new one. You stay signed in on this and every other device.",
+		"subtitleSet": "You sign in with {{providers}}, so there is no password to confirm. We will email you a code instead. Setting a password adds email sign-in to this same account — it does not create a new one.",
+		"currentPassword": "Current password",
+		"currentPasswordPlaceholder": "Your current password",
+		"newPassword": "New password",
+		"newPasswordPlaceholder": "At least {{min}} characters",
+		"confirmPassword": "Confirm new password",
+		"confirmPasswordPlaceholder": "Type it again",
+		"codeGoesTo": "Code will be sent to",
+		"sendCode": "Email me a code",
+		"code": "{{length}}-digit code",
+		"codeSent": "We sent you a code. Check your email.",
+		"expiresIn": "Code expires in {{time}}",
+		"codeExpired": "That code has expired. Send a new one.",
+		"resend": "Resend",
+		"resendIn": "Resend in {{seconds}}s",
+		"resendWarning": "Sending a new code makes the code in the earlier email stop working.",
+		"submitChange": "Change password",
+		"submitSet": "Set password",
+		"providers": {
+			"credential": "email and password",
+			"google": "Google",
+			"apple": "Apple"
+		},
+		"successTitle": "Password updated",
+		"successDescription": "You can now sign in with your email and password. Nothing else about your account has changed.",
+		"done": "Done",
+		"unavailableTitle": "No email on this account",
+		"unavailableDescription": "Setting a password needs an email address to send a code to, and this account does not have one.",
+		"loadFailedTitle": "Could not load",
+		"loadFailedDescription": "We could not check your password settings just now.",
+		"retry": "Try again",
+		"errors": {
+			"currentPasswordRequired": "Enter your current password.",
+			"codeRequired": "Enter the code from your email.",
+			"passwordTooShort": "Use at least {{min}} characters.",
+			"passwordsDontMatch": "The two passwords do not match.",
+			"invalidCurrentPassword": "That is not your current password.",
+			"invalidCode": "That code is not valid. Check your email or send a new one.",
+			"tooManyAttempts": "Too many wrong codes. Send a new one to try again.",
+			"generic": "Something went wrong. Please try again."
+		}
+	},
+	"ads": {
+		"privacyOptions": "Ad privacy settings"
+	},
+	"shiftPayments": {
+		"title": "Payments",
+		"totals": "Paid {{transferred}} of {{total}} · {{remaining}} left",
+		"remaining": "{{amount}} left",
+		"settled": "Settled",
+		"pay": "Pay",
+		"status": {
+			"unpaid": "Unpaid",
+			"paid": "Paid"
+		},
+		"noBankAccountShort": "No bank account yet",
+		"noBankAccount": "This worker has not added a bank account, so there is no QR to scan. You can still record a payment you made another way.",
+		"paySheetTitle": "Pay {{name}}",
+		"amountLabel": "Amount",
+		"bankLabel": "Bank",
+		"accountLabel": "Account number",
+		"copied": "Copied",
+		"recordDisclaimer": "Transfer the money in your banking app first. This only records what you already sent — JobFling never moves money.",
+		"confirmTransferred": "I have transferred this",
+		"emptyTitle": "Nobody to pay yet",
+		"emptyDescription": "Workers appear here once they are approved for this shift.",
+		"loadFailedTitle": "Could not load payments",
+		"loadFailedDescription": "We could not fetch who is owed what just now.",
+		"retry": "Try again",
+		"errors": {
+			"amountRequired": "Enter the amount you transferred.",
+			"recordFailed": "Could not record that payment. Check the list before trying again — amounts add up."
+		},
+		"remainingLabel": "Still to pay",
+		"editPayment": "Edit payment",
+		"shiftDetail": "Shift detail",
+		"saveAmount": "Save amount",
+		"workerConfirmedTitle": "{{name}} confirmed they were paid",
+		"workerConfirmedBody": "{{amount}}đ · {{job}} — removed from awaiting payment.",
+		"untitledJob": "Untitled job",
+		"changeAmount": {
+			"titleRaise": "Raise the pay?",
+			"titleCut": "Lower the pay?",
+			"bodyRaise": "{{name}}'s pay goes up from {{from}} to {{to}} (+{{diff}}). {{name}} will be told about the change.",
+			"bodyCut": "{{name}}'s pay goes down from {{from}} to {{to}} (-{{diff}}). They took the shift at {{from}}, so they will be told about the change.",
+			"reasonLabel": "Reason (optional)",
+			"reasonPlaceholder": "e.g. Left an hour early / Bonus for great work",
+			"back": "Back",
+			"confirm": "Confirm"
+		},
+		"bulk": {
+			"searchPlaceholder": "Search workers...",
+			"selectAll": "Select all",
+			"deselectAll": "Deselect",
+			"selected": "{{count}} selected",
+			"markPaid": "Mark paid",
+			"changeAmount": "Change amount",
+			"markPaidTitle": "Mark {{count}} worker(s) as paid?",
+			"markPaidBody": "{{total}} in all. Records that you transferred or paid each of them in cash the amount they are owed.",
+			"markPaidSkipped": "{{count}} worker(s) have no amount yet and will be skipped — set their amount first.",
+			"changeAmountTitle": "Change the amount for {{count}} worker(s)",
+			"changeAmountBody": "Everyone gets the same amount. Anyone whose pay goes up or down is told, with your reason if you give one.",
+			"raised": "{{count}} raised",
+			"cut": "{{count}} lowered",
+			"done": "Updated {{count}} worker(s)",
+			"failed": "{{count}} worker(s) were not updated — try again",
+			"noResults": "No workers found",
+			"markAllPaid": "Mark all paid ({{count}})"
+		}
+	},
+	"hiddenWorkers": {
+		"title": "Hidden workers",
+		"filters": {
+			"all": "All",
+			"left": "Left",
+			"denied": "Declined",
+			"kicked": "Removed"
+		},
+		"approve": "Put back on",
+		"emptyTitle": "Nobody is hidden",
+		"emptyDescription": "Workers appear here after they leave, or after you decline or remove them.",
+		"loadFailedTitle": "Could not load",
+		"loadFailedDescription": "We could not fetch the hidden workers just now.",
+		"retry": "Try again",
+		"tabs": {
+			"shift": "Shift",
+			"job": "Job"
+		},
+		"untitledJob": "Untitled job"
+	},
+	"organizationInvitations": {
+		"title": "Invitations",
+		"description": "Organizations that have asked you to join.",
+		"invitedBy": "Invited by {{name}}",
+		"explainer": "Joining lets you post and manage jobs under this organization. Jobs you post for it stay with the organization if you leave.",
+		"accept": "Accept",
+		"decline": "Decline",
+		"emptyTitle": "No invitations",
+		"emptyDescription": "When someone invites you to their organization, it shows up here.",
+		"loadFailedTitle": "Could not load",
+		"loadFailedDescription": "We could not fetch your invitations just now.",
+		"retry": "Try again",
+		"declinedTitle": "Declined invitations",
+		"declinedDescription": "Invitations you turned down. You can still join.",
+		"declinedShort": "Declined",
+		"declinedAt": "Declined {{at}}",
+		"acceptAnyway": "Join anyway",
+		"emptyDeclinedTitle": "Nothing declined",
+		"emptyDeclinedDescription": "Invitations you turn down show up here, in case you change your mind."
+	},
+	"support": {
+		"title": "Support",
+		"subtitle": "Requests you have sent us",
+		"new": "New request",
+		"newTitle": "Contact support",
+		"newSubtitle": "Tell us what went wrong. The JobFling team replies here in the app and sends you a notification.",
+		"categoryLabel": "Topic",
+		"subjectLabel": "Subject",
+		"subjectPlaceholder": "A short summary of the problem",
+		"messageLabel": "Message",
+		"messagePlaceholder": "What happened? What were you doing when it went wrong?",
+		"submit": "Send request",
+		"sent": "Support request sent",
+		"emptyTitle": "No requests yet",
+		"emptyDescription": "Having trouble with your account, a job or a payment? Send us a request.",
+		"loadFailed": "Couldn't load your support requests",
+		"notFound": "This request could not be found",
+		"retry": "Try again",
+		"replied": "Replied",
+		"sentAt": "Sent {{date}}",
+		"yourMessage": "Your message",
+		"reply": "Reply from JobFling",
+		"waiting": "We've received your request and will reply as soon as we can.",
+		"close": "Close request",
+		"closeTitle": "Close this request?",
+		"closeMessage": "Only close it if you no longer need help. You can open a new request at any time.",
+		"closeConfirm": "Close",
+		"cancel": "Cancel",
+		"category": {
+			"account": "Account",
+			"verification": "Verification",
+			"job": "Jobs",
+			"payment": "Payments",
+			"bug": "App problem",
+			"other": "Other"
+		},
+		"status": {
+			"open": "Waiting",
+			"in_progress": "In progress",
+			"resolved": "Resolved",
+			"closed": "Closed"
+		},
+		"errors": {
+			"category": "Choose a topic",
+			"subject": "Enter a subject",
+			"message": "Enter a message",
+			"tooMany": "You've sent too many requests today. Please try again tomorrow.",
+			"failed": "Couldn't send. Please try again."
+		},
+		"openChat": "Message support"
+	},
+	"suggestion": {
+		"title": "Suggest an improvement",
+		"subtitle": "What would you like JobFling to do, or what gets in your way? Tell us about it.",
+		"placeholder": "For example: let me filter jobs by distance from home",
+		"submit": "Send suggestion",
+		"note": "Your suggestion is sent with your account so we can follow up if we need to."
+	},
+	"jobShare": {
+		"inviteTitle": "You've been invited to a job",
+		"untitled": "Untitled job",
+		"invitedBy": "Invited by {{name}}",
+		"viewJob": "View job",
+		"invalidTitle": "This link has expired",
+		"invalidDescription": "This share link doesn't exist or has expired. Ask the sender to share it again.",
+		"failedTitle": "Couldn't open the link",
+		"failedDescription": "Check your connection and try again.",
+		"retry": "Try again",
+		"goHome": "Go to home"
+	},
+	"downloadPrompt": {
+		"title": "Get the full JobFling experience",
+		"subtitle": "Download the free app so you never miss a job.",
+		"benefits": {
+			"notifications": {
+				"title": "Instant notifications",
+				"body": "Know the moment your shift is approved, a message arrives or a matching job opens."
+			},
+			"calls": {
+				"title": "In-app calling",
+				"body": "Talk to employers directly, no need to save their number."
+			},
+			"reminders": {
+				"title": "Shift reminders",
+				"body": "Get a reminder before each shift so you're never late."
+			},
+			"map": {
+				"title": "Jobs near you on a map",
+				"body": "See the work around you at a glance."
+			},
+			"faster": {
+				"title": "Faster and easier",
+				"body": "Open it in one tap from your home screen and stay signed in."
+			}
+		},
+		"appStoreCaption": "Download on the",
+		"playStoreCaption": "Get it on",
+		"continueOnWeb": "Keep using the web version",
+		"later": "Maybe later",
+		"profileRow": "Download JobFling"
+	},
+	"shiftReconfirming": {
+		"title": "Waiting to confirm again",
+		"description": "The shift changed, so these people have to agree before they keep it. Once they do, they go straight back to confirmed.",
+		"emptyTitle": "Nobody is waiting",
+		"emptyDescription": "Everyone on the shift has answered the change.",
+		"wasApproved": "Was: approved",
+		"wasConfirmed": "Was: confirmed"
+	},
+	"creditTopup": {
+		"profileRow": "Top up credits",
+		"title": "Top up credits",
+		"balance": "Current balance",
+		"credits": "{{amount}} credits",
+		"amountLabel": "Amount to top up",
+		"amountPlaceholder": "Enter an amount",
+		"amountHint": "1đ transferred = 1 credit. Leave it empty to enter the amount in your banking app.",
+		"scanHint": "Scan with your banking app",
+		"bank": "Bank",
+		"accountNumber": "Account number",
+		"accountName": "Account holder",
+		"content": "Transfer content",
+		"copied": "Copied",
+		"contentWarning": "Keep the transfer content exactly as shown. It is how we know the money is yours — if it is changed or removed, the credits will not be added.",
+		"autoCredit": "Credits are added automatically once the transfer goes through, usually within a few minutes, and you will get a notification. Pull down to refresh your balance.",
+		"unavailable": "Credit top-up is not available on this device yet.",
+		"bannerTitle": "Credits topped up",
+		"bannerBody": "+{{amount}} credits · Balance {{balance}} credits"
+	},
+	"shiftHistory": {
+		"title": "Shift history",
+		"from": "From",
+		"to": "To",
+		"anyDate": "Any",
+		"clearDates": "Clear dates",
+		"filters": {
+			"all": "All",
+			"unpaid": "Unpaid",
+			"paid": "Paid"
+		},
+		"status": {
+			"unpaid": "Unpaid",
+			"paid": "Paid",
+			"cancelled": "Cancelled"
+		},
+		"untitledJob": "Untitled job",
+		"confirmHint": "Paid in cash or by transfer?",
+		"confirmButton": "I've been paid",
+		"confirming": "Confirming…",
+		"confirmTitle": "Confirm you were paid?",
+		"confirmDescription": "You confirm you received {{amount}} for {{job}}. The shift will be marked paid and the employer won't pay it again. This can't be undone.",
+		"confirmedToast": "Payment confirmed",
+		"emptyTitle": "No shifts yet",
+		"emptyDescription": "Finished shifts that match the filters will show here.",
+		"loadFailed": "Couldn't load your shift history.",
+		"retry": "Retry"
+	},
+	"bankAccounts": {
+		"title": "Bank accounts",
+		"defaultBadge": "Default",
+		"defaultHint": "Employers pay into your default account (★). Tap the star to change it.",
+		"unknownBank": "Unknown bank",
+		"emptyTitle": "No bank accounts yet",
+		"emptySub": "Tap + to add an account to get paid",
+		"removeTitle": "Remove bank account",
+		"removeDescription": "Remove the {{bank}} account ending in {{last4}}?",
+		"thisAccount": "bank",
+		"remove": "Remove",
+		"cancel": "Cancel",
+		"addTitle": "Add bank account",
+		"editTitle": "Edit bank account",
+		"bank": "Bank",
+		"selectBank": "Select a bank",
+		"accountNumber": "Account number",
+		"accountNumberPlaceholder": "e.g. 0123456789",
+		"add": "Add account",
+		"save": "Save changes",
+		"genericError": "Something went wrong. Please try again.",
+		"selectBankTitle": "Select bank",
+		"searchPlaceholder": "Search by name or BIN…",
+		"noBankMatch": "No banks match \"{{query}}\""
+	},
+	"locationRadius": {
+		"title": "Search radius",
+		"subtitle": "Only jobs within this distance of the spot you pick are shown.",
+		"radius": "Radius (km)",
+		"pickOnMap": "Pick the spot on the map",
+		"changeOnMap": "Change the spot on the map",
+		"mapTitle": "Choose a location",
+		"next": "Continue",
+		"apply": "Apply",
+		"clear": "Clear filter"
+	},
+	"jobAiAssistant": {
+		"screenTitle": "AI job assistant",
+		"entryTitle": "Post a job faster with AI",
+		"entrySubtitle": "Paste a job post, photos or a PDF and Flingo turns it into a job with shifts.",
+		"title": "Hand everything to Flingo",
+		"subtitle": "Paste a job post from Zalo or Facebook, add photos of the schedule or a description file. Flingo sorts them into a job and its shifts for you to check before posting.",
+		"contentSection": "Content",
+		"contentPlaceholder": "For example:\nHiring wedding waiters Fri, Sat, Sun\n📍 Branch 1: 333 Nguyen Van Luong, District 6\n• 09h00-22h00: 360-400k\n• 17h00-22h15: 170-180k\nContact 0901 234 567",
+		"filesSection": "Photos & files",
+		"filesHint": "Schedule photos, workplace photos, a PDF job description.",
+		"addImages": "Add photos",
+		"addPdf": "Add PDF",
+		"removeFile": "Remove file",
+		"pickerUnavailable": "This version of the app cannot pick PDF files. Please update the app.",
+		"tipsTitle": "The more you include, the better the draft",
+		"tipTitle": "Job title",
+		"tipPlace": "Work address",
+		"tipTime": "Shift days and hours",
+		"tipPay": "Pay",
+		"tipPeople": "People needed",
+		"privacyNote": "Nothing is posted yet. You review and edit the draft before the job is created.",
+		"analyze": "Analyze with AI",
+		"analyzingTitle": "Flingo is sorting it out…",
+		"stepRead": "Reading your text and files",
+		"stepPlaces": "Finding the workplaces",
+		"stepShifts": "Picking out shift hours, pay and headcount",
+		"stepDraft": "Writing the job draft",
+		"analyzeFailed": "Could not analyze that. Please try again.",
+		"reviewTitle": "Your draft is ready",
+		"reviewSubtitle": "Check it and fix anything needed. The job is only created when you press the button below.",
+		"checkTitle": "Please check",
+		"jobSection": "Job",
+		"jobTitle": "Title",
+		"jobDescription": "Description",
+		"contactNumber": "Contact number",
+		"contactNumberEmpty": "None",
+		"placesSection": "Places ({{count}})",
+		"noPlaces": "No places yet. You can add them after creating the job.",
+		"placeSaved": "Saved",
+		"placeNew": "New",
+		"placeNotOnMap": "Not found on the map",
+		"placeName": "Place name",
+		"placeAddress": "Address",
+		"removePlace": "Remove this place",
+		"pickOnMap": "Pick the spot on the map",
+		"changeOnMap": "Change the spot on the map",
+		"addSavedPlace": "Add a saved place",
+		"noSavedPlaces": "No more saved places to add.",
+		"savedPlaceLocked": "One of your saved places. To change it, go to Places.",
+		"shiftsSection": "Shifts ({{count}})",
+		"noShifts": "No shifts yet. You can add shifts after creating the job.",
+		"shiftsNote": "Shifts can be fine-tuned (repeat, notes) after the job is created.",
+		"payUnknown": "Pay not stated",
+		"startsOn": "From {{date}}",
+		"unlimitedWorkers": "No limit on people",
+		"workers": "{{count}} people",
+		"allPlaces": "All places",
+		"removeShift": "Remove this shift",
+		"imagesSection": "Job photos",
+		"imagesHint": "Choose the photos to use on the job post.",
+		"editInput": "Edit content",
+		"createJob": "Create job",
+		"createWithShifts": "Create job & {{count}} shifts",
+		"createFailed": "Could not create the job. Please try again.",
+		"rateLimited": "You have used the AI assistant a lot this hour. Please try again later.",
+		"notSetUp": "The AI assistant is not switched on yet. Please contact JobFling.",
+		"filesTooLarge": "The files are too large: up to 10 MB each, 15 MB in total.",
+		"aiBusy": "The AI is busy right now. Please try again in a few minutes.",
+		"tookTooLong": "The connection dropped while waiting for the AI. Please try again.",
+		"created": "Job created",
+		"placesSkipped": "{{count}} place(s) could not be found on the map and were not added. Add them on the job page."
+	}
+}

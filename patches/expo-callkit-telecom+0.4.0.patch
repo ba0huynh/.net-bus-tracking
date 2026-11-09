@@ -1,0 +1,71 @@
+diff --git a/node_modules/expo-callkit-telecom/ios/AppDelegateSubscriber.swift b/node_modules/expo-callkit-telecom/ios/AppDelegateSubscriber.swift
+index 2310862..91a39a5 100644
+--- a/node_modules/expo-callkit-telecom/ios/AppDelegateSubscriber.swift
++++ b/node_modules/expo-callkit-telecom/ios/AppDelegateSubscriber.swift
+@@ -23,6 +23,14 @@ public class ExpoCallKitTelecomAppDelegateSubscriber: ExpoAppDelegateSubscriber
+       CallEventEmitter.shared.setQueueLimit(for: IncomingCallReportedEvent.self, limit: 1)
+       CallEventEmitter.shared.setQueueLimit(for: CallAnsweredEvent.self, limit: 1)
+       CallEventEmitter.shared.setQueueLimit(for: VoIPPushTokenUpdatedEvent.self, limit: 1)
++      // Patched in — see patches/expo-callkit-telecom+0.4.0.patch
++      //
++      // Upstream queues CallAnsweredEvent but not its sibling, so answering
++      // from a VoIP push on a cold start works and declining does not: the end
++      // event fires while the JS bundle is still booting, finds no observer,
++      // and is dropped with no replay. The app then never tells the server the
++      // call ended, and the caller keeps ringing.
++      CallEventEmitter.shared.setQueueLimit(for: CallEndedEvent.self, limit: 1)
+     }
+ 
+     return true
+diff --git a/node_modules/expo-callkit-telecom/ios/Managers/CallManager.swift b/node_modules/expo-callkit-telecom/ios/Managers/CallManager.swift
+index 7d95d05..9358ff1 100644
+--- a/node_modules/expo-callkit-telecom/ios/Managers/CallManager.swift
++++ b/node_modules/expo-callkit-telecom/ios/Managers/CallManager.swift
+@@ -1,4 +1,5 @@
+ import CallKit
++import UIKit
+ import os
+ 
+ /// Errors that can occur during call operations.
+@@ -69,6 +70,11 @@ class CallManager: NSObject {
+       configuration.ringtoneSound = ringtone
+     }
+ 
++    // Without an icon CallKit has no app button on the in-call screen, leaving
++    // the user no way back into the app — iOS does not let an app foreground
++    // itself, so this button is the only route.
++    configuration.iconTemplateImageData = CallManager.callKitIconData()
++
+     provider = CXProvider(configuration: configuration)
+ 
+     super.init()
+@@ -76,6 +82,29 @@ class CallManager: NSObject {
+     provider.setDelegate(self, queue: nil)
+   }
+ 
++  /// Image for the app button in the CallKit call screen.
++  ///
++  /// Prefers a bundled `CallKitIcon` — CallKit uses only the alpha channel, so a
++  /// flat monochrome asset reads best — and falls back to the primary app icon
++  /// so the button still appears when no dedicated asset ships.
++  private static func callKitIconData() -> Data? {
++    if let icon = UIImage(named: "CallKitIcon") {
++      return icon.pngData()
++    }
++
++    guard
++      let icons = Bundle.main.object(forInfoDictionaryKey: "CFBundleIcons") as? [String: Any],
++      let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
++      let files = primary["CFBundleIconFiles"] as? [String],
++      let name = files.last,
++      let icon = UIImage(named: name)
++    else {
++      return nil
++    }
++
++    return icon.pngData()
++  }
++
+   // MARK: - Call Timeout
+ 
+   /// Starts a timeout timer for a call.

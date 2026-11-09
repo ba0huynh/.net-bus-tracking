@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const j=require\\('./src/i18n/locales/en/view.json'\\);console.log\\(Object.keys\\(j\\)\\);console.log\\(JSON.stringify\\(j.jobShiftListEmployer,null,1\\)\\)\")"
+    ]
+  }
+}

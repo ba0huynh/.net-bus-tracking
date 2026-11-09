@@ -1,0 +1,211 @@
+{
+	"jobForm": {
+		"jobInfo": "Job information",
+		"contactNumber": {
+			"label": "Contact number",
+			"placeholder": "09123456789"
+		},
+		"description": {
+			"label": "Description",
+			"placeholder": "Enter description"
+		},
+		"title": {
+			"label": "Job title",
+			"placeholder": "Enter job title"
+		},
+		"noLocation": {
+			"title": "Add a location",
+			"description": "Add a location so we can find and notify the right nearby workers. Do you want to continue?",
+			"addLocation": "Add location"
+		},
+		"verifyNotice": {
+			"title": "Identity Verification Required",
+			"description": "You need to verify your identity for the job to appear in public job search.\n\nThis is required by law: under Article 17 of the 2025 Law on E-commerce (Law No. 122/2025/QH15), an intermediary platform must verify a seller's identity before letting them operate.",
+			"legalLink": "Read the Ministry of Industry and Trade article",
+			"verifyNow": "Verify now",
+			"later": "Later"
+		},
+		"errors": {
+			"titleOrDescriptionRequired": "Title or description is required",
+			"contactNumberInvalid": "Contact number is invalid"
+		}
+	},
+	"richText": {
+		"bold": "Bold",
+		"italic": "Italic",
+		"heading": "Heading",
+		"bulletList": "Bulleted list",
+		"numberedList": "Numbered list"
+	},
+	"recurrenceForm": {
+		"label": "Recurrence",
+		"excludeShift": "Do not repeat this shift",
+		"frequency": {
+			"label": "Frequency",
+			"daily": "Daily",
+			"weekly": "Weekly",
+			"monthly": "Monthly"
+		},
+		"interval": {
+			"label": "Interval"
+		},
+		"dayWeek": {
+			"label": "Day of week",
+			"monday": "Mon",
+			"tuesday": "Tue",
+			"wednesday": "Wed",
+			"thursday": "Thu",
+			"friday": "Fri",
+			"saturday": "Sat",
+			"sunday": "Sun"
+		},
+		"end": {
+			"label": "End",
+			"type": {
+				"never": "Never",
+				"count": "Count",
+				"until": "Until"
+			},
+			"count": {
+				"placeholder": "Enter count"
+			}
+		}
+	},
+	"recurrenceSelectSection": {
+		"noRecurrenceSelected": "No recurrence",
+		"followDay": "Default (follow day)",
+		"summary": {
+			"every": "Every {{interval}}{{frequency}}{{suffix}}",
+			"byDay": "on {{dayWeek}}",
+			"everySingle": "",
+			"end": {
+				"count": "for {{count}} occurrences",
+				"until": "until {{until}}"
+			}
+		}
+	},
+	"visibilitySelectSection": {
+		"title": "Visibility",
+		"label": "Visibility setting",
+		"public": "Public",
+		"staff": "Staff"
+	},
+	"placeSelectSection": {
+		"title": "Select Location",
+		"noLocationSelected": "No location selected",
+		"noLocationCreated": "No location created, please create a location first"
+	},
+	"placeForm": {
+		"title": "Place Information",
+		"name": {
+			"label": "Name",
+			"placeholder": "Enter name of place"
+		},
+		"address": {
+			"label": "Address",
+			"placeholder": "Enter address of place"
+		},
+		"error": {
+			"location": "Please select a location",
+			"address": "Please enter address of place"
+		}
+	},
+	"mapSelect": {
+		"searchPlaceholder": "Search for an address",
+		"noResults": "No matching address found"
+	},
+	"mapLocationSelectSection": {
+		"title": "Select Location",
+		"label": "Location Details",
+		"noLocationSelected": "No location selected. Tap below to select."
+	},
+	"categorySelectSection": {
+		"title": "Categories",
+		"label": "Select categories"
+	},
+	"jobApplicationManageSection": {
+		"title": "Application Settings",
+		"allowApplication": {
+			"title": "Allow application",
+			"description": "Workers can apply for this job and its shifts through the app. You'll receive notifications when someone applies.",
+			"tip": "Tip: Enable this to let workers apply for your job directly."
+		},
+		"requireCheckIn": {
+			"title": "App check-in",
+			"description": "Workers must check in and out through the app."
+		},
+		"requireApproval": {
+			"title": "Require approval",
+			"description": "You must manually approve or decline each applicant before they can join your shifts."
+		},
+		"requireIDVerify": {
+			"title": "Require Identity Verification",
+			"description": "Only verified workers can apply. Workers must complete identity verification before submitting an application.",
+			"tip": "Tip: This ensures applicants have a verified identity, adding an extra layer of trust."
+		},
+		"requireIDVisible": {
+			"title": "Require ID Visibility",
+			"description": "Workers must consent to showing their ID card when applying. Their ID information will be visible to you.",
+			"tip": "Tip: Use this for jobs that require ID verification on-site, such as security or regulated work."
+		}
+	},
+	"reviewModal": {
+		"title": "Review {{name}}",
+		"editTitle": "Edit your review of {{name}}",
+		"commentPlaceholder": "Write your review...",
+		"submit": "Submit review"
+	},
+	"recurrenceActionModal": {
+		"cancel": "Cancel",
+		"option": {
+			"single": "This shift only",
+			"future": "This and following shifts",
+			"all": "All shifts"
+		},
+		"delete": {
+			"title": "Cancel recurring shift",
+			"description": "This shift belongs to a recurring series. Choose which shifts to cancel.",
+			"confirm": "Cancel shifts",
+			"option": {
+				"single": "Only this shift is cancelled, the others stay as they are",
+				"future": "Cancel this shift and every shift after it",
+				"all": "Cancel every shift in the series that has not started yet"
+			}
+		},
+		"update": {
+			"title": "Update recurring shift",
+			"description": "This shift belongs to a recurring series. Choose which shifts to update.",
+			"confirm": "Update",
+			"option": {
+				"single": "Only this shift is updated, the others stay as they are",
+				"future": "Update this shift and every shift after it",
+				"all": "Update every shift in the series that has not started yet"
+			}
+		}
+	},
+	"fieldType": {
+		"text": "Text",
+		"image": "Image",
+		"video": "Video",
+		"pdf": "PDF"
+	},
+	"fieldUpload": {
+		"addImage": "Add image",
+		"addVideo": "Add video",
+		"video": "Video {{index}}",
+		"uploadFailed": "Could not upload the files. Please try again.",
+		"videoLoading": "Loading video…",
+		"videoLoadFailed": "This video couldn't be played.",
+		"previewUnavailable": "Update the app to preview videos.",
+		"previewTitle": "Video preview",
+		"addPdf": "Add PDF",
+		"pdf": "PDF {{index}}",
+		"pdfPreviewTitle": "PDF preview",
+		"pdfLoadFailed": "This PDF couldn't be opened.",
+		"pickerUnavailable": "Update the app to pick PDF files.",
+		"download": "Download",
+		"downloading": "Downloading…",
+		"downloaded": "File saved",
+		"downloadFailed": "Couldn't download the file. Please try again."
+	}
+}

@@ -1,0 +1,1029 @@
+{
+	"jobAlert": {
+		"title": "Thông báo công việc",
+		"subtitle": "Nhận thông báo khi có công việc mới phù hợp với tiêu chí của bạn",
+		"radius": {
+			"label": "Bán kính: {{radius}} km"
+		},
+		"minimumPayment": {
+			"amount": {
+				"label": "Số tiền tối thiểu:",
+				"placeholder": "300.000k"
+			},
+			"hourly": {
+				"label": "Tỷ giá giờ làm:",
+				"placeholder": "40.000k"
+			},
+			"title": "Số tiền tối thiểu"
+		},
+		"alwaysAvailable": {
+			"title": "Luôn sẵn sàng",
+			"description": "Nhận thông báo công việc ngay cả khi bạn chưa thêm lịch rảnh."
+		},
+		"availability": {
+			"manage": "Xem lịch rảnh",
+			"add": "Thêm lịch rảnh"
+		},
+		"warning": {
+			"noLocation": "Vui lòng chọn vị trí",
+			"notificationDisabled": "Thông báo đã bị tắt",
+			"availabilityNotConfigured": "Luôn sẵn sàng chưa được thiết lập"
+		},
+		"error": {
+			"location": "Vui lòng chọn vị trí"
+		},
+		"remove": {
+			"button": "Xoá thông báo việc làm",
+			"confirmTitle": "Xoá thông báo việc làm?",
+			"confirmBody": "Bạn sẽ không nhận được thông báo khi có việc mới nữa. Bạn có thể tạo lại bất cứ lúc nào.",
+			"confirmButton": "Xoá",
+			"done": "Đã xoá thông báo việc làm",
+			"failed": "Không xoá được, vui lòng thử lại"
+		}
+	},
+	"shiftCreate": {
+		"notes": {
+			"label": "Ghi chú",
+			"placeholder": "Việc cần làm, cần mang hoặc mặc gì, lưu ý cho người làm…"
+		},
+		"addShift": "Thêm ca làm việc",
+		"duplicateShift": "Nhân đôi ca làm",
+		"removeShift": "Xóa ca làm",
+		"success": {
+			"title": "Ca làm việc đã được tạo thành công",
+			"description": "Tiếp tục tạo ca làm việc hoặc quay lại."
+		},
+		"date": {
+			"section": "Ngày làm việc",
+			"label": "Ngày làm việc"
+		},
+		"shift": {
+			"section": "Ca làm việc",
+			"item": "Ca {{number}}"
+		},
+		"startTime": {
+			"label": "Thời gian bắt đầu"
+		},
+		"endTime": {
+			"label": "Thời gian kết thúc"
+		},
+		"paymentAmount": {
+			"label": "Số tiền thanh toán",
+			"placeholder": "240.000"
+		},
+		"maxPaymentAmount": {
+			"label": "Số tiền tối đa (tuỳ chọn)",
+			"placeholder": "300.000"
+		},
+		"numberOfWorkers": {
+			"label": "Số người làm việc",
+			"placeholder": "10"
+		},
+		"workDuration": {
+			"label": "Thời gian làm (phút)",
+			"placeholder": "Toàn bộ ca",
+			"help": "Dùng khi nhân viên chỉ cần có mặt một phần của ca — ví dụ sự kiện chỉ cần check-in vài tiếng. Để trống nghĩa là làm toàn bộ ca.",
+			"error": "Phải từ 1 đến {{minutes}} phút, bằng độ dài của ca này."
+		},
+		"approvalRequired": {
+			"label": "Yêu cầu duyệt",
+			"description": "Người làm chỉ tham gia sau khi bạn duyệt."
+		},
+		"isUrgent": {
+			"label": "Ca gấp",
+			"description": "Cho ca cần người ngay: vẫn hiện trong tìm kiếm việc khi ca đã bắt đầu, cho đến khi kết thúc. Chỉ dành cho ca không lặp lại, sắp bắt đầu."
+		},
+		"place": {
+			"label": "Địa điểm làm việc",
+			"allPlaces": "Tất cả địa điểm",
+			"allPlacesDesc": "Áp dụng cho tất cả địa điểm của công việc này",
+			"followDay": "Mặc định (theo ngày)"
+		}
+	},
+	"jobShiftListEmployer": {
+		"tab": {
+			"past": "Đã qua",
+			"upcoming": "Sắp tới",
+			"pending": "Chờ duyệt"
+		},
+		"addShift": "Thêm ca",
+		"deleteShift": "Huỷ ca",
+		"deleteShiftTitle": "Huỷ ca làm này?",
+		"deleteShiftDescription": "Ca sẽ bị huỷ và không khôi phục được. Những người đã nhận ca sẽ được báo.",
+		"deleteDateTitle": "Huỷ tất cả ca làm trong ngày này?",
+		"deleteDateDescription": "Tất cả ca trong ngày sẽ bị huỷ và không khôi phục được. Những người đã nhận ca sẽ được báo.",
+		"filter": {
+			"title": "Lọc theo ngày",
+			"from": "Từ",
+			"to": "Đến",
+			"any": "Bất kỳ",
+			"status": "Trạng thái ca",
+			"place": "Địa điểm",
+			"allPlaces": "Tất cả địa điểm",
+			"pendingOnly": "Chỉ ca có người chờ duyệt"
+		},
+		"empty": {
+			"upcoming": {
+				"title": "Chưa có ca sắp tới",
+				"description": "Đăng một ca để nhân viên bắt đầu ứng tuyển."
+			},
+			"past": {
+				"title": "Chưa có ca đã qua",
+				"description": "Ca làm sẽ chuyển về đây sau khi kết thúc."
+			},
+			"pending": {
+				"title": "Không có ai đang chờ",
+				"description": "Nhân viên ứng tuyển vào ca sẽ hiện ở đây để bạn duyệt."
+			},
+			"filtered": {
+				"title": "Không có ca trong khoảng này",
+				"description": "Hãy thử khoảng rộng hơn, hoặc xóa bộ lọc để xem tất cả."
+			},
+			"none": {
+				"title": "Chưa có ca làm nào",
+				"description": "Đăng một ca để nhân viên bắt đầu ứng tuyển."
+			}
+		},
+		"title": "Ca làm",
+		"finishShift": "Đánh dấu hoàn thành",
+		"status": {
+			"due": "Chờ hoàn thành",
+			"in_progress": "Đang mở",
+			"finished": "Đã hoàn thành",
+			"cancelled": "Đã huỷ"
+		},
+		"keepShift": "Giữ ca",
+		"finishAll": "Hoàn thành tất cả ({{count}})",
+		"finishAllConfirmTitle": "Hoàn thành {{count}} ca làm?",
+		"finishAllConfirmDescription": "Tất cả ca đã kết thúc của công việc này sẽ được đánh dấu hoàn thành để ghi nhận tiền công cho nhân viên. Không thể hoàn tác.",
+		"finishAllConfirm": "Hoàn thành tất cả",
+		"editShift": "Sửa ca",
+		"noPlace": "Chưa gắn địa điểm"
+	},
+	"shiftDetailEmployer": {
+		"workers": "Nhân viên",
+		"pending": "chờ duyệt",
+		"all": "Tất cả",
+		"selected": "đã chọn",
+		"changeSlot": "Đổi slot",
+		"remove": "Cho rời ca",
+		"noWorkers": "Chưa có nhân viên",
+		"more": "nữa",
+		"unassigned": "Chưa phân công",
+		"requests": "Yêu cầu",
+		"deleteShiftTitle": "Xóa ca làm việc?",
+		"deleteShiftDescription": "Ca làm việc này sẽ bị xóa vĩnh viễn.",
+		"removeWorkersTitle": "Xóa nhân viên?",
+		"removeWorkersDescription": "Những nhân viên này sẽ bị xóa khỏi ca làm việc",
+		"delete": "Xóa",
+		"cancel": "Hủy",
+		"payments": "Thanh toán",
+		"paymentsDescription": "Xem ai còn phải trả và ghi nhận chuyển khoản",
+		"hidden": "Đã ẩn",
+		"finishTitle": "Ca làm đã kết thúc",
+		"finishDescription": "Đánh dấu hoàn thành để ghi nhận tiền công cho nhân viên.",
+		"finish": "Hoàn thành",
+		"reconfirming": "chờ xác nhận",
+		"tabs": {
+			"onShift": "Trong ca",
+			"confirmed": "Đã xác nhận",
+			"approved": "Chưa xác nhận",
+			"pending": "Chờ duyệt",
+			"requests": "Yêu cầu"
+		},
+		"reviewApplicants": "Xem và duyệt {{count}} ứng viên",
+		"emptyPending": "Không có ai đang chờ duyệt",
+		"emptyRequests": "Không có yêu cầu nào",
+		"emptyTab": "Không có ai ở mục này",
+		"slotEmpty": "Chưa có ai",
+		"deselectAll": "Bỏ chọn",
+		"selectAll": "Chọn tất cả",
+		"finishEarlyTitle": "Ca làm đang diễn ra",
+		"finishEarlyDescription": "Xong sớm? Đánh dấu hoàn thành để ghi nhận tiền công cho nhân viên.",
+		"finishEarly": "Hoàn thành sớm"
+	},
+	"jobDetailEmployer": {
+		"manage": "Quản lý",
+		"applicationForm": "Biểu mẫu ứng tuyển",
+		"applicationFormDescription": "Câu hỏi ứng viên cần trả lời",
+		"applicationFormDraftCount_other": "{{count}} câu hỏi — sẽ lưu cùng công việc",
+		"workers": "Nhân viên",
+		"workersDescription": "Duyệt và quản lý nhân viên",
+		"workerFields": "Trường tuỳ chỉnh",
+		"workerFieldsDescription": "Cột dữ liệu riêng của bạn cho nhân sự — mã nhân viên, cỡ áo, số tủ.",
+		"workerFieldsDraftCount_other": "{{count}} trường — sẽ lưu cùng công việc"
+	},
+	"chatCall": {
+		"incoming": "Cuộc gọi đến",
+		"calling": "Đang gọi…",
+		"connecting": "Đang kết nối…",
+		"accept": "Trả lời",
+		"decline": "Từ chối",
+		"end": "Kết thúc",
+		"mute": "Tắt tiếng",
+		"unmute": "Bật tiếng",
+		"speaker": "Loa ngoài",
+		"unknown": "Không rõ",
+		"microphoneDenied": "Cần quyền truy cập micro để gọi",
+		"failed": "Không thể kết nối cuộc gọi",
+		"close": "Đóng",
+		"outgoingCall": "Cuộc gọi đi",
+		"incomingCall": "Cuộc gọi đến",
+		"tapToCall": "Chạm để gọi lại",
+		"microphoneDeniedDescription": "JobFling cần quyền truy cập micro để gọi. Hãy bật trong Cài đặt.",
+		"openSettings": "Mở cài đặt",
+		"ended": "Cuộc gọi đã kết thúc",
+		"call": "Gọi",
+		"callUnavailable": "Không gọi được",
+		"callsOffMineTitle": "Bạn đã tắt cuộc gọi",
+		"callsOffMineDescription": "Bạn đang tắt cuộc gọi thoại nên không thể gọi hoặc nhận cuộc gọi. Bật lại trong phần cài đặt hồ sơ.",
+		"openSettingsMine": "Tới cài đặt",
+		"callsOffTheirsTitle": "Người này không nhận cuộc gọi",
+		"callsOffTheirsDescription": "{{name}} đã tắt cuộc gọi thoại nên bạn không thể gọi. Bạn vẫn có thể nhắn tin.",
+		"declinedByThem": "Đối phương đã từ chối",
+		"noAnswer": "Không có ai trả lời",
+		"endedByThem": "Đối phương đã kết thúc cuộc gọi"
+	},
+	"reviewList": {
+		"title": "Đánh giá",
+		"titleAbout": "Đánh giá về {{name}}",
+		"titleWritten": "Đánh giá của {{name}}",
+		"tabAbout": "Về họ",
+		"tabWritten": "Họ đã viết",
+		"count": "{{count}} đánh giá",
+		"noReviews": "Chưa có đánh giá",
+		"emptyAbout": "Chưa có ai đánh giá người dùng này.",
+		"emptyWritten": "Người dùng này chưa đánh giá ai.",
+		"seeAll": "Xem tất cả đánh giá",
+		"leave": "Viết đánh giá",
+		"edit": "Sửa đánh giá của bạn"
+	},
+	"employerProfile": {
+		"notFound": "Không tìm thấy nhà tuyển dụng",
+		"notFoundHint": "Tài khoản này có thể đã bị xóa.",
+		"notVerified": "Chưa xác minh danh tính",
+		"verified": "Đã xác minh danh tính",
+		"reviewCount": "{{count}} đánh giá",
+		"noReviews": "Chưa có đánh giá",
+		"jobsPosted": "{{count}} công việc",
+		"shiftsRun": "{{count}} ca",
+		"follow": "Theo dõi",
+		"unfollow": "Đang theo dõi",
+		"message": "Nhắn tin",
+		"mute": "Tắt thông báo",
+		"unmute": "Bật thông báo",
+		"block": "Chặn",
+		"unblock": "Bỏ chặn",
+		"blocked": "Bạn đã chặn nhà tuyển dụng này. Bạn sẽ không thấy công việc của họ khi tìm kiếm và không thể nhắn tin.",
+		"blockConfirmTitle": "Chặn {{name}}?",
+		"blockConfirmDescription": "Bạn sẽ không thể nhắn tin hoặc xem công việc của họ. Bạn có thể bỏ chặn tại màn hình này bất cứ lúc nào.",
+		"dmDisabled": "Nhà tuyển dụng này đã tắt nhắn tin trực tiếp.",
+		"deleted": "Tài khoản này đã bị xóa. Bạn không thể ứng tuyển hoặc nhắn tin.",
+		"blockedBy": "Nhà tuyển dụng này đã chặn bạn, nên bạn không thể nhắn tin hoặc ứng tuyển công việc của họ.",
+		"signedOut": "Đăng nhập để theo dõi, nhắn tin và xem lịch sử làm việc của bạn với nhà tuyển dụng này.",
+		"reviews": "Đánh giá",
+		"review": {
+			"leave": "Viết đánh giá",
+			"edit": "Sửa đánh giá của bạn",
+			"yours": "Đánh giá của bạn"
+		},
+		"yourHistory": "Lịch sử của bạn",
+		"yourHistorySummary": "Bạn đang tham gia {{jobs}} công việc và đã làm {{shifts}} ca",
+		"shiftsWorked": "Đã làm {{count}} ca",
+		"historyLoadError": "Không thể tải lịch sử của bạn.",
+		"historyRetry": "Thử lại",
+		"theirJobs": "Công việc của họ",
+		"seeAllJobs": "Xem tất cả công việc",
+		"jobsTitle": "Công việc của {{name}}",
+		"shiftCount": "{{count}} ca",
+		"noJobs": "Chưa đăng công việc công khai nào",
+		"jobsCapped": "Đang hiển thị 20 công việc công khai gần nhất.",
+		"untitledJob": "Công việc không tên"
+	},
+	"workerProfile": {
+		"historyButton": "Kinh nghiệm & việc đã đăng",
+		"historySummary": "{{shifts}} ca tại {{jobs}} công việc · đã đăng {{posted}} việc",
+		"historyTitleFor": "Lịch sử của {{name}}",
+		"historyEmpty": "Chưa có kinh nghiệm làm việc hay việc đã đăng.",
+		"unavailable": "Không xem được hồ sơ",
+		"unavailableHint": "Nhân viên này có thể đã rời công việc, hoặc công việc không thuộc về bạn.",
+		"statusInvited": "Đã mời",
+		"yearsOld": "{{count}} tuổi",
+		"gender": {
+			"male": "Nam",
+			"female": "Nữ"
+		},
+		"reviewCount": "{{count}} đánh giá",
+		"noReviews": "Chưa có đánh giá",
+		"message": "Nhắn tin",
+		"thisJob": "Công việc này",
+		"idConsent": "Chia sẻ CCCD",
+		"idConsentYes": "Đã đồng ý",
+		"idConsentNo": "Chưa đồng ý",
+		"invitedYes": "Có",
+		"approvedBy": "Người duyệt",
+		"muted": "Đã tắt tiếng trong chat",
+		"mutedYes": "Có",
+		"thisShift": {
+			"notes": "Ghi chú",
+			"title": "Ca làm này",
+			"hint": "Thông tin của người này riêng cho ca bạn vừa mở.",
+			"name": "Tên ca",
+			"time": "Thời gian",
+			"shiftStatus": "Trạng thái ca",
+			"shiftStatuses": {
+				"in_progress": "Đang diễn ra",
+				"finished": "Đã hoàn thành",
+				"cancelled": "Đã hủy"
+			},
+			"theirStatus": "Trạng thái của họ",
+			"notOnShift": "Chưa đăng ký ca này",
+			"status": {
+				"pending": "Chờ duyệt",
+				"approved": "Đã duyệt, chờ xác nhận",
+				"confirmed": "Đã xác nhận"
+			},
+			"exit": {
+				"left": "Đã rời ca {{date}}",
+				"denied": "Bị từ chối {{date}}",
+				"kicked": "Bị loại khỏi ca {{date}}"
+			},
+			"slot": "Vị trí",
+			"request": "Yêu cầu",
+			"requests": {
+				"leave": "Xin nghỉ ca",
+				"swap": "Xin đổi ca"
+			},
+			"requestSwap": "Xin đổi ca với {{name}}",
+			"payment": "Thanh toán",
+			"paid": "Đã trả {{amount}}",
+			"unpaid": "Chưa trả {{amount}}",
+			"reports": "Báo cáo & Điểm danh",
+			"noReports": "Chưa có lượt check-in, check-out hay báo cáo nào",
+			"reportTypes": {
+				"check_in": "Check-in (Vào ca)",
+				"check_out": "Check-out (Tan ca)",
+				"report": "Báo cáo"
+			},
+			"viewMap": "Xem bản đồ",
+			"openMapApp": "Mở ứng dụng bản đồ",
+			"noLocation": "Không có vị trí",
+			"attachedMedia": "Tệp đính kèm"
+		},
+		"fields": "Trường của bạn",
+		"noValue": "Chưa có",
+		"form": "Câu trả lời ứng tuyển",
+		"experience": "Kinh nghiệm",
+		"experienceSummary": "Đã làm {{shifts}} ca ở {{jobs}} công việc",
+		"shiftsWorked": "Đã làm {{count}} ca",
+		"yourJob": "Công việc của bạn",
+		"untitledJob": "Công việc không tên",
+		"reviews": "Đánh giá",
+		"review": {
+			"leave": "Viết đánh giá",
+			"edit": "Sửa đánh giá của bạn",
+			"yours": "Đánh giá của bạn"
+		},
+		"payout": "Thanh toán",
+		"bankName": "Ngân hàng",
+		"bankNumber": "Số tài khoản",
+		"groups": "Nhóm của bạn",
+		"member": "Thành viên",
+		"postedJobs": "Công việc họ đã đăng",
+		"dmDisabled": "Nhân viên này đã tắt nhắn tin trực tiếp.",
+		"qr": {
+			"button": "Hiện mã QR chuyển khoản",
+			"title": "Chuyển khoản cho {{name}}",
+			"description": "Quét mã bằng ứng dụng ngân hàng để chuyển khoản tới tài khoản này.",
+			"save": "Lưu ảnh",
+			"saveFailed": "Không lưu được mã QR. Vui lòng thử lại.",
+			"openBankApp": "Mở ứng dụng ngân hàng",
+			"bankAppUnavailable": "{{bank}} chưa có liên kết ứng dụng. Hãy quét hoặc lưu mã QR.",
+			"bankAppFailed": "Không mở được ứng dụng ngân hàng.",
+			"noDefaultTitle": "Chưa có tài khoản ngân hàng mặc định",
+			"noDefaultDescription": "Hãy đặt một tài khoản ngân hàng mặc định để biết cần mở ứng dụng ngân hàng nào.",
+			"noDefaultConfirm": "Thiết lập ngay"
+		},
+		"fieldsEdit": "Sửa trường",
+		"fieldsLoadFailed": "Không tải được các trường để chỉnh sửa.",
+		"fieldsSaveFailed": "Không lưu được các trường.",
+		"idCard": {
+			"title": "CCCD",
+			"front": "Mặt trước",
+			"back": "Mặt sau",
+			"privacyNote": "Người này đã đồng ý cho bạn xem giấy tờ cho công việc này. Chỉ dùng để kiểm tra danh tính, không lưu lại hay chia sẻ cho người khác.",
+			"unavailable": "Người này đã đồng ý chia sẻ, nhưng chưa có ảnh giấy tờ để hiển thị: họ chưa gửi giấy tờ xác minh, hoặc không còn trong công việc này."
+		},
+		"groupsManage": {
+			"title": "Nhóm nhân viên",
+			"notInAny": "Người này chưa thuộc nhóm nào của bạn.",
+			"manage": "Quản lý nhóm",
+			"sheetTitle": "Nhóm của {{name}}",
+			"sheetHint": "Đánh dấu để thêm vào nhóm, bỏ dấu để xoá khỏi nhóm. Thành viên của nhóm Tự động duyệt được nhận vào công việc và ca của bạn mà không phải chờ duyệt.",
+			"autoVerified": "Tự động duyệt",
+			"noGroups": "Bạn chưa có nhóm nào cho công việc này.",
+			"createGroup": "Tạo nhóm",
+			"done": "Xong",
+			"saveFailed": "Không cập nhật được nhóm. Vui lòng thử lại."
+		}
+	},
+	"notificationSound": {
+		"title": "Âm báo thông báo",
+		"description": "Đây là âm thanh điện thoại sẽ phát khi có thông báo từ JobFling. Hãy chọn âm thanh khác với các ứng dụng khác để bạn biết ngay đó là thông báo của JobFling mà không cần nhìn màn hình.",
+		"section": "Âm thanh",
+		"hint": "Chạm vào một âm thanh để nghe thử và dùng cho thông báo.",
+		"sounds": {
+			"correctAnswer": "Âm báo đúng",
+			"messagePop": "Tin nhắn",
+			"bell": "Chuông",
+			"happyBells": "Chuông vui",
+			"magicRing": "Chuông kỳ diệu",
+			"marimba": "Marimba",
+			"positive": "Tích cực"
+		}
+	},
+	"webPush": {
+		"prompt": {
+			"title": "Bật thông báo trên trình duyệt",
+			"body": "Nhận thông báo ngay khi ca được duyệt, có tin nhắn mới hoặc có việc phù hợp, kể cả khi bạn đã đóng tab.",
+			"enable": "Bật thông báo",
+			"later": "Để sau"
+		},
+		"title": "Thông báo trên trình duyệt",
+		"status": {
+			"unsupported": "Không hỗ trợ",
+			"off": "Bật",
+			"on": "Đã bật",
+			"denied": "Đã chặn"
+		},
+		"deniedHint": "Trình duyệt đang chặn thông báo. Hãy cho phép thông báo cho trang này trong cài đặt của trình duyệt."
+	},
+	"viewModeSelect": {
+		"title": "Bạn dùng JobFling để làm gì?",
+		"description": "Chọn mục đích của bạn. Điều này chỉ thiết lập màn hình chính.",
+		"worker": {
+			"title": "Tìm việc",
+			"description": "Xem ca làm gần bạn và ứng tuyển chỉ với một chạm."
+		},
+		"employer": {
+			"title": "Tuyển dụng",
+			"description": "Đăng việc, quản lý ca làm và duyệt ứng viên."
+		},
+		"hint": "Bạn có thể đổi bất cứ lúc nào trong trang cá nhân.",
+		"skip": "Bỏ qua",
+		"next": "Tiếp tục",
+		"start": "Bắt đầu",
+		"onboarding": {
+			"worker": {
+				"find": {
+					"title": "Việc làm theo ca, gần bạn",
+					"body": "Tìm ca làm quanh nơi bạn ở, biết trước giờ làm và tiền công, ứng tuyển chỉ với một chạm."
+				},
+				"schedule": {
+					"title": "Làm thêm hợp lịch của bạn",
+					"body": "Khai báo lịch rảnh và bật thông báo việc mới để được báo khi có ca phù hợp. Mọi ca đã nhận nằm gọn trong tab Lịch."
+				},
+				"safe": {
+					"title": "Biết mình làm cho ai",
+					"body": "Xem nhà tuyển dụng đã xác minh danh tính chưa và đọc đánh giá của người làm trước. Nhắn tin, gọi điện trong app mà không lộ số điện thoại."
+				},
+				"pay": {
+					"title": "Nhận lương nhanh, đúng người",
+					"body": "Lưu tài khoản ngân hàng một lần, nhà tuyển dụng quét mã VietQR là chuyển được. Lịch sử ca làm cho biết ca nào đã được trả."
+				}
+			},
+			"employer": {
+				"post": {
+					"title": "Đăng việc, thêm ca trong vài phút",
+					"body": "Mỗi ca có giờ, số người cần và tiền công rõ ràng. Ca lặp lại theo ngày, tuần hay tháng chỉ cần tạo một lần."
+				},
+				"people": {
+					"title": "Duyệt người, xếp ca một chỗ",
+					"body": "Xem hồ sơ, lịch sử làm việc và câu trả lời ứng tuyển, rồi duyệt từng người hoặc nhiều người cùng lúc."
+				},
+				"trust": {
+					"title": "Giữ những người làm tốt",
+					"body": "Ưu tiên người đã xác minh danh tính, đánh giá sau khi làm việc cùng nhau, và thêm người quen việc vào nhóm tự động duyệt."
+				},
+				"pay": {
+					"title": "Trả lương bằng VietQR",
+					"body": "Mã QR có sẵn tài khoản, số tiền và nội dung chuyển khoản của từng người. Tiền đi thẳng từ ngân hàng của bạn, JobFling không giữ tiền."
+				}
+			}
+		}
+	},
+	"shiftPendingWorker": {
+		"title": "Nhân sự chờ duyệt",
+		"tabs": {
+			"shift": "Ca này",
+			"job": "Công việc"
+		},
+		"approve": "Duyệt",
+		"reject": "Từ chối",
+		"selectAll": "Chọn tất cả {{count}}",
+		"selected": "Đã chọn {{count}}",
+		"emptyTitle": "Không có ai chờ duyệt",
+		"emptyTabDescription": "Không còn ai chờ quyết định ở đây. Những người khác trong ca đã được xử lý.",
+		"emptyShiftDescription": "Chưa có ai ứng tuyển ca này.",
+		"unavailable": "Không xem được danh sách",
+		"unavailableHint": "Ca làm có thể đã bị xoá, hoặc thuộc về nhà tuyển dụng khác."
+	},
+	"shiftEdit": {
+		"title": "Chỉnh sửa ca làm việc",
+		"description": "Sửa tên ca, số người cần, vị trí, yêu cầu duyệt và giờ khoá.",
+		"recurrenceNotice": "Đây là ca lặp lại. Thay đổi sẽ áp dụng theo lựa chọn của bạn.",
+		"shiftNotes": "Ghi chú ca (tuỳ chọn)",
+		"shiftNotesPlaceholder": "Việc cần làm, cần mang hoặc mặc gì, lưu ý cho người làm…",
+		"maxPaymentAmount": "Số tiền tối đa (tuỳ chọn)",
+		"maxPaymentAmountPlaceholder": "VD: 300.000",
+		"numberOfWorkers": "Số người cần",
+		"manageSlots": "Quản lý slot / suất",
+		"approvalRequired": "Yêu cầu duyệt",
+		"lockTime": "Khóa nhận ca",
+		"lockTimeHint": "Trước thời điểm này, người làm rời ca tự do và không bị ghi lại. Sau thời điểm này, họ vẫn rời ca được ngay nhưng việc rời ca được ghi lại và bạn sẽ được báo. Để trống thì lúc nào rời ca cũng được ghi lại.",
+		"totalCost": "Tổng chi phí ca này:",
+		"totalBreakdown": "{{workers}} người × {{amount}} đ",
+		"save": "Cập nhật",
+		"fixedTitle": "Giờ làm, tiền công và địa điểm",
+		"perPerson": "{{amount}} đ / người",
+		"fixedNotice": "Giờ làm, tiền công và địa điểm không sửa được sau khi tạo ca. Muốn đổi, hãy huỷ ca này rồi tạo ca mới.",
+		"cancelShift": "Huỷ ca này",
+		"cancelKeep": "Giữ ca",
+		"cancelTitle": "Huỷ ca làm này?",
+		"cancelDescription": "Ca sẽ bị huỷ và không khôi phục được.",
+		"cancelDescriptionWorkers": "{{count}} nhân sự đã nhận ca sẽ được báo là ca đã huỷ, kèm lý do nếu bạn ghi. Ca đã huỷ không khôi phục được.",
+		"cancelReason": "Lý do huỷ ca (tuỳ chọn)",
+		"cancelReasonPlaceholder": "VD: Quán tạm đóng cửa hôm đó vì sửa chữa. Xin lỗi các bạn!",
+		"isUrgent": "Ca gấp",
+		"isUrgentHint": "Cho ca cần người ngay: vẫn hiện trong tìm kiếm việc khi ca đã bắt đầu, cho đến khi kết thúc. Chỉ dành cho ca không lặp lại, sắp bắt đầu.",
+		"noPlace": "Chưa gắn địa điểm"
+	},
+	"workerFields": {
+		"title": "Trường tuỳ chỉnh",
+		"description": "Cột dữ liệu riêng của bạn cho nhân sự của công việc này.",
+		"privateNotice": "Nhân sự không nhìn thấy các trường này. Nội dung bạn nhập là ghi chú riêng và không thuộc phạm vi đồng ý chia sẻ CCCD.",
+		"add": "Thêm trường",
+		"delete": "Xoá",
+		"emptyTitle": "Chưa có trường tuỳ chỉnh",
+		"emptyDescription": "Thêm một trường cho những gì bạn cần theo dõi — mã nhân viên, cỡ áo, số tủ.",
+		"deleteTitle": "Xoá trường này?",
+		"deleteDescription": "\"{{name}}\" và toàn bộ giá trị của nhân sự cho trường này sẽ bị xoá. Không thể hoàn tác.",
+		"deleteLinkedDescription": "\"{{name}}\" đang liên kết với câu hỏi: {{questions}}. Xoá trường sẽ hủy liên kết khỏi các câu hỏi này, đồng thời xoá toàn bộ giá trị của nhân sự. Không thể hoàn tác.",
+		"untitledQuestion": "Câu hỏi chưa đặt tên",
+		"createTitle": "Trường mới",
+		"renameTitle": "Đổi tên trường",
+		"formDescription": "Tên này sẽ hiển thị bên cạnh mỗi nhân sự.",
+		"nameLabel": "Tên trường",
+		"namePlaceholder": "ví dụ: Mã nhân viên",
+		"typeLabel": "Kiểu dữ liệu",
+		"nameHint": "Giá trị được nhập cho từng nhân sự trong hồ sơ của họ."
+	},
+	"notifications": {
+		"title": "Thông báo",
+		"unread": "{{count}} chưa đọc",
+		"markAllRead": "Đánh dấu tất cả đã đọc",
+		"emptyTitle": "Chưa có thông báo",
+		"emptyDescription": "Các cập nhật về công việc và ca làm của bạn sẽ hiển thị ở đây.",
+		"loadFailed": "Không tải được thông báo.",
+		"retry": "Thử lại",
+		"detailNote": "Thông báo này không ghi lại nội dung liên quan, nên không thể mở từ đây.",
+		"goneTitle": "Không tìm thấy thông báo",
+		"goneDescription": "Thông báo có thể đã bị xoá, hoặc không thuộc về bạn.",
+		"globalTag": "Thông báo chung",
+		"openTarget": "Mở",
+		"openJob": "Xem công việc",
+		"openShift": "Xem ca làm",
+		"openWorkers": "Xem ứng viên",
+		"openSupport": "Xem yêu cầu hỗ trợ",
+		"openOrganization": "Xem nhóm quản lý",
+		"viewProfile": "Xem hồ sơ"
+	},
+	"organizations": {
+		"title": "Nhóm quản lý",
+		"personal": "Cá nhân",
+		"switcherDescription": "Bạn đang làm việc trên công việc của nhóm quản lý nào.",
+		"switcherHint": "Mở danh sách nhóm quản lý để chuyển đổi",
+		"switcherHintPending": "Mở danh sách nhóm quản lý để chuyển đổi. Bạn có lời mời đang chờ",
+		"invitations": "Lời mời"
+	},
+	"changePassword": {
+		"title": "Mật khẩu",
+		"headingChange": "Đổi mật khẩu",
+		"headingSet": "Tạo mật khẩu",
+		"subtitleChange": "Nhập mật khẩu hiện tại, sau đó chọn mật khẩu mới. Bạn vẫn đăng nhập trên thiết bị này và các thiết bị khác.",
+		"subtitleSet": "Bạn đăng nhập bằng {{providers}} nên không có mật khẩu để xác nhận. Chúng tôi sẽ gửi mã qua email. Việc tạo mật khẩu chỉ thêm cách đăng nhập bằng email cho chính tài khoản này, không tạo tài khoản mới.",
+		"currentPassword": "Mật khẩu hiện tại",
+		"currentPasswordPlaceholder": "Mật khẩu hiện tại của bạn",
+		"newPassword": "Mật khẩu mới",
+		"newPasswordPlaceholder": "Ít nhất {{min}} ký tự",
+		"confirmPassword": "Xác nhận mật khẩu mới",
+		"confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+		"codeGoesTo": "Mã sẽ được gửi tới",
+		"sendCode": "Gửi mã qua email",
+		"code": "Mã {{length}} chữ số",
+		"codeSent": "Đã gửi mã. Vui lòng kiểm tra email.",
+		"expiresIn": "Mã hết hạn sau {{time}}",
+		"codeExpired": "Mã đã hết hạn. Hãy gửi mã mới.",
+		"resend": "Gửi lại",
+		"resendIn": "Gửi lại sau {{seconds}}s",
+		"resendWarning": "Gửi mã mới sẽ làm mã trong email trước đó không còn dùng được.",
+		"submitChange": "Đổi mật khẩu",
+		"submitSet": "Tạo mật khẩu",
+		"providers": {
+			"credential": "email và mật khẩu",
+			"google": "Google",
+			"apple": "Apple"
+		},
+		"successTitle": "Đã cập nhật mật khẩu",
+		"successDescription": "Bây giờ bạn có thể đăng nhập bằng email và mật khẩu. Mọi thứ khác trong tài khoản không thay đổi.",
+		"done": "Xong",
+		"unavailableTitle": "Tài khoản chưa có email",
+		"unavailableDescription": "Để tạo mật khẩu cần có địa chỉ email để gửi mã, nhưng tài khoản này chưa có.",
+		"loadFailedTitle": "Không tải được",
+		"loadFailedDescription": "Hiện chưa kiểm tra được thiết lập mật khẩu của bạn.",
+		"retry": "Thử lại",
+		"errors": {
+			"currentPasswordRequired": "Vui lòng nhập mật khẩu hiện tại.",
+			"codeRequired": "Vui lòng nhập mã trong email.",
+			"passwordTooShort": "Dùng ít nhất {{min}} ký tự.",
+			"passwordsDontMatch": "Hai mật khẩu không khớp nhau.",
+			"invalidCurrentPassword": "Mật khẩu hiện tại không đúng.",
+			"invalidCode": "Mã không hợp lệ. Hãy kiểm tra email hoặc gửi mã mới.",
+			"tooManyAttempts": "Nhập sai mã quá nhiều lần. Hãy gửi mã mới để thử lại.",
+			"generic": "Đã xảy ra lỗi. Vui lòng thử lại."
+		}
+	},
+	"ads": {
+		"privacyOptions": "Cài đặt quyền riêng tư quảng cáo"
+	},
+	"shiftPayments": {
+		"title": "Thanh toán",
+		"totals": "Đã trả {{transferred}} / {{total}} · còn {{remaining}}",
+		"remaining": "Còn {{amount}}",
+		"settled": "Đã trả đủ",
+		"pay": "Trả",
+		"status": {
+			"unpaid": "Chưa trả",
+			"paid": "Đã trả"
+		},
+		"noBankAccountShort": "Chưa có tài khoản ngân hàng",
+		"noBankAccount": "Người này chưa thêm tài khoản ngân hàng nên không tạo được mã QR. Bạn vẫn có thể ghi nhận khoản đã trả bằng cách khác.",
+		"paySheetTitle": "Trả cho {{name}}",
+		"amountLabel": "Số tiền",
+		"bankLabel": "Ngân hàng",
+		"accountLabel": "Số tài khoản",
+		"copied": "Đã sao chép",
+		"recordDisclaimer": "Hãy chuyển tiền trong ứng dụng ngân hàng của bạn trước. Đây chỉ ghi nhận số tiền bạn đã chuyển — JobFling không chuyển tiền.",
+		"confirmTransferred": "Tôi đã chuyển",
+		"emptyTitle": "Chưa có ai để trả",
+		"emptyDescription": "Người lao động sẽ xuất hiện ở đây sau khi được duyệt vào ca này.",
+		"loadFailedTitle": "Không tải được thanh toán",
+		"loadFailedDescription": "Hiện chưa lấy được danh sách cần thanh toán.",
+		"retry": "Thử lại",
+		"errors": {
+			"amountRequired": "Vui lòng nhập số tiền bạn đã chuyển.",
+			"recordFailed": "Không ghi nhận được khoản này. Hãy kiểm tra danh sách trước khi thử lại — số tiền sẽ được cộng dồn."
+		},
+		"remainingLabel": "Còn phải trả",
+		"editPayment": "Sửa khoản đã trả",
+		"shiftDetail": "Chi tiết ca làm",
+		"saveAmount": "Lưu số tiền",
+		"workerConfirmedTitle": "{{name}} đã xác nhận nhận tiền",
+		"workerConfirmedBody": "{{amount}}đ · {{job}} — đã bỏ khỏi danh sách chờ thanh toán.",
+		"untitledJob": "Công việc chưa đặt tên",
+		"changeAmount": {
+			"titleRaise": "Tăng tiền công?",
+			"titleCut": "Giảm tiền công?",
+			"bodyRaise": "Tiền công của {{name}} sẽ tăng từ {{from}} lên {{to}} (+{{diff}}). {{name}} sẽ được báo về thay đổi này.",
+			"bodyCut": "Tiền công của {{name}} sẽ giảm từ {{from}} xuống {{to}} (-{{diff}}). Họ đã nhận ca với mức {{from}}, nên sẽ được báo về thay đổi này.",
+			"reasonLabel": "Lý do (tuỳ chọn)",
+			"reasonPlaceholder": "VD: Về sớm 1 tiếng / Thưởng thêm vì làm tốt",
+			"back": "Quay lại",
+			"confirm": "Xác nhận"
+		},
+		"bulk": {
+			"searchPlaceholder": "Tìm nhân viên...",
+			"selectAll": "Chọn tất cả",
+			"deselectAll": "Bỏ chọn",
+			"selected": "{{count}} người đã chọn",
+			"markPaid": "Đánh dấu đã trả",
+			"changeAmount": "Đổi số tiền",
+			"markPaidTitle": "Đánh dấu đã trả cho {{count}} người?",
+			"markPaidBody": "Tổng {{total}}. Ghi nhận rằng bạn đã chuyển khoản hoặc trả tiền mặt cho từng người theo số tiền họ đang được nhận.",
+			"markPaidSkipped": "{{count}} người chưa có số tiền nên sẽ được bỏ qua — hãy đặt số tiền cho họ trước.",
+			"changeAmountTitle": "Đổi số tiền cho {{count}} người",
+			"changeAmountBody": "Mỗi người sẽ nhận cùng một số tiền. Ai có số tiền tăng hoặc giảm sẽ được báo, kèm lý do nếu bạn ghi.",
+			"raised": "{{count}} người được tăng",
+			"cut": "{{count}} người bị giảm",
+			"done": "Đã cập nhật {{count}} người",
+			"failed": "{{count}} người chưa cập nhật được, hãy thử lại",
+			"noResults": "Không tìm thấy nhân viên",
+			"markAllPaid": "Đánh dấu đã trả tất cả ({{count}})"
+		}
+	},
+	"hiddenWorkers": {
+		"title": "Người lao động đã ẩn",
+		"filters": {
+			"all": "Tất cả",
+			"left": "Đã rời",
+			"denied": "Đã từ chối",
+			"kicked": "Đã cho nghỉ"
+		},
+		"approve": "Nhận lại",
+		"emptyTitle": "Chưa có ai bị ẩn",
+		"emptyDescription": "Người lao động sẽ xuất hiện ở đây sau khi họ rời ca, hoặc sau khi bạn từ chối hay cho nghỉ.",
+		"loadFailedTitle": "Không tải được",
+		"loadFailedDescription": "Hiện chưa lấy được danh sách đã ẩn.",
+		"retry": "Thử lại",
+		"tabs": {
+			"shift": "Ca làm",
+			"job": "Công việc"
+		},
+		"untitledJob": "Công việc chưa đặt tên"
+	},
+	"organizationInvitations": {
+		"title": "Lời mời",
+		"description": "Các nhóm quản lý đã mời bạn tham gia.",
+		"invitedBy": "{{name}} đã mời bạn",
+		"explainer": "Tham gia để đăng và quản lý công việc dưới tên nhóm quản lý này. Công việc bạn đăng cho nhóm sẽ ở lại với nhóm nếu bạn rời đi.",
+		"accept": "Tham gia",
+		"decline": "Từ chối",
+		"emptyTitle": "Chưa có lời mời",
+		"emptyDescription": "Khi có người mời bạn vào nhóm quản lý của họ, lời mời sẽ xuất hiện ở đây.",
+		"loadFailedTitle": "Không tải được",
+		"loadFailedDescription": "Hiện chưa lấy được danh sách lời mời.",
+		"retry": "Thử lại",
+		"declinedTitle": "Lời mời đã từ chối",
+		"declinedDescription": "Những lời mời bạn đã từ chối. Bạn vẫn có thể tham gia.",
+		"declinedShort": "Đã từ chối",
+		"declinedAt": "Đã từ chối lúc {{at}}",
+		"acceptAnyway": "Vẫn tham gia",
+		"emptyDeclinedTitle": "Chưa từ chối lời mời nào",
+		"emptyDeclinedDescription": "Lời mời bạn từ chối sẽ xuất hiện ở đây, phòng khi bạn đổi ý."
+	},
+	"support": {
+		"title": "Hỗ trợ",
+		"subtitle": "Các yêu cầu hỗ trợ bạn đã gửi",
+		"new": "Tạo yêu cầu",
+		"newTitle": "Gửi yêu cầu hỗ trợ",
+		"newSubtitle": "Mô tả vấn đề bạn gặp phải. Đội ngũ JobFling sẽ phản hồi trong ứng dụng và gửi thông báo cho bạn.",
+		"categoryLabel": "Chủ đề",
+		"subjectLabel": "Tiêu đề",
+		"subjectPlaceholder": "Tóm tắt ngắn gọn vấn đề",
+		"messageLabel": "Nội dung",
+		"messagePlaceholder": "Chuyện gì đã xảy ra? Bạn đang làm gì khi gặp lỗi?",
+		"submit": "Gửi yêu cầu",
+		"sent": "Đã gửi yêu cầu hỗ trợ",
+		"emptyTitle": "Chưa có yêu cầu nào",
+		"emptyDescription": "Gặp vấn đề với tài khoản, công việc hay thanh toán? Gửi yêu cầu để được hỗ trợ.",
+		"loadFailed": "Không tải được yêu cầu hỗ trợ",
+		"notFound": "Không tìm thấy yêu cầu này",
+		"retry": "Thử lại",
+		"replied": "Đã phản hồi",
+		"sentAt": "Gửi lúc {{date}}",
+		"yourMessage": "Nội dung bạn gửi",
+		"reply": "Phản hồi từ JobFling",
+		"waiting": "Chúng tôi đã nhận được yêu cầu và sẽ phản hồi sớm nhất có thể.",
+		"close": "Đóng yêu cầu",
+		"closeTitle": "Đóng yêu cầu này?",
+		"closeMessage": "Chỉ đóng khi bạn không còn cần hỗ trợ. Bạn có thể tạo yêu cầu mới bất cứ lúc nào.",
+		"closeConfirm": "Đóng",
+		"cancel": "Huỷ",
+		"category": {
+			"account": "Tài khoản",
+			"verification": "Xác minh",
+			"job": "Công việc",
+			"payment": "Thanh toán",
+			"bug": "Lỗi ứng dụng",
+			"other": "Khác"
+		},
+		"status": {
+			"open": "Đang chờ",
+			"in_progress": "Đang xử lý",
+			"resolved": "Đã giải quyết",
+			"closed": "Đã đóng"
+		},
+		"errors": {
+			"category": "Chọn một chủ đề",
+			"subject": "Nhập tiêu đề",
+			"message": "Nhập nội dung",
+			"tooMany": "Bạn đã gửi quá nhiều yêu cầu hôm nay. Vui lòng thử lại vào ngày mai.",
+			"failed": "Gửi không thành công. Vui lòng thử lại."
+		},
+		"openChat": "Nhắn tin với bộ phận hỗ trợ"
+	},
+	"suggestion": {
+		"title": "Góp ý cải thiện ứng dụng",
+		"subtitle": "Bạn muốn JobFling có thêm gì, hoặc chỗ nào dùng chưa thuận tiện? Kể cho chúng tôi nghe.",
+		"placeholder": "Ví dụ: cho phép lọc công việc theo khoảng cách từ nhà",
+		"submit": "Gửi góp ý",
+		"note": "Góp ý được gửi kèm tài khoản của bạn để chúng tôi hỏi lại khi cần."
+	},
+	"jobShare": {
+		"inviteTitle": "Lời mời xem tin tuyển dụng",
+		"untitled": "Tin tuyển dụng chưa đặt tiêu đề",
+		"invitedBy": "Người mời: {{name}}",
+		"viewJob": "Xem công việc",
+		"invalidTitle": "Liên kết không còn hiệu lực",
+		"invalidDescription": "Liên kết chia sẻ này không tồn tại hoặc đã hết hạn. Hãy nhờ người gửi chia sẻ lại.",
+		"failedTitle": "Không tải được liên kết",
+		"failedDescription": "Vui lòng kiểm tra kết nối mạng rồi thử lại.",
+		"retry": "Thử lại",
+		"goHome": "Về trang chủ"
+	},
+	"downloadPrompt": {
+		"title": "Trải nghiệm JobFling trọn vẹn hơn",
+		"subtitle": "Tải ứng dụng miễn phí để không bỏ lỡ công việc nào.",
+		"benefits": {
+			"notifications": {
+				"title": "Thông báo tức thì",
+				"body": "Biết ngay khi được duyệt ca, có tin nhắn mới hay có việc hợp với bạn."
+			},
+			"calls": {
+				"title": "Gọi điện trong ứng dụng",
+				"body": "Trao đổi trực tiếp với nhà tuyển dụng, không cần lưu số điện thoại."
+			},
+			"reminders": {
+				"title": "Nhắc lịch ca làm",
+				"body": "Nhận lời nhắc trước giờ làm để không bao giờ trễ ca."
+			},
+			"map": {
+				"title": "Bản đồ việc làm gần bạn",
+				"body": "Xem công việc quanh vị trí của bạn ngay trên bản đồ."
+			},
+			"faster": {
+				"title": "Nhanh và tiện hơn",
+				"body": "Mở một chạm từ màn hình chính, luôn giữ đăng nhập."
+			}
+		},
+		"appStoreCaption": "Tải trên",
+		"playStoreCaption": "Tải trên",
+		"continueOnWeb": "Tiếp tục dùng bản web",
+		"later": "Để sau",
+		"profileRow": "Tải JobFling"
+	},
+	"shiftReconfirming": {
+		"title": "Chờ xác nhận lại",
+		"description": "Ca đã thay đổi nên những người này phải đồng ý mới tiếp tục nhận ca. Đồng ý xong họ vào thẳng danh sách đã xác nhận.",
+		"emptyTitle": "Không còn ai chờ",
+		"emptyDescription": "Mọi người trong ca đều đã trả lời thay đổi này.",
+		"wasApproved": "Trước đó: đã được duyệt",
+		"wasConfirmed": "Trước đó: đã xác nhận"
+	},
+	"creditTopup": {
+		"profileRow": "Nạp credit",
+		"title": "Nạp credit",
+		"balance": "Số dư hiện tại",
+		"credits": "{{amount}} credit",
+		"amountLabel": "Số tiền muốn nạp",
+		"amountPlaceholder": "Nhập số tiền",
+		"amountHint": "1đ chuyển khoản = 1 credit. Để trống thì nhập số tiền trong ứng dụng ngân hàng.",
+		"scanHint": "Quét mã bằng ứng dụng ngân hàng",
+		"bank": "Ngân hàng",
+		"accountNumber": "Số tài khoản",
+		"accountName": "Chủ tài khoản",
+		"content": "Nội dung chuyển khoản",
+		"copied": "Đã sao chép",
+		"contentWarning": "Giữ nguyên nội dung chuyển khoản. Hệ thống dựa vào đó để biết khoản tiền là của bạn — sửa hoặc xoá thì credit sẽ không được cộng.",
+		"autoCredit": "Credit được cộng tự động sau khi chuyển khoản thành công, thường trong vài phút, và bạn sẽ nhận được thông báo. Kéo xuống để cập nhật số dư.",
+		"unavailable": "Chức năng nạp credit hiện chưa có trên thiết bị này.",
+		"bannerTitle": "Nạp credit thành công",
+		"bannerBody": "+{{amount}} credit · Số dư {{balance}} credit"
+	},
+	"shiftHistory": {
+		"title": "Lịch sử ca làm",
+		"from": "Từ ngày",
+		"to": "Đến ngày",
+		"anyDate": "Bất kỳ",
+		"clearDates": "Xoá khoảng ngày",
+		"filters": {
+			"all": "Tất cả",
+			"unpaid": "Chưa thanh toán",
+			"paid": "Đã thanh toán"
+		},
+		"status": {
+			"unpaid": "Chưa thanh toán",
+			"paid": "Đã thanh toán",
+			"cancelled": "Đã huỷ"
+		},
+		"untitledJob": "Công việc chưa đặt tên",
+		"confirmHint": "Đã nhận tiền mặt hoặc chuyển khoản?",
+		"confirmButton": "Tôi đã nhận tiền",
+		"confirming": "Đang xác nhận…",
+		"confirmTitle": "Xác nhận đã nhận tiền?",
+		"confirmDescription": "Bạn xác nhận đã nhận {{amount}} cho ca {{job}}. Ca này sẽ được đánh dấu đã thanh toán và nhà tuyển dụng sẽ không trả lại lần nữa. Không thể hoàn tác.",
+		"confirmedToast": "Đã xác nhận nhận tiền",
+		"emptyTitle": "Chưa có ca nào",
+		"emptyDescription": "Các ca đã hoàn thành phù hợp với bộ lọc sẽ hiện ở đây.",
+		"loadFailed": "Không tải được lịch sử ca làm.",
+		"retry": "Thử lại"
+	},
+	"bankAccounts": {
+		"title": "Tài khoản ngân hàng",
+		"defaultBadge": "Mặc định",
+		"defaultHint": "Nhà tuyển dụng chuyển lương vào tài khoản mặc định (★). Bấm ngôi sao để đổi tài khoản mặc định.",
+		"unknownBank": "Ngân hàng không xác định",
+		"emptyTitle": "Chưa có tài khoản ngân hàng",
+		"emptySub": "Bấm nút + để thêm tài khoản nhận lương",
+		"removeTitle": "Xoá tài khoản ngân hàng",
+		"removeDescription": "Xoá tài khoản {{bank}} có đuôi {{last4}}?",
+		"thisAccount": "này",
+		"remove": "Xoá",
+		"cancel": "Huỷ",
+		"addTitle": "Thêm tài khoản ngân hàng",
+		"editTitle": "Sửa tài khoản ngân hàng",
+		"bank": "Ngân hàng",
+		"selectBank": "Chọn ngân hàng",
+		"accountNumber": "Số tài khoản",
+		"accountNumberPlaceholder": "VD: 0123456789",
+		"add": "Thêm tài khoản",
+		"save": "Lưu thay đổi",
+		"genericError": "Đã xảy ra lỗi. Vui lòng thử lại.",
+		"selectBankTitle": "Chọn ngân hàng",
+		"searchPlaceholder": "Tìm theo tên ngân hàng hoặc mã BIN…",
+		"noBankMatch": "Không có ngân hàng nào khớp \"{{query}}\""
+	},
+	"locationRadius": {
+		"title": "Bán kính tìm việc",
+		"subtitle": "Chỉ hiện việc trong phạm vi này quanh vị trí bạn chọn.",
+		"radius": "Bán kính (km)",
+		"pickOnMap": "Chọn vị trí trên bản đồ",
+		"changeOnMap": "Đổi vị trí trên bản đồ",
+		"mapTitle": "Chọn vị trí",
+		"next": "Tiếp tục",
+		"apply": "Áp dụng",
+		"clear": "Xóa bộ lọc"
+	},
+	"jobAiAssistant": {
+		"screenTitle": "Trợ lý AI đăng việc",
+		"entryTitle": "Đăng việc nhanh bằng AI",
+		"entrySubtitle": "Dán tin tuyển dụng, ảnh hay file PDF, Flingo sắp xếp thành việc và ca làm.",
+		"title": "Đưa hết thông tin cho Flingo",
+		"subtitle": "Dán tin tuyển dụng từ Zalo, Facebook, thêm ảnh lịch ca hay file mô tả. Flingo sẽ sắp xếp thành việc làm và các ca để bạn xem lại trước khi đăng.",
+		"contentSection": "Nội dung",
+		"contentPlaceholder": "Ví dụ:\nTuyển phục vụ tiệc cưới T6, T7, CN\n📍 CN1: 333 Nguyễn Văn Luông, Quận 6\n• 09h00-22h00: 360-400k\n• 17h00-22h15: 170-180k\nLiên hệ 0901 234 567",
+		"filesSection": "Ảnh & tệp",
+		"filesHint": "Ảnh lịch ca, ảnh nơi làm việc, file PDF mô tả công việc.",
+		"addImages": "Thêm ảnh",
+		"addPdf": "Thêm PDF",
+		"removeFile": "Xoá tệp",
+		"pickerUnavailable": "Bản ứng dụng này chưa chọn được file PDF. Hãy cập nhật ứng dụng.",
+		"tipsTitle": "Có càng nhiều, bản nháp càng đúng",
+		"tipTitle": "Tên công việc",
+		"tipPlace": "Địa chỉ làm việc",
+		"tipTime": "Ngày và giờ ca",
+		"tipPay": "Mức lương",
+		"tipPeople": "Số người cần",
+		"privacyNote": "Chưa có gì được đăng. Bạn xem lại và sửa bản nháp trước khi tạo việc.",
+		"analyze": "Phân tích bằng AI",
+		"analyzingTitle": "Flingo đang sắp xếp…",
+		"stepRead": "Đọc nội dung và tệp bạn gửi",
+		"stepPlaces": "Tìm địa điểm làm việc",
+		"stepShifts": "Tách giờ ca, lương và số người",
+		"stepDraft": "Soạn bản nháp việc làm",
+		"analyzeFailed": "Không phân tích được. Hãy thử lại.",
+		"reviewTitle": "Bản nháp đã sẵn sàng",
+		"reviewSubtitle": "Kiểm tra và sửa lại nếu cần. Việc làm chỉ được tạo khi bạn bấm nút bên dưới.",
+		"checkTitle": "Cần bạn kiểm tra",
+		"jobSection": "Việc làm",
+		"jobTitle": "Tiêu đề",
+		"jobDescription": "Mô tả",
+		"contactNumber": "Số điện thoại liên hệ",
+		"contactNumberEmpty": "Không có",
+		"placesSection": "Địa điểm ({{count}})",
+		"noPlaces": "Chưa có địa điểm. Bạn có thể thêm sau khi tạo việc.",
+		"placeSaved": "Đã lưu",
+		"placeNew": "Mới",
+		"placeNotOnMap": "Chưa tìm được trên bản đồ",
+		"placeName": "Tên địa điểm",
+		"placeAddress": "Địa chỉ",
+		"removePlace": "Bỏ địa điểm này",
+		"pickOnMap": "Chọn vị trí trên bản đồ",
+		"changeOnMap": "Đổi vị trí trên bản đồ",
+		"addSavedPlace": "Thêm địa điểm đã lưu",
+		"noSavedPlaces": "Không còn địa điểm đã lưu nào để thêm.",
+		"savedPlaceLocked": "Địa điểm đã lưu của bạn. Muốn sửa thì vào mục Địa điểm.",
+		"shiftsSection": "Ca làm ({{count}})",
+		"noShifts": "Chưa có ca làm. Bạn có thể thêm ca sau khi tạo việc.",
+		"shiftsNote": "Ca làm có thể chỉnh chi tiết hơn (lặp lại, ghi chú) sau khi tạo việc.",
+		"payUnknown": "Chưa rõ lương",
+		"startsOn": "Từ {{date}}",
+		"unlimitedWorkers": "Không giới hạn số người",
+		"workers": "{{count}} người",
+		"allPlaces": "Tất cả địa điểm",
+		"removeShift": "Bỏ ca này",
+		"imagesSection": "Ảnh việc làm",
+		"imagesHint": "Chọn ảnh dùng cho tin tuyển dụng.",
+		"editInput": "Sửa nội dung",
+		"createJob": "Tạo việc làm",
+		"createWithShifts": "Tạo việc làm & {{count}} ca",
+		"createFailed": "Không tạo được việc làm. Hãy thử lại.",
+		"rateLimited": "Bạn đã dùng trợ lý AI nhiều lần trong giờ qua. Hãy thử lại sau.",
+		"notSetUp": "Trợ lý AI chưa được bật. Hãy liên hệ JobFling.",
+		"filesTooLarge": "Tệp quá lớn. Mỗi tệp tối đa 10 MB, tổng cộng 15 MB.",
+		"aiBusy": "AI đang quá tải. Hãy thử lại sau ít phút.",
+		"tookTooLong": "Chờ AI quá lâu nên kết nối bị ngắt. Hãy thử lại.",
+		"created": "Đã tạo việc làm",
+		"placesSkipped": "{{count}} địa điểm chưa tìm được trên bản đồ nên chưa được thêm. Hãy thêm trong trang việc làm."
+	}
+}
