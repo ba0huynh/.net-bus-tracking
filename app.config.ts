@@ -54,6 +54,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		"expo-image",
 		"expo-web-browser",
 		"@maplibre/maplibre-react-native",
+		// Turns BuildConfig on for library modules; MapLibre needs it.
+		"./withLibraryBuildConfig",
 		[
 			"expo-location",
 			{
