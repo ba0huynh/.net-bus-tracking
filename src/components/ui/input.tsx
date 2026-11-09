@@ -355,3 +355,5 @@ const styles = StyleSheet.create({
 });
 
 export { Input };
+
+export default Input;

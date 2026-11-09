@@ -81,3 +81,10 @@ export const noShadow: ShadowStyle =
 	Platform.OS === "web"
 		? { boxShadow: "none" }
 		: { shadowOpacity: 0, elevation: 0 };
+
+/** Ready-made elevations for floating UI on top of the map and in lists. */
+export const shadows = {
+	sm: shadow({ offsetY: 1, blur: 4, opacity: 0.12, elevation: 2 }),
+	md: shadow({ offsetY: 3, blur: 10, opacity: 0.16, elevation: 5 }),
+	lg: shadow({ offsetY: 6, blur: 18, opacity: 0.18, elevation: 10 }),
+};
