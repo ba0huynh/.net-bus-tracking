@@ -79,5 +79,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 	},
 	extra: {
 		router: {},
+		eas: {
+			projectId: "5e6b7483-522d-46e9-bf9a-a08b7a9dca9e",
+		},
 	},
 });
