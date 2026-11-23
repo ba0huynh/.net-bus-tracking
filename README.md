@@ -16,15 +16,12 @@ The admin side is built by a separate team and is not part of this app.
 
 ```bash
 npm install
-cp .env.example .env      # mock API is on by default
 npm run web               # browser
 npx expo run:android      # or run:ios — a development build (MapLibre is native, Expo Go won't work)
 ```
 
-With `EXPO_PUBLIC_USE_MOCK_API=true` every request is answered by an in-app
-mock backend ([src/api/mock](src/api/mock)): three routes in Ho Chi Minh City,
-buses moving along them, and a sign-in that gives an account with the Passenger and Driver roles. Set it to `false` and `EXPO_PUBLIC_API_URL` to your backend to use the
-real API. Restart `expo start` after changing `.env`.
+Set `EXPO_PUBLIC_API_URL` in `.env` to your .NET backend and restart
+`expo start` after changing `.env`.
 
 ```bash
 npm run typecheck   # tsc --noEmit
@@ -46,8 +43,8 @@ The APK is written to `android/app/build/outputs/apk/release/app-release.apk`
 
 - **Needs** the Android SDK (`ANDROID_HOME`) and JDK 17. The first build takes
   10–20 minutes; later ones are much faster.
-- **`.env` is baked in.** `EXPO_PUBLIC_USE_MOCK_API` and `EXPO_PUBLIC_API_URL` are
-  read at build time, so edit `.env` *before* building. Use an API address the
+- **`.env` is baked in.** `EXPO_PUBLIC_API_URL` is read at build time, so edit
+  `.env` *before* building. Use an API address the
   phone can reach (not `localhost`).
 - **Signing:** the release APK uses Expo's default debug key: fine for
   installing yourself, not for the Play Store.

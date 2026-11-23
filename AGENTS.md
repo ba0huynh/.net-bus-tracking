@@ -14,7 +14,6 @@ src/
 │   ├── endpoints/       # one object per API module (identityApi, networkApi, …)
 │   ├── query-keys.ts    # all TanStack Query keys (qk.*)
 │   ├── queries/         # hooks: public, passenger, driver
-│   └── mock/            # in-app mock backend (EXPO_PUBLIC_USE_MOCK_API=true)
 ├── app/                 # Expo Router routes — thin files that render a view
 │   ├── (passenger)/     # tabs: map, routes, alerts, saved, account
 │   ├── driver/(tabs)/   # tabs: current trip, assignments, history, incidents, account

@@ -2,7 +2,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
-import env from "@/../env";
 import { clearCsrfToken, isUnauthorized, onUnauthorized } from "@/api/client";
 import { identityApi } from "@/api/endpoints/identity";
 import { PRIVATE_KEYS, qk } from "@/api/query-keys";
@@ -84,16 +83,8 @@ export function installSessionHandlers() {
  *   shared with the app's own requests, so the backend has to hand the
  *   session back to the app (e.g. a one-time code on the callback URL). The
  *   doc still marks this flow as "to be decided".
- * - Mock API: signs in straight away as a user with every role.
  */
 export async function signIn(): Promise<boolean> {
-	if (env.USE_MOCK_API) {
-		const { setMockSignedIn } = await import("@/api/mock/mock-server");
-		await setMockSignedIn(true);
-		await queryClient.invalidateQueries({ queryKey: qk.me });
-		return true;
-	}
-
 	if (Platform.OS === "web") {
 		const returnUrl = `${window.location.origin}/${CALLBACK_PATH}`;
 		window.location.assign(identityApi.googleStartUrl(returnUrl));
@@ -112,12 +103,7 @@ export async function signIn(): Promise<boolean> {
 /** POST /auth/logout, then forget everything private on this device. */
 export async function signOut() {
 	try {
-		if (env.USE_MOCK_API) {
-			const { setMockSignedIn } = await import("@/api/mock/mock-server");
-			await setMockSignedIn(false);
-		} else {
-			await identityApi.logout();
-		}
+		await identityApi.logout();
 	} catch {
 		// Already signed out on the server: still sign out here.
 	}

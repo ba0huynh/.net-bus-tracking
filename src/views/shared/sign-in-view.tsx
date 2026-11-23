@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import env from "@/../env";
 import { errorMessage } from "@/api/client";
 import Button from "@/components/ui/button";
 import Text from "@/components/ui/text";
@@ -70,11 +69,6 @@ export default function SignInView() {
 					onPress={start}
 					style={{ alignSelf: "stretch" }}
 				/>
-				{env.USE_MOCK_API ? (
-					<Text variant="caption" style={styles.text}>
-						{t("auth.mockHint")}
-					</Text>
-				) : null}
 				<Text variant="caption" style={styles.text}>
 					{t("auth.guestHint")}
 				</Text>

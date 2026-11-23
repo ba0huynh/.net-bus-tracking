@@ -60,7 +60,6 @@
 		"welcome": "Theo dõi xe buýt theo thời gian thực, xem giờ xe đến trạm và nhận thông báo về tuyến bạn hay đi.",
 		"continueWithGoogle": "Tiếp tục với Google",
 		"guestHint": "Bạn vẫn có thể xem bản đồ, tuyến và trạm mà không cần đăng nhập.",
-		"mockHint": "Đang dùng máy chủ giả lập: đăng nhập ngay với tài khoản có đủ 3 vai trò.",
 		"signInFailed": "Đăng nhập không thành công",
 		"signInRequired": "Cần đăng nhập",
 		"signInRequiredHint": "Đăng nhập để dùng tính năng này.",
@@ -76,7 +75,6 @@
 		"signOut": "Đăng xuất",
 		"notifications": "Thông báo",
 		"notificationsHint": "Nhận thông báo về tuyến và trạm bạn theo dõi.",
-		"mockNotice": "Đang chạy với máy chủ giả lập (EXPO_PUBLIC_USE_MOCK_API=true). Dữ liệu chỉ để thử nghiệm.",
 		"server": "Máy chủ: {{url}}"
 	},
 	"roles": {

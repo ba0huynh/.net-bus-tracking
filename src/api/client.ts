@@ -10,9 +10,6 @@ import type { ProblemDetails } from "./types";
  *   GET /auth/csrf and kept until sign-out or a refusal;
  * - commands the doc marks with `Idempotency-Key` get one per call;
  * - errors come back as `application/problem+json` and are thrown as ApiError.
- *
- * With EXPO_PUBLIC_USE_MOCK_API=true the same requests are answered by the
- * in-app mock backend instead of the network (see ./mock).
  */
 
 const REQUEST_TIMEOUT_MS = 20_000;
@@ -151,13 +148,7 @@ async function toProblem(response: Response): Promise<ProblemDetails> {
 	return fallback;
 }
 
-let mockFetch: typeof fetch | null = null;
 async function transport(url: string, init: RequestInit): Promise<Response> {
-	if (env.USE_MOCK_API) {
-		// Loaded on first use so a real build never parses the mock data.
-		mockFetch ??= (await import("./mock/mock-server")).mockFetch;
-		return mockFetch(url, init);
-	}
 	return fetch(url, init);
 }
 

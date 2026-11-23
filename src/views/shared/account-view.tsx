@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { FlaskConical, LogIn, LogOut } from "lucide-react-native";
+import { LogIn, LogOut } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import env from "@/../env";
@@ -10,8 +10,8 @@ import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import Text from "@/components/ui/text";
-import { useTheme } from "@/hooks/contexts/theme.context";
 import { signOut, useSession, useUpdateMe } from "@/features/auth/session";
+import { useTheme } from "@/hooks/contexts/theme.context";
 
 /**
  * The account tab, the same on every side: who is signed in, the
@@ -78,15 +78,6 @@ export default function AccountView() {
 				</Card>
 			) : null}
 
-			{env.USE_MOCK_API ? (
-				<Card style={styles.mock}>
-					<FlaskConical size={18} color={colors.warning} />
-					<Text variant="muted" style={{ flex: 1, fontSize: 13 }}>
-						{t("account.mockNotice")}
-					</Text>
-				</Card>
-			) : null}
-
 			{isSignedIn ? (
 				<Button
 					variant="outline"
@@ -104,7 +95,7 @@ export default function AccountView() {
 			)}
 			<Text variant="caption" style={{ textAlign: "center" }}>
 				{t("account.server", {
-					url: env.USE_MOCK_API ? "mock" : env.API_URL || "—",
+					url: env.API_URL || "—",
 				})}
 			</Text>
 		</Screen>
@@ -125,5 +116,4 @@ const styles = StyleSheet.create({
 	roles: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
 	section: { fontSize: 16, fontWeight: "800" },
 	row: { flexDirection: "row", alignItems: "center", gap: 12 },
-	mock: { flexDirection: "row", alignItems: "center", gap: 10 },
 });

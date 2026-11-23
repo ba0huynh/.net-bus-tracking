@@ -26,8 +26,6 @@ import { queryClient } from "@/features/query/query-client";
  * screen reading the same query sees the bus move without a refetch. REST
  * polling stays on underneath as the fallback, and after a reconnect the doc
  * says to subscribe again and re-read the REST snapshot — both done here.
- *
- * Off with the mock API: the mock moves its buses through REST polling.
  */
 
 const HUB_PATH = "/hubs/tracking";
@@ -141,7 +139,7 @@ function build(): HubConnection {
 }
 
 async function ensureStarted(): Promise<HubConnection | null> {
-	if (env.USE_MOCK_API || !env.API_URL) return null;
+	if (!env.API_URL) return null;
 	connection ??= build();
 	if (connection.state === HubConnectionState.Connected) return connection;
 	if (connection.state === HubConnectionState.Disconnected) {
