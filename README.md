@@ -32,6 +32,40 @@ npm run check       # biome lint + format
 npm run export:web  # static web build in dist/ (see Dockerfile + nginx.conf)
 ```
 
+## Build an Android APK (local, no EAS)
+
+```bash
+npm run build:apk              # arm64 phones only: fastest, smallest
+npm run build:apk -- --all     # all CPU types (emulators, older phones)
+npm run build:apk -- --clean   # regenerate the android/ folder first
+```
+
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`
+(the script prints the path). Copy it to the phone and install it, or run
+`adb install -r <path>` with the phone connected.
+
+- **Needs** the Android SDK (`ANDROID_HOME`) and JDK 17. The first build takes
+  10–20 minutes; later ones are much faster.
+- **`.env` is baked in.** `EXPO_PUBLIC_USE_MOCK_API` and `EXPO_PUBLIC_API_URL` are
+  read at build time, so edit `.env` *before* building. Use an API address the
+  phone can reach (not `localhost`).
+- **Signing:** the release APK uses Expo's default debug key: fine for
+  installing yourself, not for the Play Store.
+- **Windows only: long paths.** The native C++ build creates paths over 260
+  characters and fails with `ninja: error: mkdir(...): No such file or directory`.
+  Fix once:
+  1. In an Administrator PowerShell:
+     `Set-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1`,
+     then sign out and back in.
+  2. The Android SDK's CMake 3.22.1 ships `ninja` 1.10.2, which ignores long
+     paths. Copy `%LOCALAPPDATA%\Android\Sdk\cmake\3.31.6\bin\ninja.exe` (ninja
+     1.12+) over `...\cmake\3.22.1\bin\ninja.exe` (keep a backup). Install
+     CMake 3.31.6 from Android Studio → SDK Manager → SDK Tools if it is missing.
+- **MapLibre + Gradle:** `withLibraryBuildConfig.js` (listed in `app.config.ts`)
+  turns on `BuildConfig` for library modules; without it the build stops with
+  "defaultConfig contains custom BuildConfig fields". `android/` is generated
+  and git-ignored, so keep the fix in that plugin.
+
 ## Stack
 
 - **Expo SDK 58 / React Native 0.88 / Expo Router** — file-based routes in `src/app`
