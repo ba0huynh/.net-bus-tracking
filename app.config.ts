@@ -31,7 +31,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		package: "com.bustracking.app",
 		softwareKeyboardLayoutMode: "pan",
 		adaptiveIcon: {
-			backgroundColor: "#0A5BD3",
+			backgroundColor: "#005AC8",
 			foregroundImage: "./assets/icons/android-adaptive.png",
 			monochromeImage: "./assets/icons/android-adaptive.png",
 		},
