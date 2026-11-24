@@ -7,11 +7,12 @@ import { identityApi } from "@/api/endpoints/identity";
 import { PRIVATE_KEYS, qk } from "@/api/query-keys";
 import type { UpdateMeRequest, User } from "@/api/types";
 import { queryClient } from "@/features/query/query-client";
+import i18n from "@/i18n";
 import { hasPermission, hasRole } from "./permissions";
 
 WebBrowser.maybeCompleteAuthSession();
 
-/** Where the backend sends the browser back to after Google sign-in. */
+/** The app's native deep link after Google sign-in. */
 const CALLBACK_PATH = "auth/callback";
 
 async function readMe(): Promise<User | null> {
@@ -75,9 +76,7 @@ export function installSessionHandlers() {
 /**
  * Starts Google sign-in (GET /auth/google/start).
  *
- * - Web: the whole page goes to the backend and comes back to /auth/callback
- *   with the session cookie set. Needs the API on the same site, or CORS with
- *   credentials and a SameSite=None cookie.
+ * - Web: the same-origin backend sets the session cookie and redirects to `/`.
  * - iOS / Android: opens an auth browser session that returns to
  *   bustracking://auth/callback. NOTE: a cookie set inside that browser is not
  *   shared with the app's own requests, so the backend has to hand the
@@ -86,8 +85,14 @@ export function installSessionHandlers() {
  */
 export async function signIn(): Promise<boolean> {
 	if (Platform.OS === "web") {
-		const returnUrl = `${window.location.origin}/${CALLBACK_PATH}`;
-		window.location.assign(identityApi.googleStartUrl(returnUrl));
+		const startUrl = new URL(
+			identityApi.googleStartUrl("/"),
+			window.location.href,
+		);
+		if (startUrl.origin !== window.location.origin) {
+			throw new Error(i18n.t("auth.sameOriginRequired"));
+		}
+		window.location.assign(startUrl.href);
 		return false;
 	}
 

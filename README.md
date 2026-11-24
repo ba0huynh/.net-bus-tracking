@@ -29,6 +29,27 @@ npm run check       # biome lint + format
 npm run export:web  # static web build in dist/ (see Dockerfile + nginx.conf)
 ```
 
+### Google sign-in on web
+
+Web sign-in uses the API's session cookie and returns to `/` on the same
+origin. For a local sign-in build, run this from the `app` directory in
+PowerShell with the API's local database and Google credentials configured:
+
+```powershell
+$env:EXPO_PUBLIC_API_URL = 'https://localhost:7100'
+npm run export:web
+$env:WebApp__Root = (Resolve-Path ./dist).Path
+dotnet dev-certs https --trust
+dotnet run --project ../api/backend/src/BusTracking.Api --launch-profile https
+```
+
+Open `https://localhost:7100`. The Google OAuth client must have
+`https://localhost:7100/auth/google/callback` registered as an authorized
+redirect URI. For a hosted build, leave `EXPO_PUBLIC_API_URL` empty and serve
+the web app and API from one HTTPS origin. If using a reverse proxy, route
+`/auth/*`, `/api/*`, and `/hubs/*` to the API and the remaining paths to the
+web app. Register that origin's `/auth/google/callback` with Google.
+
 ## Build an Android APK (local, no EAS)
 
 ```bash
@@ -78,7 +99,6 @@ The APK is written to `android/app/build/outputs/apk/release/app-release.apk`
 These are marked "cần chốt" / "API đề xuất" in the doc; the app has one place to change for each:
 
 - **Sign-in on iOS/Android.** Google sign-in runs in the backend (`/auth/google/start`) and sets a cookie. On web that cookie is used directly. On a phone the sign-in browser's cookie is *not* shared with the app, so the backend needs a mobile hand-off (e.g. a one-time code on the `bustracking://auth/callback` redirect). See `signIn()` in [src/features/auth/session.ts](src/features/auth/session.ts).
-- **Web on another domain** needs CORS with credentials and a `SameSite=None; Secure` session cookie.
 - **CSRF header name** — `X-CSRF-TOKEN`, in [src/api/client.ts](src/api/client.ts).
 - **SignalR method arguments** — sent as objects (`{ routeId }`), in [src/features/realtime/tracking-hub.ts](src/features/realtime/tracking-hub.ts).
 - **Notification channel** — only `InApp` exists, so there is no push setup yet.

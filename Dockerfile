@@ -9,7 +9,7 @@
 # The EXPO_PUBLIC_* values are inlined into the JavaScript at export time, so
 # they must be passed as build args (--build-arg), not runtime env vars.
 #
-#   docker build --build-arg EXPO_PUBLIC_API_URL=https://api.example.com -t bus-web .
+#   docker build -t bus-web .
 
 # ---------------------------------------------------------------------------
 # Build
@@ -26,7 +26,7 @@ RUN npm ci --no-audit --no-fund
 
 COPY . .
 
-# Where the app sends its API calls. Required unless the mock API is used.
+# Leave empty when the web app and API are routed through one public origin.
 ARG EXPO_PUBLIC_API_URL=""
 # "true" builds a demo that answers from the in-app mock backend.
 ARG EXPO_PUBLIC_USE_MOCK_API="false"
@@ -37,10 +37,6 @@ ENV EXPO_PUBLIC_API_URL=$EXPO_PUBLIC_API_URL \
     EXPO_PUBLIC_NODE_ENV=$EXPO_PUBLIC_NODE_ENV \
     EXPO_NO_TELEMETRY=1 \
     CI=1
-
-# Fail the build rather than ship an app that cannot reach its API.
-RUN test -n "$EXPO_PUBLIC_API_URL" -o "$EXPO_PUBLIC_USE_MOCK_API" = "true" \
-    || (echo "EXPO_PUBLIC_API_URL is not set: pass it with --build-arg." && exit 1)
 
 # One Metro worker keeps peak memory low on small build machines.
 RUN npx expo export --platform web --clear --max-workers 1
