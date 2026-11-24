@@ -31,8 +31,9 @@ npm run export:web  # static web build in dist/ (see Dockerfile + nginx.conf)
 
 ### Google sign-in on web
 
-Web sign-in uses the API's session cookie and returns to `/` on the same
-origin. For a local sign-in build, run this from the `app` directory in
+Web sign-in opens Google through the API in the current tab. The API sets
+its session cookie and redirects to the web app. For a local sign-in build,
+run this from the `app` directory in
 PowerShell with the API's local database and Google credentials configured:
 
 ```powershell
@@ -45,10 +46,24 @@ dotnet run --project ../api/backend/src/BusTracking.Api --launch-profile https
 
 Open `https://localhost:7100`. The Google OAuth client must have
 `https://localhost:7100/auth/google/callback` registered as an authorized
-redirect URI. For a hosted build, leave `EXPO_PUBLIC_API_URL` empty and serve
-the web app and API from one HTTPS origin. If using a reverse proxy, route
-`/auth/*`, `/api/*`, and `/hubs/*` to the API and the remaining paths to the
-web app. Register that origin's `/auth/google/callback` with Google.
+redirect URI.
+
+For the separate production hosts, build the web app with
+`EXPO_PUBLIC_API_URL=https://busapi.jobfling.com`. Set these variables on
+the API service:
+
+```dotenv
+WebApp__Origin=https://net-bus.jobfling.com
+GOOGLE_REDIRECT_URI=https://busapi.jobfling.com/auth/google/callback
+```
+
+Add that exact callback to the Bus Tracking Google OAuth client's
+authorized redirect URIs. Keep the app and API on HTTPS hosts under the
+same site so the browser sends the session and CSRF cookies.
+
+For a single-origin deployment, leave `EXPO_PUBLIC_API_URL` and
+`WebApp__Origin` empty, serve `/auth/*`, `/api/*`, and `/hubs/*` through
+the API, and use that public origin for the Google callback.
 
 ## Build an Android APK (local, no EAS)
 

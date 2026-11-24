@@ -7,7 +7,6 @@ import { identityApi } from "@/api/endpoints/identity";
 import { PRIVATE_KEYS, qk } from "@/api/query-keys";
 import type { UpdateMeRequest, User } from "@/api/types";
 import { queryClient } from "@/features/query/query-client";
-import i18n from "@/i18n";
 import { hasPermission, hasRole } from "./permissions";
 
 WebBrowser.maybeCompleteAuthSession();
@@ -76,7 +75,7 @@ export function installSessionHandlers() {
 /**
  * Starts Google sign-in (GET /auth/google/start).
  *
- * - Web: the same-origin backend sets the session cookie and redirects to `/`.
+ * - Web: navigate through Google via the API, then return to the app.
  * - iOS / Android: opens an auth browser session that returns to
  *   bustracking://auth/callback. NOTE: a cookie set inside that browser is not
  *   shared with the app's own requests, so the backend has to hand the
@@ -90,7 +89,7 @@ export async function signIn(): Promise<boolean> {
 			window.location.href,
 		);
 		if (startUrl.origin !== window.location.origin) {
-			throw new Error(i18n.t("auth.sameOriginRequired"));
+			startUrl.searchParams.set("returnUrl", `${window.location.origin}/`);
 		}
 		window.location.assign(startUrl.href);
 		return false;
