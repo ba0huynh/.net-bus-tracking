@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import * as Crypto from "expo-crypto";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { Platform } from "react-native";
@@ -7,12 +8,11 @@ import { identityApi } from "@/api/endpoints/identity";
 import { PRIVATE_KEYS, qk } from "@/api/query-keys";
 import type { UpdateMeRequest, User } from "@/api/types";
 import { queryClient } from "@/features/query/query-client";
+import i18n from "@/i18n";
+import { NATIVE_GOOGLE_CALLBACK } from "./callback-url";
 import { hasPermission, hasRole } from "./permissions";
 
 WebBrowser.maybeCompleteAuthSession();
-
-/** The app's native deep link after Google sign-in. */
-const CALLBACK_PATH = "auth/callback";
 
 async function readMe(): Promise<User | null> {
 	try {
@@ -76,11 +76,8 @@ export function installSessionHandlers() {
  * Starts Google sign-in (GET /auth/google/start).
  *
  * - Web: navigate through Google via the API, then return to the app.
- * - iOS / Android: opens an auth browser session that returns to
- *   bustracking://auth/callback. NOTE: a cookie set inside that browser is not
- *   shared with the app's own requests, so the backend has to hand the
- *   session back to the app (e.g. a one-time code on the callback URL). The
- *   doc still marks this flow as "to be decided".
+ * - iOS / Android: exchange the browser's one-time code for a session cookie
+ *   in the app's network client.
  */
 export async function signIn(): Promise<boolean> {
 	if (Platform.OS === "web") {
@@ -95,13 +92,43 @@ export async function signIn(): Promise<boolean> {
 		return false;
 	}
 
-	const returnUrl = Linking.createURL(CALLBACK_PATH);
-	const result = await WebBrowser.openAuthSessionAsync(
-		identityApi.googleStartUrl(returnUrl),
-		returnUrl,
+	const random = await Crypto.getRandomBytesAsync(32);
+	const verifier = Array.from(random, (byte) =>
+		byte.toString(16).padStart(2, "0"),
+	).join("");
+	const digest = await Crypto.digestStringAsync(
+		Crypto.CryptoDigestAlgorithm.SHA256,
+		verifier,
+		{ encoding: Crypto.CryptoEncoding.BASE64 },
 	);
-	await queryClient.invalidateQueries({ queryKey: qk.me });
-	return result.type === "success";
+	const challenge = digest
+		.replace(/\+/g, "-")
+		.replace(/\//g, "_")
+		.replace(/=+$/, "");
+	const result = await WebBrowser.openAuthSessionAsync(
+		identityApi.googleStartUrl(NATIVE_GOOGLE_CALLBACK, challenge),
+		NATIVE_GOOGLE_CALLBACK,
+	);
+	if (result.type !== "success") return false;
+
+	const code = Linking.parse(result.url).queryParams?.code;
+	if (
+		!result.url.startsWith(`${NATIVE_GOOGLE_CALLBACK}?`) ||
+		typeof code !== "string" ||
+		!code
+	) {
+		throw new Error(i18n.t("auth.invalidCallback"));
+	}
+
+	await identityApi.exchangeNativeGoogleCode(code, verifier);
+	clearCsrfToken();
+	await queryClient.cancelQueries({ queryKey: qk.me });
+	await queryClient.fetchQuery({
+		queryKey: qk.me,
+		queryFn: identityApi.getMe,
+		staleTime: 0,
+	});
+	return true;
 }
 
 /** POST /auth/logout, then forget everything private on this device. */

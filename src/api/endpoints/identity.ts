@@ -8,8 +8,14 @@ export const identityApi = {
 	 * runs Google OIDC, sets the session cookie, then redirects to `returnUrl`
 	 * (which must be on its allowlist).
 	 */
-	googleStartUrl: (returnUrl: string) =>
-		buildUrl("/auth/google/start", { returnUrl }),
+	googleStartUrl: (returnUrl: string, nativeChallenge?: string) =>
+		buildUrl("/auth/google/start", { returnUrl, nativeChallenge }),
+	exchangeNativeGoogleCode: (code: string, verifier: string) =>
+		api.post<void>(
+			"/auth/google/native/exchange",
+			{ code, verifier },
+			{ csrf: false },
+		),
 
 	logout: () => api.post<void>("/auth/logout"),
 

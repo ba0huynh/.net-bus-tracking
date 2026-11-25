@@ -65,6 +65,14 @@ For a single-origin deployment, leave `EXPO_PUBLIC_API_URL` and
 `WebApp__Origin` empty, serve `/auth/*`, `/api/*`, and `/hubs/*` through
 the API, and use that public origin for the Google callback.
 
+### Google sign-in on Android and iOS
+
+Native builds use the same Google callback. After Google returns, the API
+redirects to `bustracking://auth/callback` with a short-lived, one-time code.
+The app exchanges that code and its verifier for an API session cookie.
+Run the updated API and rebuild the native app to include `expo-crypto`.
+The code and its exchange must reach the same API instance.
+
 ## Build an Android APK (local, no EAS)
 
 ```bash
@@ -113,7 +121,6 @@ The APK is written to `android/app/build/outputs/apk/release/app-release.apk`
 
 These are marked "cần chốt" / "API đề xuất" in the doc; the app has one place to change for each:
 
-- **Sign-in on iOS/Android.** Google sign-in runs in the backend (`/auth/google/start`) and sets a cookie. On web that cookie is used directly. On a phone the sign-in browser's cookie is *not* shared with the app, so the backend needs a mobile hand-off (e.g. a one-time code on the `bustracking://auth/callback` redirect). See `signIn()` in [src/features/auth/session.ts](src/features/auth/session.ts).
 - **CSRF header name** — `X-CSRF-TOKEN`, in [src/api/client.ts](src/api/client.ts).
 - **SignalR method arguments** — sent as objects (`{ routeId }`), in [src/features/realtime/tracking-hub.ts](src/features/realtime/tracking-hub.ts).
 - **Notification channel** — only `InApp` exists, so there is no push setup yet.

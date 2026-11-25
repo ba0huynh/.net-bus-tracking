@@ -28,6 +28,8 @@ export type RequestOptions = {
 	 * retrying the same command, as the doc asks.
 	 */
 	idempotencyKey?: string | true;
+	/** Pre-session requests authenticated by a one-time proof can omit CSRF. */
+	csrf?: false;
 	/** Return the body as text (CSV export) instead of parsing JSON. */
 	responseType?: "json" | "text";
 	signal?: AbortSignal;
@@ -231,7 +233,7 @@ async function send<T>(
 /** Calls the API. Writes get the CSRF header; reads do not need it. */
 export function apiRequest<T>(path: string, options: RequestOptions = {}) {
 	const method = options.method ?? "GET";
-	return send<T>(path, options, method !== "GET");
+	return send<T>(path, options, method !== "GET" && options.csrf !== false);
 }
 
 export const api = {

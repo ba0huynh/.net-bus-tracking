@@ -61,6 +61,7 @@
 		"continueWithGoogle": "Tiếp tục với Google",
 		"guestHint": "Bạn vẫn có thể xem bản đồ, tuyến và trạm mà không cần đăng nhập.",
 		"signInFailed": "Đăng nhập không thành công",
+		"invalidCallback": "Không nhận được mã đăng nhập. Vui lòng thử lại.",
 		"signInRequired": "Cần đăng nhập",
 		"signInRequiredHint": "Đăng nhập để dùng tính năng này.",
 		"driverSignInHint": "Đăng nhập bằng tài khoản tài xế để xem chuyến được giao.",
