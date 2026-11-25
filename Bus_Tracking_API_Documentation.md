@@ -2410,9 +2410,9 @@ Hub: `/hubs/tracking`. Dùng cookie session và kiểm tra quyền tài nguyên.
 
 | Method / event | Ví dụ params / payload | Notice |
 |---|---|---|
-| `SubscribeRoute` | `{"routeId":1}` | Route đã công bố hoặc có quyền nội bộ |
-| `SubscribeTrip` | `{"tripId":5001}` | Chỉ dữ liệu được phép xem |
-| `PublishLocation` | `{"tripId":5001,"sample":{"latitude":10.7769,"longitude":106.7009,"accuracyMeters":8.5,"headingDegrees":90,"speedKmh":25,"capturedAtUtc":"2026-10-27T01:15:05Z","sequence":152}}` | Tài xế được giao; validation như REST GPS |
+| `SubscribeRoute` | `1` (`routeId`) | Route đã công bố hoặc có quyền nội bộ |
+| `SubscribeTrip` | `5001` (`tripId`) | Chỉ dữ liệu được phép xem |
+| `PublishLocation` | `5001` (`tripId`), `{"latitude":10.7769,"longitude":106.7009,"accuracyMeters":8.5,"headingDegrees":90,"speedKmh":25,"capturedAtUtc":"2026-10-27T01:15:05Z","sequence":152}` (`sample`) | Tài xế được giao; validation như REST GPS |
 | `VehicleLocationUpdated` | `{"vehicleId":201,"tripId":5001,"latitude":10.7769,"longitude":106.7009,"headingDegrees":90,"capturedAtUtc":"2026-10-27T01:15:05Z","freshness":"Live"}` | Server → client |
 | `TripStatusChanged` | `{"tripId":5001,"oldStatus":"Ready","newStatus":"InProgress"}` | Server → client |
 | `ArrivalPredictionsUpdated` | `{"tripId":5001,"generatedAtUtc":"2026-10-27T01:15:05Z","predictions":[{"stopId":101,"predictedArrivalAtUtc":"2026-10-27T01:23:00Z","status":"Live"}]}` | Server → client |

@@ -160,11 +160,14 @@ async function ensureStarted(): Promise<HubConnection | null> {
 	return hub.state === HubConnectionState.Connected ? hub : null;
 }
 
-async function invoke(method: string, arg: unknown) {
+async function invokeSubscription(
+	method: "SubscribeRoute" | "SubscribeTrip",
+	id: number,
+) {
 	const hub = await ensureStarted();
 	if (!hub) return;
 	try {
-		await hub.invoke(method, arg);
+		await hub.invoke(method, id);
 	} catch (error) {
 		if (__DEV__) console.warn(`[tracking-hub] ${method} failed`, error);
 	}
@@ -174,10 +177,10 @@ async function resubscribeAll() {
 	if (connection?.state !== HubConnectionState.Connected) return;
 	await Promise.all([
 		...[...routeRefs.keys()].map((routeId) =>
-			connection?.invoke("SubscribeRoute", { routeId }).catch(() => {}),
+			connection?.invoke("SubscribeRoute", routeId).catch(() => {}),
 		),
 		...[...tripRefs.keys()].map((tripId) =>
-			connection?.invoke("SubscribeTrip", { tripId }).catch(() => {}),
+			connection?.invoke("SubscribeTrip", tripId).catch(() => {}),
 		),
 	]);
 }
@@ -196,18 +199,20 @@ function release(map: Map<number, number>, id: number) {
 
 export const trackingHub = {
 	subscribeRoute(routeId: number) {
-		if (retain(routeRefs, routeId)) void invoke("SubscribeRoute", { routeId });
+		if (retain(routeRefs, routeId))
+			void invokeSubscription("SubscribeRoute", routeId);
 		return () => release(routeRefs, routeId);
 	},
 	subscribeTrip(tripId: number) {
-		if (retain(tripRefs, tripId)) void invoke("SubscribeTrip", { tripId });
+		if (retain(tripRefs, tripId))
+			void invokeSubscription("SubscribeTrip", tripId);
 		return () => release(tripRefs, tripId);
 	},
 	/** Driver GPS over the hub. Same validation as POST …/locations. */
 	async publishLocation(tripId: number, sample: LocationSample) {
 		const hub = await ensureStarted();
 		if (!hub) return false;
-		await hub.invoke("PublishLocation", { tripId, sample });
+		await hub.invoke("PublishLocation", tripId, sample);
 		return true;
 	},
 	/** After sign-in or sign-out the cookie changed: connect again with it. */

@@ -122,6 +122,5 @@ The APK is written to `android/app/build/outputs/apk/release/app-release.apk`
 These are marked "cần chốt" / "API đề xuất" in the doc; the app has one place to change for each:
 
 - **CSRF header name** — `X-CSRF-TOKEN`, in [src/api/client.ts](src/api/client.ts).
-- **SignalR method arguments** — sent as objects (`{ routeId }`), in [src/features/realtime/tracking-hub.ts](src/features/realtime/tracking-hub.ts).
 - **Notification channel** — only `InApp` exists, so there is no push setup yet.
 - **Background GPS** — drivers share location while the app is open; background sharing needs `expo-task-manager`.
