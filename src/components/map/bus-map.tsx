@@ -188,7 +188,8 @@ export default function BusMap({
 					/>
 				</ShapeSource>
 
-				{showUserLocation ? <UserLocation visible animated /> : null}
+				{/* MapLibre 10's animated annotation uses React Native's old listener storage. */}
+				{showUserLocation ? <UserLocation visible animated={false} /> : null}
 			</MapView>
 		</View>
 	);
