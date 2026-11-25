@@ -207,7 +207,7 @@ export default function BusMap({
 			style: mapStyle as maplibregl.StyleSpecification,
 			center: DEFAULT_CENTER,
 			zoom: DEFAULT_ZOOM,
-			attributionControl: false,
+			attributionControl: { compact: true },
 		});
 		mapRef.current = map;
 

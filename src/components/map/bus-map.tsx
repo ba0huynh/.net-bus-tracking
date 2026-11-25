@@ -70,7 +70,6 @@ export default function BusMap({
 				style={styles.map}
 				mapStyle={mapStyle}
 				logoEnabled={false}
-				attributionEnabled={false}
 				compassEnabled={false}
 				onDidFinishLoadingMap={() => setReady(true)}
 				onPress={(feature) => {
