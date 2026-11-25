@@ -28,11 +28,13 @@ COPY . .
 
 # Leave empty when the web app and API are routed through one public origin.
 ARG EXPO_PUBLIC_API_URL=""
+ARG EXPO_PUBLIC_MAP_TILE_PROXY=/map-tiles/
 # "true" builds a demo that answers from the in-app mock backend.
 ARG EXPO_PUBLIC_USE_MOCK_API="false"
 ARG EXPO_PUBLIC_NODE_ENV=production
 
 ENV EXPO_PUBLIC_API_URL=$EXPO_PUBLIC_API_URL \
+    EXPO_PUBLIC_MAP_TILE_PROXY=$EXPO_PUBLIC_MAP_TILE_PROXY \
     EXPO_PUBLIC_USE_MOCK_API=$EXPO_PUBLIC_USE_MOCK_API \
     EXPO_PUBLIC_NODE_ENV=$EXPO_PUBLIC_NODE_ENV \
     EXPO_NO_TELEMETRY=1 \

@@ -23,6 +23,9 @@ try {
 } catch {}
 
 type Colors = ReturnType<typeof useTheme>["colors"];
+const tileOrigin = "https://tiles.openfreemap.org/";
+const tileProxy = process.env.EXPO_PUBLIC_MAP_TILE_PROXY;
+
 type Data = {
 	routes: GeoJSON.FeatureCollection;
 	stops: GeoJSON.FeatureCollection;
@@ -199,12 +202,20 @@ export default function BusMap({
 	};
 
 	// Create the map once.
-	// biome-ignore lint/correctness/useExhaustiveDependencies: created once; theme changes swap the style below
 	useEffect(() => {
 		if (!containerRef.current) return;
 		const map = new maplibregl.Map({
 			container: containerRef.current,
 			style: mapStyle as maplibregl.StyleSpecification,
+			transformRequest: (url) =>
+				tileProxy && url.startsWith(tileOrigin)
+					? {
+							url: new URL(
+								tileProxy + url.slice(tileOrigin.length),
+								window.location.origin,
+							).href,
+						}
+					: undefined,
 			center: DEFAULT_CENTER,
 			zoom: DEFAULT_ZOOM,
 			attributionControl: { compact: true },
