@@ -124,6 +124,7 @@
 		"stops": "Các trạm"
 	},
 	"alerts": {
+		"signInHint": "Đăng nhập để xem thông báo.",
 		"subtitle": "Thay đổi và gián đoạn dịch vụ",
 		"none": "Không có thông báo",
 		"noneHint": "Mọi tuyến đang hoạt động bình thường.",
