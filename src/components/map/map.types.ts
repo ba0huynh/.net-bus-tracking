@@ -7,6 +7,17 @@ export type MapRouteLine = {
 	coordinates: [number, number][];
 	/** Drawn faded, behind the highlighted routes. */
 	dimmed?: boolean;
+	/** Drawn as a thin dashed line (a walk in a journey). */
+	dashed?: boolean;
+};
+
+/** A start or end point picked by the user (journey planning). */
+export type MapMarker = {
+	id: string;
+	latitude: number;
+	longitude: number;
+	kind: "origin" | "destination";
+	label?: string;
 };
 
 export type MapStop = {
@@ -36,6 +47,7 @@ export type BusMapProps = {
 	routes?: MapRouteLine[];
 	stops?: MapStop[];
 	vehicles?: MapVehicle[];
+	markers?: MapMarker[];
 	focus?: MapFocus | null;
 	/** Shows the device location dot (asks for permission on native). */
 	showUserLocation?: boolean;

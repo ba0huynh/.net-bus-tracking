@@ -1,6 +1,7 @@
 import type {
 	DateRangeParams,
 	IsoDate,
+	JourneySearchParams,
 	PageParams,
 	PublicAlertsParams,
 	StopSearchParams,
@@ -40,6 +41,11 @@ export const qk = {
 		all: ["alerts"] as const,
 		public: (p: PublicAlertsParams) => ["alerts", "public", p] as const,
 	},
+
+	/** Public journey search; `departIn` is minutes from the time of the fetch. */
+	journeys: (
+		p: Omit<JourneySearchParams, "departAtUtc"> & { departIn: number },
+	) => ["journeys", p] as const,
 
 	passenger: {
 		favorites: ["me", "favorites"] as const,

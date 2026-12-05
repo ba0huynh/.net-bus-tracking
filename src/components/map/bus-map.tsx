@@ -18,6 +18,7 @@ import {
 	DEFAULT_CENTER,
 	DEFAULT_ZOOM,
 	focusKey,
+	markersToGeoJSON,
 	routesToGeoJSON,
 	stopsToGeoJSON,
 	vehiclesToGeoJSON,
@@ -33,6 +34,7 @@ export default function BusMap({
 	routes,
 	stops,
 	vehicles,
+	markers,
 	focus,
 	showUserLocation,
 	onStopPress,
@@ -47,6 +49,7 @@ export default function BusMap({
 	const routeShape = useMemo(() => routesToGeoJSON(routes), [routes]);
 	const stopShape = useMemo(() => stopsToGeoJSON(stops), [stops]);
 	const vehicleShape = useMemo(() => vehiclesToGeoJSON(vehicles), [vehicles]);
+	const markerShape = useMemo(() => markersToGeoJSON(markers), [markers]);
 
 	const key = focusKey(focus);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: moves only when the focus identity changes
@@ -89,6 +92,7 @@ export default function BusMap({
 				<ShapeSource id="routes" shape={routeShape}>
 					<LineLayer
 						id="route-casing"
+						filter={["==", ["get", "dashed"], 0]}
 						style={{
 							lineColor: "#ffffff",
 							lineWidth: ["+", ["get", "width"], 3],
@@ -99,10 +103,23 @@ export default function BusMap({
 					/>
 					<LineLayer
 						id="route-line"
+						filter={["==", ["get", "dashed"], 0]}
 						style={{
 							lineColor: ["get", "color"],
 							lineWidth: ["get", "width"],
 							lineOpacity: ["get", "opacity"],
+							lineCap: "round",
+							lineJoin: "round",
+						}}
+					/>
+					<LineLayer
+						id="route-dashed"
+						filter={["==", ["get", "dashed"], 1]}
+						style={{
+							lineColor: ["get", "color"],
+							lineWidth: ["get", "width"],
+							lineOpacity: ["get", "opacity"],
+							lineDasharray: [1, 1.5],
 							lineCap: "round",
 							lineJoin: "round",
 						}}
@@ -180,6 +197,32 @@ export default function BusMap({
 							textFont: ["Noto Sans Bold"],
 							textSize: 11,
 							textOffset: [0, -1.8],
+							textColor: colors.text,
+							textHaloColor: colors.background,
+							textHaloWidth: 1.5,
+							textAllowOverlap: true,
+						}}
+					/>
+				</ShapeSource>
+
+				<ShapeSource id="markers" shape={markerShape}>
+					<CircleLayer
+						id="marker-dot"
+						style={{
+							circleRadius: 9,
+							circleColor: ["get", "color"],
+							circleStrokeWidth: 3,
+							circleStrokeColor: "#ffffff",
+						}}
+					/>
+					<SymbolLayer
+						id="marker-label"
+						style={{
+							textField: ["get", "label"],
+							textFont: ["Noto Sans Bold"],
+							textSize: 12,
+							textOffset: [0, -1.6],
+							textAnchor: "bottom",
 							textColor: colors.text,
 							textHaloColor: colors.background,
 							textHaloWidth: 1.5,

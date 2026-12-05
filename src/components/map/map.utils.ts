@@ -1,5 +1,17 @@
 import { DEFAULT_MAP_CENTER } from "@/common/constants/map";
-import type { MapFocus, MapRouteLine, MapStop, MapVehicle } from "./map.types";
+import type {
+	MapFocus,
+	MapMarker,
+	MapRouteLine,
+	MapStop,
+	MapVehicle,
+} from "./map.types";
+
+/** Journey start (green) and end (red) markers. */
+export const MARKER_COLORS = {
+	origin: "#16A34A",
+	destination: "#DC2626",
+} as const;
 
 /** Bus dot colours by GPS freshness (doc: Live / Stale / Offline). */
 export const FRESHNESS_COLORS = {
@@ -34,7 +46,8 @@ export function routesToGeoJSON(
 					id: String(r.id),
 					color: r.color,
 					opacity: r.dimmed ? 0.35 : 0.95,
-					width: r.dimmed ? 3 : 5,
+					width: r.dashed ? 3 : r.dimmed ? 3 : 5,
+					dashed: r.dashed ? 1 : 0,
 				},
 				geometry: { type: "LineString", coordinates: r.coordinates },
 			})),
@@ -76,6 +89,24 @@ export function vehiclesToGeoJSON(
 					v.headingDegrees === null || v.headingDegrees === undefined ? 0 : 1,
 			},
 			geometry: { type: "Point", coordinates: [v.longitude, v.latitude] },
+		})),
+	};
+}
+
+export function markersToGeoJSON(
+	markers: MapMarker[] = [],
+): GeoJSON.FeatureCollection {
+	return {
+		type: "FeatureCollection",
+		features: markers.map((m) => ({
+			type: "Feature",
+			id: m.id,
+			properties: {
+				markerId: m.id,
+				color: MARKER_COLORS[m.kind],
+				label: m.label ?? "",
+			},
+			geometry: { type: "Point", coordinates: [m.longitude, m.latitude] },
 		})),
 	};
 }

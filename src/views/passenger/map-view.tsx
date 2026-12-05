@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { LocateFixed, X } from "lucide-react-native";
+import { LocateFixed, Navigation, X } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -135,6 +135,36 @@ export default function PassengerMapView() {
 		else Toast.show({ type: "info", text1: t("map.locationUnavailable") });
 	};
 
+	/** Journey planning, from the device when it is known. */
+	const openJourney = (to?: {
+		latitude: number;
+		longitude: number;
+		name: string;
+	}) => {
+		const here = device.location;
+		router.push({
+			pathname: "/journey",
+			params: {
+				...(here
+					? {
+							fromLat: String(here.latitude),
+							fromLon: String(here.longitude),
+							fromName: t("journey.myLocation"),
+						}
+					: {}),
+				...(to
+					? {
+							toLat: String(to.latitude),
+							toLon: String(to.longitude),
+							toName: to.name,
+						}
+					: {}),
+			},
+		});
+	};
+
+	const fabBottom = selection || device.location ? 300 : 24;
+
 	const selectedStop =
 		selection?.kind === "stop"
 			? (stops.find((s) => s.id === selection.id) ??
@@ -186,6 +216,19 @@ export default function PassengerMapView() {
 				</ScrollView>
 			</View>
 
+			{/* Directions */}
+			<Pressable
+				onPress={() => openJourney()}
+				accessibilityLabel={t("map.directions")}
+				style={[
+					styles.fab,
+					shadows.md,
+					{ backgroundColor: colors.primary, bottom: fabBottom + 60 },
+				]}
+			>
+				<Navigation size={22} color="#fff" />
+			</Pressable>
+
 			{/* Locate me */}
 			<Pressable
 				onPress={locate}
@@ -195,7 +238,7 @@ export default function PassengerMapView() {
 					shadows.md,
 					{
 						backgroundColor: colors.background,
-						bottom: selection || device.location ? 300 : 24,
+						bottom: fabBottom,
 					},
 				]}
 			>
@@ -221,12 +264,19 @@ export default function PassengerMapView() {
 							title={selectedStop.name}
 							onClose={() => setSelection(null)}
 							action={
-								<Button
-									size="sm"
-									variant="outline"
-									label={t("common.details")}
-									onPress={() => router.push(`/stop/${selectedStop.id}`)}
-								/>
+								<>
+									<Button
+										size="sm"
+										label={t("journey.goHere")}
+										onPress={() => openJourney(selectedStop)}
+									/>
+									<Button
+										size="sm"
+										variant="outline"
+										label={t("common.details")}
+										onPress={() => router.push(`/stop/${selectedStop.id}`)}
+									/>
+								</>
 							}
 						>
 							<ArrivalsList stopId={selectedStop.id} limit={3} />

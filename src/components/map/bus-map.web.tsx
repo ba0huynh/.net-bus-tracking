@@ -10,6 +10,7 @@ import {
 	DEFAULT_CENTER,
 	DEFAULT_ZOOM,
 	focusKey,
+	markersToGeoJSON,
 	pointToGeoJSON,
 	routesToGeoJSON,
 	stopsToGeoJSON,
@@ -30,6 +31,7 @@ type Data = {
 	routes: GeoJSON.FeatureCollection;
 	stops: GeoJSON.FeatureCollection;
 	vehicles: GeoJSON.FeatureCollection;
+	markers: GeoJSON.FeatureCollection;
 	user: GeoJSON.FeatureCollection;
 };
 
@@ -44,12 +46,14 @@ function addOverlay(
 	map.addSource("routes", { type: "geojson", data: data.routes });
 	map.addSource("stops", { type: "geojson", data: data.stops });
 	map.addSource("vehicles", { type: "geojson", data: data.vehicles });
+	map.addSource("markers", { type: "geojson", data: data.markers });
 	map.addSource("user", { type: "geojson", data: data.user });
 
 	map.addLayer({
 		id: "route-casing",
 		type: "line",
 		source: "routes",
+		filter: ["==", ["get", "dashed"], 0],
 		layout: { "line-cap": "round", "line-join": "round" },
 		paint: {
 			"line-color": "#ffffff",
@@ -61,11 +65,25 @@ function addOverlay(
 		id: "route-line",
 		type: "line",
 		source: "routes",
+		filter: ["==", ["get", "dashed"], 0],
 		layout: { "line-cap": "round", "line-join": "round" },
 		paint: {
 			"line-color": ["get", "color"],
 			"line-width": ["get", "width"],
 			"line-opacity": ["get", "opacity"],
+		},
+	});
+	map.addLayer({
+		id: "route-dashed",
+		type: "line",
+		source: "routes",
+		filter: ["==", ["get", "dashed"], 1],
+		layout: { "line-cap": "round", "line-join": "round" },
+		paint: {
+			"line-color": ["get", "color"],
+			"line-width": ["get", "width"],
+			"line-opacity": ["get", "opacity"],
+			"line-dasharray": [1, 1.5],
 		},
 	});
 	map.addLayer({
@@ -152,6 +170,35 @@ function addOverlay(
 			"text-halo-width": 1.5,
 		},
 	});
+	map.addLayer({
+		id: "marker-dot",
+		type: "circle",
+		source: "markers",
+		paint: {
+			"circle-radius": 9,
+			"circle-color": ["get", "color"],
+			"circle-stroke-width": 3,
+			"circle-stroke-color": "#ffffff",
+		},
+	});
+	map.addLayer({
+		id: "marker-label",
+		type: "symbol",
+		source: "markers",
+		layout: {
+			"text-field": ["get", "label"],
+			"text-font": ["Noto Sans Bold"],
+			"text-size": 12,
+			"text-offset": [0, -1.6],
+			"text-anchor": "bottom",
+			"text-allow-overlap": true,
+		},
+		paint: {
+			"text-color": colors.text,
+			"text-halo-color": colors.background,
+			"text-halo-width": 1.5,
+		},
+	});
 }
 
 /**
@@ -162,6 +209,7 @@ export default function BusMap({
 	routes,
 	stops,
 	vehicles,
+	markers,
 	focus,
 	userLocation,
 	onStopPress,
@@ -178,9 +226,10 @@ export default function BusMap({
 			routes: routesToGeoJSON(routes),
 			stops: stopsToGeoJSON(stops),
 			vehicles: vehiclesToGeoJSON(vehicles),
+			markers: markersToGeoJSON(markers),
 			user: pointToGeoJSON(userLocation),
 		}),
-		[routes, stops, vehicles, userLocation],
+		[routes, stops, vehicles, markers, userLocation],
 	);
 
 	// Latest values for the map's own event handlers.
@@ -283,6 +332,7 @@ export default function BusMap({
 		set("routes");
 		set("stops");
 		set("vehicles");
+		set("markers");
 		set("user");
 	}, [data]);
 

@@ -12,15 +12,18 @@ const TONES: Record<string, BadgeTone> = {
 	Archived: "neutral",
 	Ended: "neutral",
 	// trips
+	Planned: "neutral",
 	Scheduled: "neutral",
 	Ready: "primary",
 	InProgress: "success",
 	Paused: "warning",
 	Completed: "neutral",
 	Cancelled: "danger",
+	Aborted: "danger",
 	// assignments
 	Assigned: "warning",
 	Accepted: "success",
+	Released: "neutral",
 	// GPS / ETA
 	Live: "success",
 	Stale: "warning",

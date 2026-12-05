@@ -2,14 +2,23 @@ import { api } from "../client";
 import type {
 	CreateFavoriteRequest,
 	Favorite,
+	JourneySearchParams,
+	JourneySearchResponse,
 	Paged,
 	PageParams,
 	Subscription,
 	UpsertSubscriptionRequest,
 } from "../types";
 
-/** PassengerExperience — the signed-in user's favourites and alerts. */
+/**
+ * PassengerExperience — public journey planning, and the signed-in user's
+ * favourites and alerts.
+ */
 export const passengerApi = {
+	/** Public; no cookie or CSRF. No result is still 200 with `emptyReason`. */
+	searchJourneys: (params: JourneySearchParams, signal?: AbortSignal) =>
+		api.get<JourneySearchResponse>("/api/v1/journeys", params, signal),
+
 	listFavorites: (params: PageParams) =>
 		api.get<Paged<Favorite>>("/api/v1/me/favorites", params),
 	/** Exactly one of routeId / stopId; no duplicates. */

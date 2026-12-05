@@ -1,4 +1,5 @@
-import { Accessibility } from "lucide-react-native";
+import { router } from "expo-router";
+import { Accessibility, Navigation } from "lucide-react-native";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -10,6 +11,7 @@ import AlertCard from "@/components/transit/alert-card";
 import ArrivalsList from "@/components/transit/arrivals-list";
 import FavoriteButton from "@/components/transit/favorite-button";
 import Badge from "@/components/ui/badge";
+import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import Text from "@/components/ui/text";
 import { useTheme } from "@/hooks/contexts/theme.context";
@@ -78,6 +80,20 @@ export default function StopDetailView({ stopId }: { stopId: number }) {
 						<View style={[styles.map, { borderColor: colors.border }]}>
 							<BusMap stops={mapStops} focus={focus} labelMinZoom={12} />
 						</View>
+						<Button
+							icon={<Navigation size={18} color="#fff" />}
+							label={t("journey.goHere")}
+							onPress={() =>
+								router.push({
+									pathname: "/journey",
+									params: {
+										toLat: String(data.latitude),
+										toLon: String(data.longitude),
+										toName: data.name,
+									},
+								})
+							}
+						/>
 					</>
 				)}
 			</QueryState>

@@ -1,11 +1,18 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import dayjs from "dayjs";
 import { alertsApi } from "../endpoints/alerts";
 import { networkApi } from "../endpoints/network";
 import { operationsApi } from "../endpoints/operations";
+import { passengerApi } from "../endpoints/passenger";
 import { schedulingApi } from "../endpoints/scheduling";
 import { trackingApi } from "../endpoints/tracking";
 import { qk } from "../query-keys";
-import type { IsoDate, PageParams, StopSearchParams } from "../types";
+import type {
+	IsoDate,
+	JourneySearchParams,
+	PageParams,
+	StopSearchParams,
+} from "../types";
 
 /**
  * Public reads: no sign-in needed. Network data changes rarely, so it is kept
@@ -104,5 +111,38 @@ export function usePublicAlerts(routeId?: number) {
 		queryKey: qk.alerts.public(p),
 		queryFn: () => alertsApi.listPublicAlerts(p),
 		staleTime: 60_000,
+	});
+}
+
+export type JourneyQuery = Omit<JourneySearchParams, "departAtUtc"> & {
+	/** Leave in this many minutes from now; 0 = now (the API's default). */
+	departIn: number;
+};
+
+/**
+ * Journey options between two points. The departure time is worked out when
+ * the request is sent, so a refetch searches again from "now"; the API asks
+ * clients to search again to pick up new ETAs, hence the polling.
+ */
+export function useJourneys(params: JourneyQuery | null) {
+	return useQuery({
+		queryKey: qk.journeys(
+			params ?? { fromLat: 0, fromLon: 0, toLat: 0, toLon: 0, departIn: 0 },
+		),
+		queryFn: ({ signal }) => {
+			const { departIn, ...rest } = params as JourneyQuery;
+			return passengerApi.searchJourneys(
+				departIn > 0
+					? {
+							...rest,
+							departAtUtc: dayjs().add(departIn, "minute").toISOString(),
+						}
+					: rest,
+				signal,
+			);
+		},
+		enabled: !!params,
+		staleTime: 30_000,
+		refetchInterval: 60_000,
 	});
 }

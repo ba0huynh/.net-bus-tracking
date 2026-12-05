@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import {
 	type TripAction,
+	useAcceptAssignment,
 	useCurrentTrip,
 	useStopEvent,
 	useTripAction,
@@ -80,6 +81,7 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	const route = useRoute(trip.routeId);
 	const vehicles = useRouteVehicles(trip.routeId);
 	const action = useTripAction();
+	const accept = useAcceptAssignment();
 	const stopEvent = useStopEvent();
 	const gps = useGpsPublisher();
 	const { confirm, confirmElement } = useConfirm();
@@ -97,6 +99,19 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	);
 	const next = ordered.find((s) => s.stopId === trip.nextStopId);
 	const running = trip.status === "InProgress";
+	// The API only runs a trip whose assignment is Accepted and whose time
+	// window is open; accepting also moves a Planned trip to Ready.
+	const assignment = trip.assignment;
+	const needsAccept = assignment?.status === "Assigned";
+	const notStarted =
+		trip.status === "Ready" ||
+		trip.status === "Planned" ||
+		trip.status === "Scheduled";
+	const now = Date.now();
+	const outsideWindow =
+		!!assignment &&
+		(now < Date.parse(assignment.startsAtUtc) ||
+			now >= Date.parse(assignment.endsAtUtc));
 	const position = vehicles.data?.vehicles.find((v) => v.tripId === trip.id);
 
 	// GPS follows the trip: on while it runs or is paused, off otherwise.
@@ -176,14 +191,23 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 
 			{/* Trip state machine */}
 			<View style={styles.actions}>
-				{trip.status === "Ready" || trip.status === "Scheduled" ? (
+				{notStarted && needsAccept && assignment ? (
+					<Button
+						style={styles.flex}
+						size="lg"
+						icon={<CircleCheck size={20} color="#fff" />}
+						label={t("driver.accept")}
+						loading={accept.isPending}
+						onPress={() => accept.mutate(assignment.id)}
+					/>
+				) : notStarted ? (
 					<Button
 						style={styles.flex}
 						size="lg"
 						icon={<Play size={20} color="#fff" />}
 						label={t("driver.start")}
 						loading={action.isPending}
-						disabled={trip.status !== "Ready"}
+						disabled={trip.status !== "Ready" || outsideWindow}
 						onPress={() => run("start")}
 					/>
 				) : null}
@@ -216,6 +240,17 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 					/>
 				) : null}
 			</View>
+
+			{notStarted && needsAccept ? (
+				<Text variant="muted">{t("driver.acceptToStart")}</Text>
+			) : notStarted && outsideWindow && assignment ? (
+				<Text variant="muted">
+					{t("driver.windowHint", {
+						from: formatTime(assignment.startsAtUtc),
+						to: formatTime(assignment.endsAtUtc),
+					})}
+				</Text>
+			) : null}
 
 			{/* Next stop */}
 			{next && (running || trip.status === "Paused") ? (

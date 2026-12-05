@@ -90,7 +90,68 @@
 		"locationUnavailable": "Không lấy được vị trí. Hãy bật định vị và cấp quyền cho ứng dụng.",
 		"viewRoute": "Xem tuyến",
 		"viewTrip": "Xem chuyến",
-		"liveBuses": "{{count}} xe đang chạy"
+		"liveBuses": "{{count}} xe đang chạy",
+		"directions": "Tìm đường"
+	},
+	"journey": {
+		"title": "Tìm đường",
+		"from": "Từ",
+		"to": "Đến",
+		"myLocation": "Vị trí của tôi",
+		"pointOnMap": "Điểm đã chọn trên bản đồ",
+		"chooseFrom": "Chọn điểm đi",
+		"chooseTo": "Chọn điểm đến",
+		"pickHint": "Chạm vào bản đồ hoặc một trạm để chọn {{field}}.",
+		"pickingFrom": "điểm đi",
+		"pickingTo": "điểm đến",
+		"swap": "Đổi chiều",
+		"useMyLocation": "Dùng vị trí của tôi",
+		"goHere": "Đi đến đây",
+		"departNow": "Đi ngay",
+		"departIn": "+{{count}} phút",
+		"departInHour": "+1 giờ",
+		"direct": "Đi thẳng",
+		"oneTransfer": "Tối đa 1 lần chuyển",
+		"walkRadius": "Đi bộ ≤ {{distance}}",
+		"searching": "Đang tìm hành trình…",
+		"needBoth": "Chọn điểm đi và điểm đến để tìm hành trình.",
+		"options": "{{count}} phương án",
+		"updatedAt": "Cập nhật lúc {{time}}",
+		"durationMinutes": "{{count}} phút",
+		"durationHours": "{{hours}} giờ {{minutes}} phút",
+		"meters": "{{count}} m",
+		"kilometers": "{{value}} km",
+		"walkTotal": "Đi bộ {{distance}}",
+		"waitTotal": "Chờ {{duration}}",
+		"transfers": "{{count}} lần chuyển",
+		"noTransfer": "Không chuyển xe",
+		"boardAt": "Lên xe lúc {{time}} tại {{stop}}",
+		"legWalk": "Đi bộ {{distance}} · {{duration}}",
+		"legWalkTo": "Đến {{place}}",
+		"destination": "điểm đến",
+		"legWait": "Chờ {{duration}} tại {{stop}}",
+		"legBoard": "Lên tại {{stop}} · {{time}}",
+		"legAlight": "Xuống tại {{stop}} · {{time}}",
+		"towards": "Hướng {{headsign}}",
+		"stopsCount": "{{count}} trạm",
+		"viewTrip": "Xem chuyến",
+		"backToList": "Các phương án",
+		"walkingNote": "Thời gian đi bộ ước tính theo đường chim bay với tốc độ 1,3 m/s, chưa tính đường đi thực tế.",
+		"timeSource": {
+			"GpsEstimate": "Trực tiếp",
+			"GpsAdjustedSchedule": "Theo GPS",
+			"Schedule": "Theo lịch"
+		},
+		"empty": {
+			"title": "Không tìm thấy hành trình",
+			"NO_ORIGIN_STOPS": "Không có trạm nào gần điểm đi. Thử chọn điểm khác hoặc tăng khoảng đi bộ.",
+			"NO_DESTINATION_STOPS": "Không có trạm nào gần điểm đến. Thử chọn điểm khác hoặc tăng khoảng đi bộ.",
+			"NO_SERVICE": "Không có chuyến xe phù hợp trong 6 giờ tới. Thử cho phép chuyển xe hoặc đổi giờ đi."
+		},
+		"errors": {
+			"INVALID_JOURNEY_REQUEST": "Điểm đi, điểm đến hoặc tùy chọn tìm kiếm không hợp lệ.",
+			"JOURNEY_SEARCH_TOO_BROAD": "Phạm vi tìm kiếm quá rộng. Hãy giảm khoảng đi bộ hoặc chỉ tìm tuyến đi thẳng."
+		}
 	},
 	"routes": {
 		"route": "Tuyến",
@@ -180,6 +241,8 @@
 		"vehicle": "Xe #{{id}}",
 		"noHistory": "Không có chuyến trong khoảng này",
 		"assignmentAccepted": "Đã nhận chuyến",
+		"acceptToStart": "Nhận chuyến này để có thể bắt đầu.",
+		"windowHint": "Chỉ bắt đầu được trong khung giờ phân công: {{from}} – {{to}}.",
 		"incidentReported": "Đã gửi báo cáo sự cố"
 	},
 	"gps": {
@@ -214,14 +277,17 @@
 		"Published": "Đã công bố",
 		"Archived": "Lưu trữ",
 		"Ended": "Đã kết thúc",
+		"Planned": "Đã lên lịch",
 		"Scheduled": "Theo lịch",
 		"Ready": "Sẵn sàng",
 		"InProgress": "Đang chạy",
 		"Paused": "Tạm dừng",
 		"Completed": "Hoàn thành",
 		"Cancelled": "Đã hủy",
+		"Aborted": "Đã hủy giữa chừng",
 		"Assigned": "Chờ nhận",
 		"Accepted": "Đã nhận",
+		"Released": "Đã trả chuyến",
 		"Live": "Trực tiếp",
 		"Stale": "GPS cũ",
 		"Offline": "Mất kết nối",
@@ -243,6 +309,7 @@
 		"Maintenance": "Bảo trì",
 		"Retired": "Ngừng sử dụng",
 		"Outbound": "Chiều đi",
-		"Inbound": "Chiều về"
+		"Inbound": "Chiều về",
+		"Loop": "Vòng tròn"
 	}
 }

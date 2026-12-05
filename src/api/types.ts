@@ -178,10 +178,19 @@ export type VehicleRef = Pick<
 // ─── Operations ──────────────────────────────────────────────────────────────
 
 export type TripStatus = Open<
-	"Scheduled" | "Ready" | "InProgress" | "Paused" | "Completed" | "Cancelled"
+	| "Planned"
+	| "Ready"
+	| "InProgress"
+	| "Paused"
+	| "Completed"
+	| "Cancelled"
+	| "Aborted"
 >;
 
-export type AssignmentStatus = Open<"Assigned" | "Accepted" | "Cancelled">;
+/** Accepting an assignment also moves a Planned trip to Ready. */
+export type AssignmentStatus = Open<
+	"Assigned" | "Accepted" | "Cancelled" | "Released"
+>;
 
 export type Assignment = {
 	id: number;
@@ -350,6 +359,92 @@ export type LocationAck = {
 };
 
 // ─── PassengerExperience ─────────────────────────────────────────────────────
+
+/** GET /api/v1/journeys query (public). */
+export type JourneySearchParams = {
+	fromLat: number;
+	fromLon: number;
+	toLat: number;
+	toLon: number;
+	/** ISO 8601, at most 24 h ahead; now when left out. */
+	departAtUtc?: IsoDateTime;
+	/** Stop search radius at each end, 1–3000 m (default 1000). */
+	walkRadiusMeters?: number;
+	/** 0 = direct only, 1 = at most one transfer (default 1). */
+	maxTransfers?: 0 | 1;
+	/** 1–10 options (default 5). */
+	limit?: number;
+};
+
+export type JourneyLegMode = Open<"Walk" | "Wait" | "Bus">;
+export type JourneyTimeSource = Open<
+	| "StraightLine"
+	| "Connection"
+	| "Schedule"
+	| "GpsEstimate"
+	| "GpsAdjustedSchedule"
+>;
+export type JourneyEmptyReason = Open<
+	"NO_ORIGIN_STOPS" | "NO_DESTINATION_STOPS" | "NO_SERVICE"
+>;
+
+export type JourneyPoint = { latitude: number; longitude: number };
+
+export type JourneyStop = {
+	id: number;
+	code: string;
+	name: string;
+	latitude: number;
+	longitude: number;
+};
+
+export type JourneyLeg = {
+	mode: JourneyLegMode;
+	from: JourneyPoint;
+	to: JourneyPoint;
+	fromStop: JourneyStop | null;
+	toStop: JourneyStop | null;
+	departureAtUtc: IsoDateTime;
+	arrivalAtUtc: IsoDateTime;
+	durationSeconds: number;
+	/** Walking distance; null for Bus and Wait. */
+	distanceMeters: number | null;
+	/** Route / trip fields are null for Walk and Wait. */
+	routeId: number | null;
+	routeCode: string | null;
+	routeName: string | null;
+	tripId: number | null;
+	routePatternId: number | null;
+	direction: Open<"Outbound" | "Inbound" | "Loop"> | null;
+	headsign: string | null;
+	fromSequence: number | null;
+	toSequence: number | null;
+	timeSource: JourneyTimeSource;
+	/** When the ETA was computed; null when only the schedule was used. */
+	calculatedAtUtc: IsoDateTime | null;
+};
+
+export type JourneyOption = {
+	departureAtUtc: IsoDateTime;
+	arrivalAtUtc: IsoDateTime;
+	durationSeconds: number;
+	walkingSeconds: number;
+	waitingSeconds: number;
+	ridingSeconds: number;
+	walkingDistanceMeters: number;
+	transfers: number;
+	legs: JourneyLeg[];
+};
+
+export type JourneySearchResponse = {
+	snapshotAtUtc: IsoDateTime;
+	departureAtUtc: IsoDateTime;
+	searchUntilUtc: IsoDateTime;
+	walkingEstimate: string;
+	/** Null when there are journeys. */
+	emptyReason: JourneyEmptyReason | null;
+	journeys: JourneyOption[];
+};
 
 export type FavoriteType = Open<"Route" | "Stop">;
 
