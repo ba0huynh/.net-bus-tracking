@@ -49,9 +49,7 @@ export type BusMapProps = {
 	vehicles?: MapVehicle[];
 	markers?: MapMarker[];
 	focus?: MapFocus | null;
-	/** Shows the device location dot (asks for permission on native). */
-	showUserLocation?: boolean;
-	/** The device position when known — drawn on web, where there is no puck. */
+	/** The device position when known, drawn as a dot. */
 	userLocation?: Coordinate | null;
 	onStopPress?: (stopId: number) => void;
 	onVehiclePress?: (vehicleId: number) => void;

@@ -178,7 +178,6 @@ export default function PassengerMapView() {
 				stops={stops}
 				vehicles={buses}
 				focus={focus}
-				showUserLocation={!!device.location}
 				userLocation={device.location}
 				onStopPress={(id) => setSelection({ kind: "stop", id })}
 				onVehiclePress={(id) => {

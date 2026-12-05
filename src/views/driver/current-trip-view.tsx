@@ -359,7 +359,6 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 								]
 							: []
 					}
-					showUserLocation={gps.status === "sharing"}
 					focus={
 						pattern
 							? {

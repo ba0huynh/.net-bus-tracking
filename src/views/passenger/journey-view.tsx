@@ -259,7 +259,6 @@ export default function JourneyView({
 				stops={mapStops}
 				markers={markers}
 				focus={focus}
-				showUserLocation={!!device.location}
 				userLocation={device.location}
 				onStopPress={onStopPress}
 				onMapPress={onMapPress}

@@ -6,7 +6,6 @@ import {
 	MapView,
 	ShapeSource,
 	SymbolLayer,
-	UserLocation,
 } from "@maplibre/maplibre-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -19,6 +18,7 @@ import {
 	DEFAULT_ZOOM,
 	focusKey,
 	markersToGeoJSON,
+	pointToGeoJSON,
 	routesToGeoJSON,
 	stopsToGeoJSON,
 	vehiclesToGeoJSON,
@@ -36,7 +36,7 @@ export default function BusMap({
 	vehicles,
 	markers,
 	focus,
-	showUserLocation,
+	userLocation,
 	onStopPress,
 	onVehiclePress,
 	onMapPress,
@@ -50,6 +50,7 @@ export default function BusMap({
 	const stopShape = useMemo(() => stopsToGeoJSON(stops), [stops]);
 	const vehicleShape = useMemo(() => vehiclesToGeoJSON(vehicles), [vehicles]);
 	const markerShape = useMemo(() => markersToGeoJSON(markers), [markers]);
+	const userShape = useMemo(() => pointToGeoJSON(userLocation), [userLocation]);
 
 	const key = focusKey(focus);
 	// biome-ignore lint/correctness/useExhaustiveDependencies: moves only when the focus identity changes
@@ -231,8 +232,19 @@ export default function BusMap({
 					/>
 				</ShapeSource>
 
-				{/* MapLibre 10's animated annotation uses React Native's old listener storage. */}
-				{showUserLocation ? <UserLocation visible animated={false} /> : null}
+				{/* Not MapLibre's <UserLocation>: in 10.x its native location updates
+				    use ReactNativeHost, which crashes the New Architecture. */}
+				<ShapeSource id="user" shape={userShape}>
+					<CircleLayer
+						id="user-dot"
+						style={{
+							circleRadius: 7,
+							circleColor: "#2563EB",
+							circleStrokeWidth: 3,
+							circleStrokeColor: "#ffffff",
+						}}
+					/>
+				</ShapeSource>
 			</MapView>
 		</View>
 	);
