@@ -56,6 +56,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
 		"@maplibre/maplibre-react-native",
 		// Turns BuildConfig on for library modules; MapLibre needs it.
 		"./withLibraryBuildConfig",
+		// Raises Gradle's heap so release builds don't run out of memory.
+		"./withGradleMemory",
 		[
 			"expo-location",
 			{
