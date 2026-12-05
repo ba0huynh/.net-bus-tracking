@@ -442,7 +442,7 @@ const styles = StyleSheet.create({
 		borderWidth: 1,
 		maxWidth: 240,
 	},
-	chipText: { fontSize: 13, fontWeight: "700" },
+	chipText: { flexShrink: 1, fontSize: 13, fontWeight: "700" },
 	fab: {
 		position: "absolute",
 		right: 16,

@@ -1,6 +1,7 @@
 // Learn more https://docs.expo.io/guides/customizing-metro
 const path = require("path");
 const { getDefaultConfig } = require("expo/metro-config");
+const devApiProxy = require("./dev-api-proxy");
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
@@ -35,5 +36,8 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
 		platform,
 	);
 };
+
+// Web in development calls the backend through this dev server (see env.ts).
+config.server.enhanceMiddleware = devApiProxy(process.env.EXPO_PUBLIC_API_URL);
 
 module.exports = config;
