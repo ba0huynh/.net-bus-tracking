@@ -71,6 +71,8 @@ export function journeyLines(
 	journey: JourneyOption | undefined,
 	routes: RouteDetail[],
 	fallbackColor: string,
+	/** Street paths for walking legs, by leg index (see walk-route.ts). */
+	walkPaths?: Map<number, [number, number][]>,
 ): MapRouteLine[] {
 	if (!journey) return [];
 	const patterns = new Map<number, RoutePattern>();
@@ -98,7 +100,10 @@ export function journeyLines(
 					id: `leg-${i}`,
 					color: WALK_COLOR,
 					dashed: true,
-					coordinates: [toLonLat(leg.from), toLonLat(leg.to)],
+					coordinates: walkPaths?.get(i) ?? [
+						toLonLat(leg.from),
+						toLonLat(leg.to),
+					],
 				},
 			];
 		}

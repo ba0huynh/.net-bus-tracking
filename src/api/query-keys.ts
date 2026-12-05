@@ -47,6 +47,10 @@ export const qk = {
 		p: Omit<JourneySearchParams, "departAtUtc"> & { departIn: number },
 	) => ["journeys", p] as const,
 
+	/** Street walking path between two points (Geoapify, not our API). */
+	walkPath: (fromLat: number, fromLon: number, toLat: number, toLon: number) =>
+		["walk-path", fromLat, fromLon, toLat, toLon] as const,
+
 	passenger: {
 		favorites: ["me", "favorites"] as const,
 		subscriptions: ["me", "subscriptions"] as const,

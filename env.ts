@@ -18,6 +18,8 @@ const env = {
 	 */
 	API_URL: __DEV__ && webOrigin ? webOrigin : configured || webOrigin,
 	NODE_ENV: process.env.EXPO_PUBLIC_NODE_ENV,
+	/** Geoapify API key, for walking paths on the journey map. Optional. */
+	GEOAPIFY_KEY: process.env.EXPO_PUBLIC_GEOAPIFY_KEY ?? "",
 };
 
 export default env;

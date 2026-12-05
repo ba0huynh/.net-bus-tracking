@@ -43,6 +43,7 @@ import {
 	journeyLines,
 	journeyStops,
 } from "@/features/journey/journey.utils";
+import { useWalkPaths } from "@/features/journey/walk-route";
 import useDeviceLocation from "@/features/location/use-device-location";
 import {
 	useAllRouteDetails,
@@ -173,9 +174,10 @@ export default function JourneyView({
 		});
 	}, [pointsKey, from, to]);
 
+	const walkPaths = useWalkPaths(active);
 	const lines = useMemo(
-		() => journeyLines(active, routes, colors.primary),
-		[active, routes, colors.primary],
+		() => journeyLines(active, routes, colors.primary, walkPaths),
+		[active, routes, colors.primary, walkPaths],
 	);
 	const focusJourney = (index: number) => {
 		const coords = journeyBounds(results[index], routes);
