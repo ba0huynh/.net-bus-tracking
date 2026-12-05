@@ -345,6 +345,7 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 						name: s.name,
 						selected: s.id === trip.nextStopId,
 					}))}
+					userLocation={gps.position}
 					vehicles={
 						position
 							? [

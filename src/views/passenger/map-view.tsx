@@ -55,16 +55,15 @@ export default function PassengerMapView() {
 	const [selection, setSelection] = useState<Selection>(null);
 	const [focus, setFocus] = useState<MapFocus | null>(null);
 	const device = useDeviceLocation();
-	const nearby = useStops(
-		device.location
-			? {
-					lat: device.location.latitude,
-					lon: device.location.longitude,
-					radiusMeters: 1500,
-				}
-			: {},
-		!!device.location,
-	);
+	// The position now follows the device; rounded to ~100 m so nearby stops
+	// are fetched again only after a real move, not on every update.
+	const near = device.location
+		? {
+				lat: Math.round(device.location.latitude * 1000) / 1000,
+				lon: Math.round(device.location.longitude * 1000) / 1000,
+			}
+		: null;
+	const nearby = useStops(near ? { ...near, radiusMeters: 1500 } : {}, !!near);
 
 	const selectedRoute = routes.find((r) => r.id === routeId);
 	const vehicles = useRouteVehicles(routeId);

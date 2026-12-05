@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { errorMessage } from "@/api/client";
 import { trackingApi } from "@/api/endpoints/tracking";
 import type { LocationAck } from "@/api/types";
+import type { Coordinate } from "@/common/interfaces/Location";
 
 /**
  * Shares the bus position while the driver's trip is running: watches the
@@ -23,6 +24,8 @@ type GpsState = {
 	lastAck: LocationAck | null;
 	lastError: string | null;
 	sentCount: number;
+	/** The phone's latest position while sharing, for the map dot. */
+	position: Coordinate | null;
 	start: (tripId: number) => Promise<void>;
 	stop: () => void;
 };
@@ -36,6 +39,7 @@ export const useGpsPublisher = create<GpsState>((set, get) => ({
 	lastAck: null,
 	lastError: null,
 	sentCount: 0,
+	position: null,
 
 	start: async (tripId) => {
 		if (get().tripId === tripId && get().status === "sharing") return;
@@ -63,6 +67,12 @@ export const useGpsPublisher = create<GpsState>((set, get) => ({
 					);
 					lastSequence = sequence;
 					const { coords } = position;
+					set({
+						position: {
+							latitude: coords.latitude,
+							longitude: coords.longitude,
+						},
+					});
 					try {
 						const ack = await trackingApi.publishLocation(tripId, {
 							latitude: coords.latitude,
@@ -102,6 +112,6 @@ export const useGpsPublisher = create<GpsState>((set, get) => ({
 	stop: () => {
 		subscription?.remove();
 		subscription = null;
-		set({ tripId: null, status: "idle" });
+		set({ tripId: null, status: "idle", position: null });
 	},
 }));
