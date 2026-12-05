@@ -304,23 +304,28 @@ export default function PassengerMapView() {
 						</PanelSection>
 					) : device.location ? (
 						<PanelSection title={t("map.nearbyStops")}>
-							{(nearby.data?.items ?? []).slice(0, 5).map((s) => (
-								<Pressable
-									key={s.id}
-									style={styles.nearRow}
-									onPress={() => {
-										setSelection({ kind: "stop", id: s.id });
-										setFocus({
-											kind: "center",
-											center: { latitude: s.latitude, longitude: s.longitude },
-											zoom: 16,
-										});
-									}}
-								>
-									<Text style={{ fontWeight: "700" }}>{s.name}</Text>
-									<Text variant="caption">{s.address ?? s.code}</Text>
-								</Pressable>
-							))}
+							<ScrollView style={styles.nearList}>
+								{(nearby.data?.items ?? []).slice(0, 20).map((s) => (
+									<Pressable
+										key={s.id}
+										style={styles.nearRow}
+										onPress={() => {
+											setSelection({ kind: "stop", id: s.id });
+											setFocus({
+												kind: "center",
+												center: {
+													latitude: s.latitude,
+													longitude: s.longitude,
+												},
+												zoom: 16,
+											});
+										}}
+									>
+										<Text style={{ fontWeight: "700" }}>{s.name}</Text>
+										<Text variant="caption">{s.address ?? s.code}</Text>
+									</Pressable>
+								))}
+							</ScrollView>
 							{nearby.data && nearby.data.items.length === 0 ? (
 								<Text variant="muted">{t("map.noNearbyStops")}</Text>
 							) : null}
@@ -384,7 +389,8 @@ function PanelSection({
 }) {
 	const { colors } = useTheme();
 	return (
-		<View style={{ gap: 8 }}>
+		// Shrinks to the panel's height so a list inside it can scroll.
+		<View style={{ gap: 8, flexShrink: 1 }}>
 			<View style={styles.panelHead}>
 				<Text style={styles.panelTitle} numberOfLines={1}>
 					{title}
@@ -464,6 +470,7 @@ const styles = StyleSheet.create({
 	panelDesktop: { right: undefined, width: 420 },
 	panelHead: { flexDirection: "row", alignItems: "center", gap: 10 },
 	panelTitle: { flex: 1, fontSize: 17, fontWeight: "800" },
+	nearList: { flexGrow: 0, flexShrink: 1 },
 	nearRow: { paddingVertical: 8, gap: 2 },
 	vehicleRow: { flexDirection: "row", alignItems: "center", gap: 10 },
 });
