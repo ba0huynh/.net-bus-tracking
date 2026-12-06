@@ -29,6 +29,7 @@ import QueryState, { EmptyState } from "@/components/query-state";
 import RouteBadge from "@/components/route-badge";
 import StatusBadge from "@/components/status-badge";
 import StopTimeline from "@/components/transit/stop-timeline";
+import TripLocationCard from "@/components/transit/trip-location-card";
 import Button from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import Text from "@/components/ui/text";
@@ -93,6 +94,7 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 	const pattern = route.data?.patterns.find(
 		(p) => p.id === trip.routePatternId,
 	);
+	const direction = trip.direction ?? pattern?.direction;
 	const stops = useMemo(() => stopsOfRoute(route.data), [route.data]);
 	const ordered = [...trip.stopTimesSnapshot].sort(
 		(a, b) => a.sequence - b.sequence,
@@ -172,6 +174,11 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 				) : null}
 				<View style={{ flex: 1, gap: 4 }}>
 					<Text style={styles.headsign}>{trip.publicHeadsign}</Text>
+					{direction ? (
+						<Text variant="caption">
+							{t(`trip.direction.${direction}`, { defaultValue: direction })}
+						</Text>
+					) : null}
 					<Text variant="muted" style={{ fontSize: 14 }}>
 						{trip.vehicle
 							? `${trip.vehicle.publicLabel} · ${trip.vehicle.plateNumber ?? trip.vehicle.fleetNumber}`
@@ -236,6 +243,7 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 						variant="destructive"
 						icon={<Square size={18} color="#fff" />}
 						label={t("driver.complete")}
+						disabled={action.isPending || route.isLoading}
 						onPress={() => run("complete")}
 					/>
 				) : null}
@@ -251,6 +259,8 @@ function TripConsole({ trip }: { trip: TripDetail }) {
 					})}
 				</Text>
 			) : null}
+
+			<TripLocationCard location={trip.location} />
 
 			{/* Next stop */}
 			{next && (running || trip.status === "Paused") ? (

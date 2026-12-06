@@ -163,7 +163,9 @@
 		"refineSearch": "Đang hiện một phần trong {{count}} trạm — hãy tìm cụ thể hơn.",
 		"timetable": "Lịch chạy",
 		"serviceDate": "Ngày chạy",
-		"noDepartures": "Không có chuyến trong ngày này"
+		"noDepartures": "Không có chuyến trong ngày này",
+		"upcomingTrips": "Chuyến sắp chạy",
+		"noUpcomingTrips": "Chưa có chuyến sắp chạy"
 	},
 	"stops": {
 		"stop": "Trạm",
@@ -182,7 +184,17 @@
 		"noVehicle": "Chưa có xe",
 		"plannedStart": "Khởi hành dự kiến {{time}}",
 		"progress": "Đã đi {{percent}}% lộ trình",
-		"stops": "Các trạm"
+		"stops": "Các trạm",
+		"gpsLocation": "Vị trí theo GPS",
+		"atStop": "Đang ở gần trạm {{name}}",
+		"headingTo": "Đang hướng tới {{name}}",
+		"lastStopArrived": "Đã qua trạm: {{name}}",
+		"lastStopSkipped": "Đã bỏ trạm: {{name}}",
+		"direction": {
+			"Outbound": "Chiều đi",
+			"Inbound": "Chiều về",
+			"Loop": "Vòng"
+		}
 	},
 	"alerts": {
 		"signInHint": "Đăng nhập để xem thông báo.",
@@ -241,6 +253,10 @@
 		"vehicle": "Xe #{{id}}",
 		"noHistory": "Không có chuyến trong khoảng này",
 		"assignmentAccepted": "Đã nhận chuyến",
+		"shiftsTitle": "Ca làm việc của tôi",
+		"shiftLabel": "Ca #{{id}} · {{count}} chuyến",
+		"acceptShift": "Nhận cả ca",
+		"shiftAccepted": "Đã nhận ca",
 		"acceptToStart": "Nhận chuyến này để có thể bắt đầu.",
 		"windowHint": "Chỉ bắt đầu được trong khung giờ phân công: {{from}} – {{to}}.",
 		"incidentReported": "Đã gửi báo cáo sự cố"

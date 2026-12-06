@@ -9,6 +9,7 @@ import QueryState from "@/components/query-state";
 import RouteBadge from "@/components/route-badge";
 import StatusBadge from "@/components/status-badge";
 import StopTimeline from "@/components/transit/stop-timeline";
+import TripLocationCard from "@/components/transit/trip-location-card";
 import Card from "@/components/ui/card";
 import Text from "@/components/ui/text";
 import {
@@ -75,6 +76,16 @@ export default function TripDetailView({ tripId }: { tripId: number }) {
 								<Text style={styles.vehicle}>
 									{data.vehicle?.publicLabel ?? t("trip.noVehicle")}
 								</Text>
+								{(data.direction ?? pattern?.direction) ? (
+									<Text variant="caption">
+										{t(
+											`trip.direction.${data.direction ?? pattern?.direction}`,
+											{
+												defaultValue: data.direction ?? pattern?.direction,
+											},
+										)}
+									</Text>
+								) : null}
 								<Text variant="muted">
 									{t("trip.plannedStart", {
 										time: formatTime(data.plannedStartAtUtc),
@@ -111,6 +122,8 @@ export default function TripDetailView({ tripId }: { tripId: number }) {
 								</Text>
 							</View>
 						) : null}
+
+						<TripLocationCard location={data.location} />
 
 						<View style={[styles.map, { borderColor: colors.border }]}>
 							<BusMap

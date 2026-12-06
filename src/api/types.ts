@@ -201,6 +201,31 @@ export type Assignment = {
 	endsAtUtc: IsoDateTime;
 	status: AssignmentStatus;
 	assignedAtUtc: IsoDateTime;
+	releasedAtUtc?: IsoDateTime | null;
+};
+
+export type DriverShift = {
+	id: number;
+	serviceDate: IsoDate;
+	routeId: number;
+	vehicleId: number;
+	assignments: Assignment[];
+};
+
+export type TripStopReference = {
+	stopId: number;
+	sequence: number;
+	name: string | null;
+};
+
+export type TripLocation = {
+	currentStop: TripStopReference | null;
+	nextStop: TripStopReference | null;
+	lastStop: TripStopReference | null;
+	lastStopEventType: Open<"StopArrive" | "StopSkip"> | null;
+	lastStopOccurredAtUtc: IsoDateTime | null;
+	positionAtUtc: IsoDateTime | null;
+	positionFreshUntilUtc: IsoDateTime | null;
 };
 
 /** GET /api/v1/trips/{id}: no driver contact details. */
@@ -217,6 +242,29 @@ export type PublicTrip = {
 	nextStopId: number | null;
 	progressPercent: number | null;
 	stopTimesSnapshot: StopTime[];
+	direction?: Open<"Outbound" | "Inbound" | "Loop"> | null;
+	location?: TripLocation | null;
+};
+
+export type UpcomingTripsParams = {
+	routeId?: number;
+	routePatternId?: number;
+	limit?: number;
+};
+
+export type PublicUpcomingTrip = {
+	id: number;
+	routeId: number;
+	routeCode: string;
+	routeName: string;
+	routeColor: string | null;
+	routePatternId: number;
+	direction: Open<"Outbound" | "Inbound" | "Loop">;
+	serviceDate: IsoDate;
+	publicHeadsign: string;
+	status: TripStatus;
+	plannedStartAtUtc: IsoDateTime;
+	vehicle: VehicleRef | null;
 };
 
 export type TripSummary = {
@@ -239,6 +287,8 @@ export type TripDetail = TripSummary & {
 	progressPercent: number | null;
 	stopTimesSnapshot: StopTime[];
 	assignment: Assignment | null;
+	direction?: Open<"Outbound" | "Inbound" | "Loop"> | null;
+	location?: TripLocation | null;
 };
 
 /** Answer to start / pause / resume / complete. */

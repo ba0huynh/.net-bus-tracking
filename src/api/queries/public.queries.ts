@@ -12,6 +12,7 @@ import type {
 	JourneySearchParams,
 	PageParams,
 	StopSearchParams,
+	UpcomingTripsParams,
 } from "../types";
 
 /**
@@ -101,6 +102,19 @@ export function usePublicTrip(tripId: number | null | undefined) {
 		queryFn: () => operationsApi.getTrip(tripId as number),
 		enabled: !!tripId,
 		staleTime: 10_000,
+		refetchInterval: 30_000,
+	});
+}
+
+export function useUpcomingTrips(
+	params: UpcomingTripsParams = {},
+	enabled = true,
+) {
+	return useQuery({
+		queryKey: qk.trips.upcoming(params),
+		queryFn: () => operationsApi.getUpcomingTrips(params),
+		enabled,
+		staleTime: 15_000,
 		refetchInterval: 30_000,
 	});
 }

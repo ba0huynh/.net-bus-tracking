@@ -5,6 +5,7 @@ import type {
 	PageParams,
 	PublicAlertsParams,
 	StopSearchParams,
+	UpcomingTripsParams,
 } from "./types";
 
 /**
@@ -35,6 +36,7 @@ export const qk = {
 
 	trips: {
 		public: (id: number) => ["trips", "public", id] as const,
+		upcoming: (p: UpcomingTripsParams) => ["trips", "upcoming", p] as const,
 	},
 
 	alerts: {
@@ -59,7 +61,9 @@ export const qk = {
 	driver: {
 		all: ["driver"] as const,
 		assignments: (p: PageParams) => ["driver", "assignments", p] as const,
+		shifts: ["driver", "shifts"] as const,
 		current: ["driver", "current"] as const,
+		trip: (id: number) => ["driver", "trip", id] as const,
 		incidents: (p: PageParams) => ["driver", "incidents", p] as const,
 		history: (p: PageParams & DateRangeParams) =>
 			["driver", "history", p] as const,

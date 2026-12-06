@@ -4,16 +4,19 @@ import type {
 	Assignment,
 	CreateIncidentRequest,
 	DateRangeParams,
+	DriverShift,
 	Incident,
 	Paged,
 	PageParams,
 	PauseTripRequest,
 	PublicTrip,
+	PublicUpcomingTrip,
 	SkipStopRequest,
 	StopEvent,
 	TripDetail,
 	TripSummary,
 	TripTransition,
+	UpcomingTripsParams,
 	VersionedRequest,
 } from "../types";
 
@@ -22,12 +25,18 @@ const idem = (key?: string) => ({ idempotencyKey: key ?? (true as const) });
 
 /** Operations — trips for passengers, drivers and the control room. */
 export const operationsApi = {
+	/** Public upcoming trips for a route or pattern. */
+	getUpcomingTrips: (params: UpcomingTripsParams = {}) =>
+		api.get<PublicUpcomingTrip[]>("/api/v1/trips/upcoming", params),
 	/** Public projection: no driver contact details. */
 	getTrip: (tripId: number) => api.get<PublicTrip>(`/api/v1/trips/${tripId}`),
 
 	// Driver: only trips assigned to the signed-in driver.
 	listAssignments: (params: PageParams) =>
 		api.get<Paged<Assignment>>("/api/v1/driver/assignments", params),
+	listShifts: () => api.get<DriverShift[]>("/api/v1/driver/shifts"),
+	acceptShift: (id: number) =>
+		api.post<DriverShift>(`/api/v1/driver/shifts/${id}/accept`),
 	/** Confirms the assignment; does not start the trip. */
 	acceptAssignment: (id: number, key?: string) =>
 		api.post<Assignment>(
@@ -37,6 +46,8 @@ export const operationsApi = {
 		),
 	/** 404 when the driver has no current trip. */
 	getCurrentTrip: () => api.get<TripDetail>("/api/v1/driver/trips/current"),
+	getDriverTrip: (id: number) =>
+		api.get<TripDetail>(`/api/v1/driver/trips/${id}`),
 	/** Account must be Active and the trip Ready. */
 	startTrip: (id: number, body: VersionedRequest, key?: string) =>
 		api.post<TripTransition>(

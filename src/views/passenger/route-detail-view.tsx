@@ -11,14 +11,16 @@ import {
 	useRoute,
 	useRouteVehicles,
 	useTimetable,
+	useUpcomingTrips,
 } from "@/api/queries/public.queries";
 import type { RouteDetail } from "@/api/types";
-import { formatServiceSeconds, todayIso } from "@/common/format/time";
+import { formatServiceSeconds, formatTime, todayIso } from "@/common/format/time";
 import DateStepper from "@/components/date-stepper";
 import Screen from "@/components/layout/screen";
 import BusMap from "@/components/map/bus-map";
 import QueryState, { EmptyState } from "@/components/query-state";
 import RouteBadge from "@/components/route-badge";
+import StatusBadge from "@/components/status-badge";
 import AlertCard from "@/components/transit/alert-card";
 import FavoriteButton from "@/components/transit/favorite-button";
 import ListRow from "@/components/ui/list-row";
@@ -51,6 +53,10 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 		route.patterns.find((p) => p.id === patternId) ?? route.patterns[0];
 	const vehicles = useRouteVehicles(route.id);
 	const timetable = useTimetable(route.id, date);
+	const upcoming = useUpcomingTrips(
+		{ routeId: route.id, routePatternId: pattern?.id, limit: 6 },
+		tab === "timetable",
+	);
 	useRouteLiveUpdates(route.id);
 
 	const buses = (vehicles.data?.vehicles ?? []).map((v) => ({
@@ -189,6 +195,26 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 
 			{tab === "timetable" ? (
 				<View style={{ gap: 12 }}>
+					{upcoming.data?.length ? (
+						<View style={{ gap: 6 }}>
+							<Text variant="subheading" style={{ fontWeight: "800" }}>
+								{t("routes.upcomingTrips")}
+							</Text>
+							{upcoming.data.map((trip) => (
+								<ListRow
+									key={trip.id}
+									title={`${formatTime(trip.plannedStartAtUtc)} · ${trip.publicHeadsign}`}
+									subtitle={
+										trip.vehicle
+											? trip.vehicle.publicLabel || trip.vehicle.fleetNumber
+											: t("trip.noVehicle")
+									}
+									right={<StatusBadge status={trip.status} />}
+									onPress={() => router.push(`/trip/${trip.id}`)}
+								/>
+							))}
+						</View>
+					) : null}
 					<DateStepper
 						value={date}
 						onChange={setDate}

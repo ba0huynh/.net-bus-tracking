@@ -23,6 +23,15 @@ export function useAssignments(params: PageParams = { page: 1, pageSize: 50 }) {
 	});
 }
 
+export function useDriverShifts() {
+	const { isSignedIn } = useSession();
+	return useQuery({
+		queryKey: qk.driver.shifts,
+		queryFn: () => operationsApi.listShifts(),
+		enabled: isSignedIn,
+	});
+}
+
 /** The trip in hand, or `null` when nothing is current (404). */
 export function useCurrentTrip() {
 	const { isSignedIn } = useSession();
@@ -37,6 +46,24 @@ export function useCurrentTrip() {
 			}
 		},
 		enabled: isSignedIn,
+		staleTime: 10_000,
+		refetchInterval: 30_000,
+	});
+}
+
+export function useDriverTrip(tripId: number | null | undefined) {
+	const { isSignedIn } = useSession();
+	return useQuery({
+		queryKey: qk.driver.trip(tripId ?? 0),
+		queryFn: async (): Promise<TripDetail | null> => {
+			try {
+				return await operationsApi.getDriverTrip(tripId as number);
+			} catch (error) {
+				if (isApiError(error) && error.status === 404) return null;
+				throw error;
+			}
+		},
+		enabled: isSignedIn && !!tripId,
 		staleTime: 10_000,
 		refetchInterval: 30_000,
 	});
@@ -69,6 +96,14 @@ export function useAcceptAssignment() {
 			operationsApi.acceptAssignment(id, newIdempotencyKey()),
 		onSettled: refreshDriver,
 		meta: { successMessage: "driver.assignmentAccepted" },
+	});
+}
+
+export function useAcceptShift() {
+	return useMutation({
+		mutationFn: (id: number) => operationsApi.acceptShift(id),
+		onSettled: refreshDriver,
+		meta: { successMessage: "driver.shiftAccepted" },
 	});
 }
 
@@ -109,10 +144,14 @@ export function useTripAction() {
 			}
 		},
 		onSuccess: (t) => {
-			queryClient.setQueryData<TripDetail | null>(qk.driver.current, (old) =>
+			const patch = (old: TripDetail | null | undefined) =>
 				old && old.id === t.tripId
 					? { ...old, status: t.status, version: t.version }
-					: old,
+					: old;
+			queryClient.setQueryData<TripDetail | null>(qk.driver.current, patch);
+			queryClient.setQueryData<TripDetail | null>(
+				qk.driver.trip(t.tripId),
+				patch,
 			);
 		},
 		onSettled: refreshDriver,
@@ -140,10 +179,14 @@ export function useStopEvent() {
 				: operationsApi.arriveStop(trip.id, body, key);
 		},
 		onSuccess: (event) => {
-			queryClient.setQueryData<TripDetail | null>(qk.driver.current, (old) =>
+			const patch = (old: TripDetail | null | undefined) =>
 				old && old.id === event.tripId
 					? { ...old, version: event.tripVersion }
-					: old,
+					: old;
+			queryClient.setQueryData<TripDetail | null>(qk.driver.current, patch);
+			queryClient.setQueryData<TripDetail | null>(
+				qk.driver.trip(event.tripId),
+				patch,
 			);
 		},
 		onSettled: refreshDriver,

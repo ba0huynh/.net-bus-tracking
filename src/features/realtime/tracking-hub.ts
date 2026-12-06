@@ -96,7 +96,9 @@ function applyPredictions(e: ArrivalPredictionsUpdatedEvent) {
 
 function applyTripStatus(e: TripStatusChangedEvent) {
 	void queryClient.invalidateQueries({ queryKey: qk.trips.public(e.tripId) });
+	void queryClient.invalidateQueries({ queryKey: ["trips", "upcoming"] });
 	void queryClient.invalidateQueries({ queryKey: qk.driver.current });
+	void queryClient.invalidateQueries({ queryKey: qk.driver.trip(e.tripId) });
 	void queryClient.invalidateQueries({ queryKey: ["routes", "vehicles"] });
 }
 
