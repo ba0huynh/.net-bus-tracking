@@ -101,8 +101,13 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 		[pattern],
 	);
 
-	const departures = (timetable.data?.departures ?? []).filter(
-		(d) => !pattern || d.patternId === pattern.id,
+	const departures = (timetable.data?.departures ?? [])
+		.filter((d) => !pattern || d.patternId === pattern.id)
+		.sort((a, b) => a.departureSeconds - b.departureSeconds);
+	const firstDeparture = departures[0];
+	const lastDeparture = departures[departures.length - 1];
+	const hasNextDayDepartures = departures.some(
+		(d) => d.departureSeconds >= NEXT_DAY_SECONDS,
 	);
 
 	return (
@@ -226,17 +231,33 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 						empty={<EmptyState title={t("routes.noDepartures")} />}
 					>
 						{() => (
-							<View style={styles.grid}>
-								{departures.map((d) => (
-									<View
-										key={`${d.tripPlanId}-${d.departureSeconds}`}
-										style={[styles.time, { backgroundColor: colors.surface }]}
-									>
-										<Text style={styles.timeText}>
-											{formatServiceSeconds(d.departureSeconds)}
+							<View style={{ gap: 10 }}>
+								<View style={styles.summary}>
+									<Text variant="muted">
+										{t("routes.departureCount", { count: departures.length })}
+									</Text>
+									{firstDeparture && lastDeparture ? (
+										<Text style={styles.span}>
+											{`${formatDeparture(firstDeparture.departureSeconds)}–${formatDeparture(lastDeparture.departureSeconds)}`}
 										</Text>
-									</View>
-								))}
+									) : null}
+								</View>
+								<View style={styles.grid}>
+									{departures.map((d) => (
+										<View
+											key={`${d.tripPlanId}-${d.departureSeconds}`}
+											style={[styles.time, { backgroundColor: colors.surface }]}
+										>
+											<Text style={styles.timeText}>
+												{formatDeparture(d.departureSeconds)}
+											</Text>
+										</View>
+									))}
+								</View>
+								<Text variant="caption">
+									{t("routes.timetableNote")}
+									{hasNextDayDepartures ? ` ${t("routes.nextDayNote")}` : ""}
+								</Text>
 							</View>
 						)}
 					</QueryState>
@@ -256,6 +277,15 @@ function RouteDetailContent({ route }: { route: RouteDetail }) {
 			) : null}
 		</Screen>
 	);
+}
+
+/** Service seconds at or past this belong to the next calendar day. */
+const NEXT_DAY_SECONDS = 24 * 3600;
+
+/** formatServiceSeconds wraps past 24h, so mark after-midnight times "+1". */
+function formatDeparture(seconds: number) {
+	const time = formatServiceSeconds(seconds);
+	return seconds >= NEXT_DAY_SECONDS ? `${time} +1` : time;
 }
 
 /** Delay notifications for this route (POST/PUT /me/subscriptions). */
@@ -315,6 +345,12 @@ const styles = StyleSheet.create({
 		justifyContent: "center",
 	},
 	seqText: { fontSize: 12, fontWeight: "800" },
+	summary: {
+		flexDirection: "row",
+		alignItems: "center",
+		justifyContent: "space-between",
+	},
+	span: { fontSize: 15, fontWeight: "800", fontVariant: ["tabular-nums"] },
 	grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
 	time: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10 },
 	timeText: { fontSize: 14, fontWeight: "700", fontVariant: ["tabular-nums"] },

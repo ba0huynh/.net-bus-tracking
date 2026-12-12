@@ -164,6 +164,9 @@
 		"timetable": "Lịch chạy",
 		"serviceDate": "Ngày chạy",
 		"noDepartures": "Không có chuyến trong ngày này",
+		"departureCount": "{{count}} giờ xuất bến",
+		"timetableNote": "Giờ Việt Nam · UTC+7. Giờ theo lịch có thể khác với giờ xe đến thực tế.",
+		"nextDayNote": "Giờ có dấu +1 thuộc ngày hôm sau.",
 		"upcomingTrips": "Chuyến sắp chạy",
 		"noUpcomingTrips": "Chưa có chuyến sắp chạy"
 	},
